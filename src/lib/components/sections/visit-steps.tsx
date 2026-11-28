@@ -5,7 +5,7 @@ import Link from "next/link"
 import { useEffect, useRef } from "react"
 import type { CSSProperties } from "react"
 import { groomingSteps } from "@/lib/data/services"
-import { primaryActions } from "@/lib/data/business"
+import { groomingPhoto, primaryActions, type SitePhoto } from "@/lib/data/business"
 
 const photoClipPath = Array.from({ length: 180 }, (_, index) => {
   const angle = (index / 180) * Math.PI * 2
@@ -36,22 +36,28 @@ function TimelinePaw({ className }: { className?: string }) {
   )
 }
 
-export function VisitSteps({ showBooking = true }: { showBooking?: boolean }) {
+type VisitStepsProps = { showBooking?: boolean; photo?: SitePhoto }
+
+export function VisitSteps({ showBooking = true, photo = groomingPhoto }: VisitStepsProps) {
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const section = sectionRef.current
 
     if (!section || !("IntersectionObserver" in window)) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const items = Array.from(
       section.querySelectorAll<HTMLElement>(".home-visit__step"),
     )
+    let reached = 0
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return
           entry.target.classList.add("in")
+          reached = Math.max(reached, items.indexOf(entry.target as HTMLElement))
+          section.style.setProperty("--visit-progress", String(reached / Math.max(items.length - 1, 1)))
           observer.unobserve(entry.target)
         })
       },
@@ -59,14 +65,12 @@ export function VisitSteps({ showBooking = true }: { showBooking?: boolean }) {
     )
 
     section.classList.add("home-visit--reveal-ready")
-    items.forEach((item, index) => {
-      item.style.setProperty("--reveal-delay", `${index * 0.08}s`)
-      observer.observe(item)
-    })
+    items.forEach((item) => observer.observe(item))
 
     return () => {
       observer.disconnect()
       section.classList.remove("home-visit--reveal-ready")
+      section.style.removeProperty("--visit-progress")
     }
   }, [])
 
@@ -100,8 +104,8 @@ export function VisitSteps({ showBooking = true }: { showBooking?: boolean }) {
 
             <div className="home-visit__photo-frame sh sc rr">
               <Image
-                src="/wynter/wynter-2.webp"
-                alt="The groomer gently drying a white dog."
+                src={photo.src}
+                alt={photo.alt}
                 fill
                 sizes="(max-width: 390px) 64vw, 250px"
                 className="home-visit__image"
@@ -109,7 +113,6 @@ export function VisitSteps({ showBooking = true }: { showBooking?: boolean }) {
 
               <span
                 className="home-visit__doodle home-visit__blob"
-                style={{ "--doodle-delay": "0s" } as CSSProperties}
                 aria-hidden="true"
               >
                 <b>
@@ -121,7 +124,6 @@ export function VisitSteps({ showBooking = true }: { showBooking?: boolean }) {
 
               <span
                 className="home-visit__doodle home-visit__paw-trail"
-                style={{ "--doodle-delay": "-0.9s" } as CSSProperties}
                 aria-hidden="true"
               >
                 <b>
@@ -140,7 +142,6 @@ export function VisitSteps({ showBooking = true }: { showBooking?: boolean }) {
 
               <span
                 className="home-visit__doodle home-visit__heart"
-                style={{ "--doodle-delay": "-1.8s" } as CSSProperties}
                 aria-hidden="true"
               >
                 <b>
@@ -152,7 +153,6 @@ export function VisitSteps({ showBooking = true }: { showBooking?: boolean }) {
 
               <span
                 className="home-visit__doodle home-visit__sparkle"
-                style={{ "--doodle-delay": "-2.7s" } as CSSProperties}
                 aria-hidden="true"
               >
                 <b>

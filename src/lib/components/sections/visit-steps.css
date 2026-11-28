@@ -144,8 +144,6 @@
 
 .home-visit__doodle b {
   display: block;
-  animation: home-visit-doodle-float 5s ease-in-out var(--doodle-delay, 0s)
-    infinite alternate;
 }
 
 .home-visit__doodle svg {
@@ -207,12 +205,6 @@
   stroke-width: 1.7;
 }
 
-@keyframes home-visit-doodle-float {
-  to {
-    transform: translateY(-7px);
-  }
-}
-
 .home-visit__steps {
   position: relative;
   display: grid;
@@ -222,7 +214,8 @@
   list-style: none;
 }
 
-.home-visit__steps::before {
+.home-visit__steps::before,
+.home-visit__steps::after {
   position: absolute;
   top: 8px;
   bottom: 8px;
@@ -231,7 +224,15 @@
   content: "";
 }
 
+.home-visit--reveal-ready .home-visit__steps::after {
+  border-color: #b4e4dc;
+  transform: scaleY(var(--visit-progress, 0));
+  transform-origin: top;
+  transition: transform 450ms ease;
+}
+
 .home-visit__step {
+  z-index: 1;
   position: relative;
   min-width: 0;
   padding-left: 74px;
@@ -244,10 +245,10 @@
   width: 46px;
   height: 46px;
   padding: 10px;
-  border: 3px solid #6fa3a0;
+  border: 3px solid var(--step-accent);
   border-radius: 50%;
-  background: var(--deep);
-  fill: #6fa3a0;
+  background: var(--step-accent);
+  fill: var(--deep);
   transition:
     background-color 600ms ease,
     border-color 600ms ease,
@@ -269,24 +270,10 @@
   color: #d3e6e1;
 }
 
-.home-visit--reveal-ready .home-visit__step {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 600ms ease,
-    transform 600ms ease;
-  transition-delay: var(--reveal-delay, 0s);
-}
-
-.home-visit--reveal-ready .home-visit__step.in {
-  opacity: 1;
-  transform: none;
-}
-
-.home-visit__step.in .home-visit__marker {
-  border-color: var(--step-accent);
-  background: var(--step-accent);
-  fill: var(--deep);
+.home-visit--reveal-ready .home-visit__step:not(.in) .home-visit__marker {
+  border-color: #6fa3a0;
+  background: var(--deep);
+  fill: #6fa3a0;
 }
 
 @media (max-width: 980px) {
@@ -327,17 +314,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-visit__doodle b,
-  .home-visit__step,
+  .home-visit--reveal-ready .home-visit__steps::after,
   .home-visit__marker,
   .home-visit__button {
     animation: none;
     transition: none;
-  }
-
-  .home-visit--reveal-ready .home-visit__step {
-    opacity: 1;
-    transform: none;
   }
 
   .home-visit__button:hover {
