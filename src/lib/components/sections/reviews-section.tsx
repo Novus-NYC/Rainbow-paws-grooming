@@ -3,24 +3,12 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useLayoutEffect, useRef, useState } from "react"
-import { PawPrint } from "@/lib/components/visuals/photo-accents"
 import { primaryActions } from "@/lib/data/business"
 import { reviewSummary, reviews } from "@/lib/data/support"
-
-const reviewColors = [
-  "var(--r1)",
-  "var(--r2)",
-  "var(--r3)",
-  "var(--r4)",
-  "var(--r5)",
-  "var(--r6)",
-  "var(--r7)",
-] as const
 
 const tagRotations = ["-3deg", "2deg", "-2deg", "3deg"] as const
 const tagDelays = ["0s", "-1.1s", "-2.4s", "-0.6s"] as const
 const reviewGroups = [0, 1, 2]
-const progressPaws = Array.from({ length: 14 }, (_, index) => index)
 const logicalSlideCount = reviews.length + 2
 
 export function ReviewsSection() {
@@ -30,7 +18,7 @@ export function ReviewsSection() {
   const loopTimerRef = useRef<number | null>(null)
   const swayTimerRef = useRef<number | null>(null)
   const lastScrollRef = useRef(0)
-  const [activePaw, setActivePaw] = useState(0)
+  const [activeSlide, setActiveSlide] = useState(0)
   const [scrollSway, setScrollSway] = useState(0)
 
   useLayoutEffect(() => {
@@ -82,13 +70,14 @@ export function ReviewsSection() {
     if (!scroller || stride <= 0) return
 
     const scrollLeft = scroller.scrollLeft
-    const progress = (((scrollLeft - start) / stride) % 1 + 1) % 1
-    const nextPaw = Math.round(progress * (progressPaws.length - 1))
+    const step = stride / logicalSlideCount
+    const slide = Math.round((scrollLeft - start) / step)
+    const nextSlide = ((slide % logicalSlideCount) + logicalSlideCount) % logicalSlideCount
     const scrollDelta = scrollLeft - lastScrollRef.current
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     lastScrollRef.current = scrollLeft
 
-    setActivePaw((current) => (current === nextPaw ? current : nextPaw))
+    setActiveSlide(nextSlide)
     setScrollSway(
       reduceMotion ? 0 : Math.max(-1.2, Math.min(1.2, scrollDelta * 0.08)),
     )
@@ -105,10 +94,10 @@ export function ReviewsSection() {
       if (!currentScroller) return
 
       const distanceFromStart = currentScroller.scrollLeft - start
-      if (distanceFromStart < -stride / 2) {
+      if (distanceFromStart < -step / 2) {
         lastScrollRef.current = currentScroller.scrollLeft + stride
         currentScroller.scrollLeft += stride
-      } else if (distanceFromStart > stride / 2) {
+      } else if (distanceFromStart >= stride - step / 2) {
         lastScrollRef.current = currentScroller.scrollLeft - stride
         currentScroller.scrollLeft -= stride
       }
@@ -120,11 +109,8 @@ export function ReviewsSection() {
     if (!scroller) return
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const tag = scroller.querySelector<HTMLElement>(".home-reviews__collar-tag")
-    const tagStep = tag ? tag.offsetWidth + 30 : 300
-
     scroller.scrollBy({
-      left: direction * tagStep,
+      left: direction * (loopRef.current.stride / logicalSlideCount),
       behavior: reduceMotion ? "auto" : "smooth",
     })
   }
@@ -279,20 +265,10 @@ export function ReviewsSection() {
               </svg>
             </button>
 
-            <ol className="home-reviews__progress" aria-hidden="true">
-              {progressPaws.map((paw) => (
-                <li
-                  className={paw === activePaw ? "is-active" : undefined}
-                  key={paw}
-                  style={{
-                    "--paw-color": reviewColors[paw % reviewColors.length],
-                    "--paw-offset": paw % 2 === 0 ? "-13px" : "13px",
-                  } as React.CSSProperties}
-                >
-                  <PawPrint />
-                </li>
-              ))}
-            </ol>
+            <span className="carousel-counter" role="status">
+              <span className="sr-only">Current review slide: </span>
+              {activeSlide + 1} / {logicalSlideCount}
+            </span>
 
             <button
               className="home-reviews__arrow"

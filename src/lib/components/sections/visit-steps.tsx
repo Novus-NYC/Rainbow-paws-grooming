@@ -73,7 +73,7 @@ export function VisitSteps() {
   return (
     <section
       ref={sectionRef}
-      className="home-visit section-rainbow"
+      className="home-visit section-wave"
       id="visit"
       aria-labelledby="home-visit-title"
     >

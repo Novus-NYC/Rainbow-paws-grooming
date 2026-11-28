@@ -7,12 +7,10 @@ export default function Footer() {
   const address = businessInfo.address
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer section-wave">
       <div className="footer-inner">
         <div className="footer-lead">
-          <div>
-            <h2>Give your dog a calmer groom.</h2>
-          </div>
+          <h2>Give your dog a <em>calmer groom.</em></h2>
           <div className="footer-actions">
             <Link className="footer-button" href={primaryActions.booking.href}>
               {primaryActions.booking.label}

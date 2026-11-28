@@ -29,7 +29,7 @@ function getStartingPrice(service: (typeof groomingServices)[number]) {
 export function HomeServices() {
   return (
     <section
-      className="home-services section-rainbow"
+      className="home-services section-wave"
       aria-labelledby="home-services-title"
     >
       <div className="home-services__inner">
@@ -38,7 +38,7 @@ export function HomeServices() {
           <p>{pricingNote}</p>
           <div className="home-services__actions">
             <Link
-              className="home-services__button home-services__button--deep"
+              className="home-services__button home-services__button--primary"
               href={primaryActions.services.href}
             >
               View Full Menu

@@ -5,8 +5,8 @@
   margin-top: -72px;
   margin-bottom: -72px;
   padding: 128px 0 176px;
-  border-radius: 72px 72px 0 0;
   background: var(--tint);
+  --section-edge: var(--tint);
   color: var(--ink);
 }
 
@@ -106,10 +106,10 @@
   align-items: center;
   justify-content: center;
   padding: 12px 24px;
-  border: 2px solid var(--deep);
+  border: 2px solid var(--aqua);
   border-radius: var(--radius-control);
-  background: var(--deep);
-  color: #fff;
+  background: var(--aqua);
+  color: var(--ink);
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
@@ -118,6 +118,8 @@
 }
 
 .home-faqs__all-link:hover {
+  border-color: var(--action-hover);
+  background: var(--action-hover);
   transform: translateY(-2px);
 }
 
@@ -128,9 +130,9 @@
 @media (max-width: 980px) {
   .home-faqs {
     margin-top: -44px;
+    margin-bottom: -24px;
     padding-top: 64px;
     padding-bottom: 76px;
-    border-radius: 44px 44px 0 0;
   }
 
   .home-faqs__inner {
@@ -143,7 +145,7 @@
   .home-faqs {
     padding-top: 52px;
     padding-bottom: 60px;
-    margin-bottom: -44px;
+    margin-bottom: -12px;
   }
 
   .home-faqs__inner {

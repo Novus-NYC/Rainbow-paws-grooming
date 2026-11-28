@@ -27,40 +27,34 @@ const galleryDecorations = [
   PawPrint,
 ] as const
 
-const progressColors = [
-  "var(--r1)",
-  "var(--r2)",
-  "var(--r3)",
-  "var(--r4)",
-  "var(--r5)",
-  "var(--r6)",
-  "var(--r7)",
-] as const
-
-const progressPaws = Array.from({ length: 14 }, (_, index) => index)
 const galleryGroups = [0, 1, 2]
+const slideCount = homepageGalleryItems.length
 
 export function HomeGallery() {
   const scrollerRef = useRef<HTMLDivElement>(null)
   const groupsRef = useRef<Array<HTMLUListElement | null>>([])
   const loopRef = useRef({ start: 0, stride: 0 })
   const loopTimerRef = useRef<number | null>(null)
-  const [activePaw, setActivePaw] = useState(0)
+  const [activeSlide, setActiveSlide] = useState(0)
 
   useLayoutEffect(() => {
     const scroller = scrollerRef.current
     const groups = groupsRef.current
     const middleGroup = groups[1]
     const firstGroup = groups[0]
+    const firstCard = middleGroup?.firstElementChild
 
-    if (!scroller || !middleGroup || !firstGroup) return
+    if (!scroller || !middleGroup || !firstGroup || !firstCard) return
 
     const updateMeasurements = () => {
       const scrollLeft = scroller.scrollLeft
       const firstRect = firstGroup.getBoundingClientRect()
       const middleRect = middleGroup.getBoundingClientRect()
       const stride = middleRect.left - firstRect.left
-      const start = middleRect.left - scroller.getBoundingClientRect().left + scrollLeft
+      const cardRect = firstCard.getBoundingClientRect()
+      const center = getComputedStyle(firstCard).scrollSnapAlign === "center"
+      const alignment = center ? (scroller.clientWidth - cardRect.width) / 2 : 0
+      const start = cardRect.left - scroller.getBoundingClientRect().left + scrollLeft - alignment
 
       if (stride <= 0) return
 
@@ -87,9 +81,10 @@ export function HomeGallery() {
     if (!scroller || stride <= 0) return
 
     const scrollLeft = scroller.scrollLeft
-    const progress = (((scrollLeft - start) / stride) % 1 + 1) % 1
-    const nextPaw = Math.round(progress * (progressPaws.length - 1))
-    setActivePaw((currentPaw) => (currentPaw === nextPaw ? currentPaw : nextPaw))
+    const step = stride / slideCount
+    const slide = Math.round((scrollLeft - start) / step)
+    const nextSlide = ((slide % slideCount) + slideCount) % slideCount
+    setActiveSlide(nextSlide)
 
     // Recenter only after scrolling settles. Adjusting scrollLeft mid-smooth-scroll
     // changes the browser's animation target and can make the strip jump.
@@ -99,9 +94,9 @@ export function HomeGallery() {
       if (!currentScroller) return
 
       const distanceFromMiddle = currentScroller.scrollLeft - start
-      if (distanceFromMiddle < -stride / 2) {
+      if (distanceFromMiddle < -step / 2) {
         currentScroller.scrollLeft += stride
-      } else if (distanceFromMiddle > stride / 2) {
+      } else if (distanceFromMiddle >= stride - step / 2) {
         currentScroller.scrollLeft -= stride
       }
     }, 220)
@@ -115,7 +110,7 @@ export function HomeGallery() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
     scroller.scrollBy({
-      left: direction * scroller.clientWidth * 0.7,
+      left: direction * (loopRef.current.stride / slideCount),
       behavior: reduceMotion ? "auto" : "smooth",
     })
   }
@@ -129,7 +124,7 @@ export function HomeGallery() {
 
   return (
     <section
-      className="home-gallery section-rainbow"
+      className="home-gallery section-wave"
       id="gallery"
       aria-labelledby="home-gallery-title"
     >
@@ -173,7 +168,7 @@ export function HomeGallery() {
                       key={`${groupIndex}-${item.title}`}
                       role="group"
                       aria-roledescription="slide"
-                      aria-label={`${itemIndex + 1} of ${homepageGalleryItems.length}: ${item.title}`}
+                      aria-label={`${itemIndex + 1} of ${slideCount}: ${item.title}`}
                     >
                       <div
                         className="home-gallery__photo-wrap"
@@ -227,22 +222,10 @@ export function HomeGallery() {
               </svg>
             </button>
 
-            <ol className="home-gallery__progress" aria-hidden="true">
-              {progressPaws.map((paw) => (
-                <li
-                  className={paw === activePaw ? "is-active" : undefined}
-                  key={paw}
-                  style={
-                    {
-                      "--paw-color": progressColors[paw % progressColors.length],
-                      "--paw-offset": paw % 2 === 0 ? "10px" : "-10px",
-                    } as React.CSSProperties
-                  }
-                >
-                  <PawPrint />
-                </li>
-              ))}
-            </ol>
+            <span className="carousel-counter" role="status">
+              <span className="sr-only">Current gallery slide: </span>
+              {activeSlide + 1} / {slideCount}
+            </span>
 
             <button
               className="home-gallery__arrow"

@@ -3,10 +3,6 @@
   color: var(--ink);
 }
 
-html:has(.gallery-page) {
-  scroll-behavior: smooth;
-}
-
 .gallery-page__hero {
   padding: 2.5rem 0 5.5rem;
   background: var(--mist);
@@ -52,8 +48,8 @@ html:has(.gallery-page) {
   z-index: 1;
   margin-top: -2rem;
   padding: 5.5rem 0 4.5rem;
-  border-radius: 4.5rem 4.5rem 0 0;
   background: #fff;
+  --section-edge: #fff;
 }
 
 .gallery-page__category-nav {
@@ -478,7 +474,6 @@ html:has(.gallery-page) {
   .gallery-page__content {
     margin-top: -1.5rem;
     padding-top: 4.5rem;
-    border-radius: 3rem 3rem 0 0;
   }
 
   .gallery-page__category-nav {
@@ -528,7 +523,6 @@ html:has(.gallery-page) {
   .gallery-page__content {
     padding-top: 4rem;
     padding-bottom: 6rem;
-    border-radius: 2.5rem 2.5rem 0 0;
   }
 
   .gallery-page__category-nav {

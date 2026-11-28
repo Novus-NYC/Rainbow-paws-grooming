@@ -120,7 +120,7 @@
   gap: 30px;
   width: max-content;
   margin: 0;
-  padding: 0 0px 26px;
+  padding: 0 30px 26px;
   list-style: none;
 }
 
@@ -266,6 +266,7 @@
 
 .home-reviews__controls {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 14px;
   margin-top: 4px;
@@ -303,39 +304,6 @@
   stroke-width: 2;
 }
 
-.home-reviews__progress {
-  position: relative;
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: space-between;
-  min-width: 0;
-  height: 38px;
-  margin: 0;
-  padding: 0 5px;
-  list-style: none;
-}
-
-.home-reviews__progress li {
-  position: relative;
-  z-index: 1;
-  color: var(--paw-color);
-  opacity: 0.42;
-  transform: translateY(var(--paw-offset));
-  transition: opacity 250ms ease, filter 250ms ease, transform 250ms ease;
-}
-
-.home-reviews__progress li.is-active {
-  opacity: 1;
-  filter: drop-shadow(0 0 4px var(--paw-color));
-}
-
-.home-reviews__progress svg {
-  display: block;
-  width: 20px;
-  height: 20px;
-}
-
 @keyframes home-reviews-sway {
   from {
     rotate: calc(var(--tag-rotation) + var(--scroll-sway, 0deg) - 1.6deg);
@@ -369,7 +337,7 @@
 
   .home-reviews__group {
     gap: 22px;
-    padding-inline: 28px;
+    padding-right: 22px;
   }
 
   .home-reviews__collar-tag {
@@ -388,11 +356,6 @@
     width: 44px;
     height: 44px;
   }
-
-  .home-reviews__progress svg {
-    width: 16px;
-    height: 16px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -402,8 +365,7 @@
   }
 
   .home-reviews__ticket--cta a,
-  .home-reviews__arrow,
-  .home-reviews__progress li {
+  .home-reviews__arrow {
     transition: none;
   }
 

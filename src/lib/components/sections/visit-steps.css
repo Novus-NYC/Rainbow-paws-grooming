@@ -8,8 +8,8 @@
   margin-top: -72px;
   padding: calc(var(--sp) + 24px) 0 calc(var(--sp) + 72px);
   overflow-x: clip;
-  border-radius: 72px 72px 0 0;
-  background: #0f4c4f;
+  background: var(--deep);
+  --section-edge: var(--deep);
   color: #fff;
 }
 
@@ -292,7 +292,6 @@
 @media (max-width: 980px) {
   .home-visit {
     margin-top: -44px;
-    border-radius: 44px 44px 0 0;
   }
 
   .home-visit__inner {

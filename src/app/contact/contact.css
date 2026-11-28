@@ -87,11 +87,12 @@
 /* The booking and visit area uses the mockup's rounded white section and two-column grid. */
 .contact-page__booking {
   position: relative;
+  scroll-margin-top: 2rem;
   z-index: 1;
   margin-top: -4.5rem;
   padding: calc(var(--section-space) + 1.5rem) 0 calc(var(--section-space) + 4.5rem);
-  border-radius: 4.5rem 4.5rem 0 0;
   background: #fff;
+  --section-edge: #fff;
 }
 
 .contact-page__booking-inner {
@@ -262,12 +263,6 @@
   padding-inline: 1.25rem;
 }
 
-.contact-page__studio-actions .home-hero-button-primary {
-  border-color: var(--deep);
-  background: var(--deep);
-  color: #fff;
-}
-
 .contact-page__studio-actions .home-hero-button-secondary {
   border-color: currentColor;
   color: var(--ink);
@@ -380,8 +375,8 @@
   position: relative;
   margin-top: -4.5rem;
   padding: calc(var(--section-space) + 1.5rem) 0 calc(var(--section-space) + 4.5rem);
-  border-radius: 4.5rem 4.5rem 0 0;
   background: var(--tint);
+  --section-edge: var(--tint);
 }
 
 .contact-page__answers-inner {
@@ -613,7 +608,6 @@
     margin-top: -2.75rem;
     padding-top: calc(var(--section-space) + 1rem);
     padding-bottom: calc(var(--section-space) + 2rem);
-    border-radius: 2.75rem 2.75rem 0 0;
   }
 
   .contact-page__square-panel {

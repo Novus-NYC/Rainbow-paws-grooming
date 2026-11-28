@@ -8,7 +8,7 @@ const introduction = faqs.find((item) => item.placement.home === "intro")
 export function HomeFaqs() {
   return (
     <section
-      className="home-faqs section-rainbow"
+      className="home-faqs section-wave"
       id="faq"
       aria-labelledby="home-faqs-title"
     >

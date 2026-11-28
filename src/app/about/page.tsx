@@ -194,7 +194,7 @@ export default function AboutPage() {
       </section>
 
       <section
-        className="about-page__areas section-rainbow"
+        className="about-page__areas section-wave"
         aria-labelledby="about-page-areas-title"
       >
         <div className="about-page__areas-inner">
