@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { businessInfo, primaryActions } from "@/lib/data/business"
+import { reviewSummary } from "@/lib/data/support"
 import { OrganicShape } from "@/lib/components/visuals/photo-accents"
 
 export function HomeHero() {
@@ -24,6 +25,9 @@ export function HomeHero() {
               {primaryActions.services.label}
             </Link>
           </div>
+          <p className="home-hero-rating">
+            <span aria-hidden="true">★</span> {reviewSummary.rating} · {reviewSummary.count} {reviewSummary.platform} reviews
+          </p>
         </div>
 
         <div className="home-hero-visual">

@@ -43,6 +43,16 @@
   padding-bottom: 0.5rem;
 }
 
+.home-hero-rating {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.home-hero-rating span {
+  color: var(--deep);
+}
+
 .home-hero-image-wrap {
   position: relative;
   z-index: 1;
