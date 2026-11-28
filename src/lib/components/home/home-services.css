@@ -5,7 +5,7 @@
   z-index: 5;
   width: 100%;
   margin-top: -72px;
-  padding: calc(var(--sp) + 24px) 0 calc(var(--sp) + 72px);
+  padding: calc(var(--sp) + 24px) 0 clamp(2rem, 5vw, 4rem);
   background: var(--mist);
   color: var(--ink);
 }
@@ -89,7 +89,7 @@
 
 .home-services__row {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 44px minmax(0, 1fr) max-content;
   gap: 6px 20px;
   min-width: 0;
   padding: 26px 0;
@@ -116,18 +116,31 @@
 .home-services__row h3 {
   min-width: 0;
   font-size: clamp(25px, 2.8vw, 34px);
+  font-weight: 550;
 }
 
 .home-services__price {
+  align-self: start;
+  padding-top: 0.35em;
   color: var(--deep);
-  font-family: var(--font-handwritten);
-  font-size: 26px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.7vw, 1.25rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
   line-height: 1;
+  text-align: right;
   white-space: nowrap;
 }
 
+.home-services__price small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
 .home-services__row p {
+  grid-column: 2 / -1;
   max-width: 46ch;
   margin: 0;
 }
@@ -162,8 +175,8 @@
   }
 
   .home-services__row {
-    grid-template-columns: 36px minmax(0, 1fr);
-    column-gap: 14px;
+    grid-template-columns: 32px minmax(0, 1fr) max-content;
+    column-gap: 10px;
   }
 
   .home-services__paw {

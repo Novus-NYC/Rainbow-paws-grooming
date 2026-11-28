@@ -13,19 +13,6 @@ const rainbowAccents = [
   "var(--r7)",
 ] as const
 
-function getStartingPrice(service: (typeof groomingServices)[number]) {
-  const firstPrice = service.prices[0]
-
-  if (!firstPrice) return ""
-
-  const audience =
-    "appliesTo" in firstPrice
-      ? firstPrice.appliesTo.split(/\s+/)[0].toLowerCase()
-      : undefined
-
-  return [firstPrice.amount, audience].filter(Boolean).join(" ")
-}
-
 export function HomeServices() {
   return (
     <section
@@ -53,23 +40,27 @@ export function HomeServices() {
         </div>
 
         <ul className="home-services__list">
-          {groomingServices.map((service, index) => (
-            <li className="home-services__row" key={service.name}>
-              <span
-                className="home-services__paw"
-                style={{ color: rainbowAccents[(index * 2) % rainbowAccents.length] }}
-              >
-                <PawPrint />
-              </span>
-              <h3>
-                {service.name}{" "}
-                <span className="home-services__price">
-                  {getStartingPrice(service)}
+          {groomingServices.map((service, index) => {
+            const price = service.prices[0]
+            const audience = price && "appliesTo" in price ? price.appliesTo.split(/\s+/)[0] : undefined
+
+            return (
+              <li className="home-services__row" key={service.name}>
+                <span
+                  className="home-services__paw"
+                  style={{ color: rainbowAccents[(index * 2) % rainbowAccents.length] }}
+                >
+                  <PawPrint />
                 </span>
-              </h3>
-              <p>{service.summary}</p>
-            </li>
-          ))}
+                <h3>{service.name}</h3>
+                <div className="home-services__price">
+                  {price?.amount}
+                  {audience && <small>{audience}</small>}
+                </div>
+                <p>{service.summary}</p>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
