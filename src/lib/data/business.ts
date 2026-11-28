@@ -13,7 +13,7 @@ export type BusinessInfo = {
   name: string
   shortName: string
   website: string
-  tagline: string
+  tagline: { opening: string; emphasis: string }
   description: string
   phone: {
     display: string
@@ -36,7 +36,10 @@ export const businessInfo = {
   name: "Rainbow Paws Grooming",
   shortName: "Rainbow Paws",
   website: "https://rainbowpawsgrooming.com/",
-  tagline: "A quieter way to groom a nervous dog.",
+  tagline: {
+    opening: "A quieter way to groom a",
+    emphasis: "nervous dog.",
+  },
   description:
     "Private, one-on-one grooming in a calm home studio in Brooklyn, for anxious dogs, seniors, and first-time puppies.",
   phone: {
@@ -101,7 +104,24 @@ export const primaryActions = {
 
 export const trustSignals = [
   "16+ years grooming",
-  "Former veterinary technician",
+  "Former vet tech",
   "One dog at a time",
-  "Private home studio",
+  "Private studio",
 ] as const
+
+export type SitePhoto = { src: string; alt: string }
+
+export const heroPortrait = {
+  src: "/wynter/wynter-4.webp",
+  alt: "Wynter seated with a small black-and-tan dog on her lap",
+} as const satisfies SitePhoto
+
+export const groomingPhoto = {
+  src: "/wynter/wynter-2.webp",
+  alt: "Wynter grooming a white dog",
+} as const
+
+export const faqPhoto = {
+  src: "/wynter/wynter-white-dog-portrait.webp",
+  alt: "Wynter smiling beside a white dog wearing a patterned bandana",
+} as const
