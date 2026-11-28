@@ -239,7 +239,7 @@ export default function GalleryPage() {
         </div>
       </header>
 
-      <section className="gallery-page__content section-wave" aria-label="Grooming photo gallery">
+      <section className="gallery-page__content section-rainbow" aria-label="Grooming photo gallery">
         <div className="gallery-page__inner">
           <nav className="gallery-page__category-nav" aria-label="Gallery categories">
             {galleryNavigation.map((item, index) => (

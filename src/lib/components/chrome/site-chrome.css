@@ -66,23 +66,15 @@
 
 .section-rainbow::before {
   position: absolute;
-  top: -34px;
+  bottom: calc(100% - 1px);
   left: 50%;
   width: 68px;
   height: 34px;
-  margin-left: -34px;
-  background: radial-gradient(
-    circle at 50% 100%,
-    transparent 0 6px,
-    var(--r7) 0 10px,
-    var(--r6) 0 14px,
-    var(--r5) 0 18px,
-    var(--r4) 0 22px,
-    var(--r3) 0 26px,
-    var(--r2) 0 30px,
-    var(--r1) 0 34px,
-    transparent 0
-  );
+  background: radial-gradient(circle at 50% 100%,
+    transparent 0 6px, var(--r7) 6px 10px, var(--r6) 10px 14px,
+    var(--r5) 14px 18px, var(--r4) 18px 22px, var(--r3) 22px 26px,
+    var(--r2) 26px 30px, var(--r1) 30px 34px, transparent 34px);
+  transform: translateX(-50%);
   content: "";
   pointer-events: none;
 }
@@ -272,6 +264,7 @@
 .footer-lead em {
   color: #85dcde;
   font-style: italic;
+  font-weight: 475;
 }
 
 .footer-actions {
@@ -398,7 +391,7 @@
 }
 
 .footer-rainbow {
-  height: 0.875rem;
+  height: 9px;
   background: linear-gradient(90deg, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r6), var(--r7));
 }
 

@@ -125,7 +125,7 @@ export default function ContactPage() {
         </div>
       </header>
 
-      <section className="contact-page__booking section-wave" id="book" aria-label="Booking and studio information">
+      <section className="contact-page__booking section-rainbow" id="book" aria-label="Booking and studio information">
         <span className="contact-page__blob contact-page__blob--booking-a" aria-hidden="true" />
         <span className="contact-page__blob contact-page__blob--booking-b" aria-hidden="true" />
         <div className="contact-page__booking-inner">
@@ -231,7 +231,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="contact-page__answers section-wave" id="faqs" aria-label="Why choose Rainbow Paws and frequently asked questions">
+      <section className="contact-page__answers section-rainbow" id="faqs" aria-label="Why choose Rainbow Paws and frequently asked questions">
         <span className="contact-page__blob contact-page__blob--answers-a" aria-hidden="true" />
         <span className="contact-page__blob contact-page__blob--answers-b" aria-hidden="true" />
         <div className="contact-page__answers-inner">

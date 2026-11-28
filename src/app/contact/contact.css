@@ -92,7 +92,6 @@
   margin-top: -4.5rem;
   padding: calc(var(--section-space) + 1.5rem) 0 calc(var(--section-space) + 4.5rem);
   background: #fff;
-  --section-edge: #fff;
 }
 
 .contact-page__booking-inner {
@@ -376,7 +375,6 @@
   margin-top: -4.5rem;
   padding: calc(var(--section-space) + 1.5rem) 0 calc(var(--section-space) + 4.5rem);
   background: var(--tint);
-  --section-edge: var(--tint);
 }
 
 .contact-page__answers-inner {
