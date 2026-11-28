@@ -27,7 +27,14 @@
 .home-hero-copy h1 {
   max-width: 11ch;
   font-size: var(--text-h1);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-weight: 725;
   text-wrap: balance;
+}
+
+.home-hero-copy em {
+  color: #167475;
+  font-weight: 575;
 }
 
 .home-hero-description {
@@ -44,13 +51,62 @@
 }
 
 .home-hero-rating {
-  margin: 0.5rem 0 0;
-  font-size: 0.95rem;
+  display: grid;
+  align-content: center;
+  gap: 0.2rem;
+  margin: 0.35rem 0 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.home-hero-rating-marks {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.home-hero-rating-google {
+  background: conic-gradient(#4285f4 0 92deg, #34a853 92deg 182deg, #fbbc05 182deg 238deg, #ea4335 238deg 315deg, #4285f4 315deg);
+  background-clip: text;
+  color: transparent;
   font-weight: 700;
 }
 
-.home-hero-rating span {
-  color: var(--deep);
+.home-hero-rating-stars {
+  color: #a66a0a;
+  letter-spacing: 0.055em;
+}
+
+@media (min-width: 1024px) {
+  .home-hero-inner {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+    width: min(100%, 78rem);
+  }
+
+  .home-hero-actions {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .home-hero-actions .home-hero-button {
+    flex: none;
+    padding-inline: 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .home-hero-rating {
+    margin: 0 0 0 0.15rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1120px) {
+  .home-hero-inner {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr);
+    gap: 1.5rem;
+  }
 }
 
 .home-hero-image-wrap {

@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { businessInfo, primaryActions } from "@/lib/data/business"
-import { reviewSummary } from "@/lib/data/support"
+import { reviewSummary } from "@/lib/data/reviews"
 import { OrganicShape } from "@/lib/components/visuals/photo-accents"
 
 export function HomeHero() {
@@ -9,7 +9,9 @@ export function HomeHero() {
     <section className="home-hero" aria-labelledby="home-hero-title">
       <div className="home-hero-inner">
         <div className="home-hero-copy">
-          <h1 id="home-hero-title">{businessInfo.tagline}</h1>
+          <h1 id="home-hero-title">
+            {businessInfo.tagline.opening} <em>{businessInfo.tagline.emphasis}</em>
+          </h1>
           <p className="home-hero-description">{businessInfo.description}</p>
           <div className="home-hero-actions">
             <Link
@@ -24,10 +26,14 @@ export function HomeHero() {
             >
               {primaryActions.services.label}
             </Link>
+            <p className="home-hero-rating">
+              <span className="home-hero-rating-marks" aria-hidden="true">
+                <span className="home-hero-rating-google">G</span>
+                <span className="home-hero-rating-stars">★★★★★</span>
+              </span>
+              <span>{reviewSummary.rating} · {reviewSummary.count} {reviewSummary.platform} reviews</span>
+            </p>
           </div>
-          <p className="home-hero-rating">
-            <span aria-hidden="true">★</span> {reviewSummary.rating} · {reviewSummary.count} {reviewSummary.platform} reviews
-          </p>
         </div>
 
         <div className="home-hero-visual">

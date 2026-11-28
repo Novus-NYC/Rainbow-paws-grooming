@@ -8,7 +8,8 @@ import type { Metadata } from "next"
 
 const fraunces = Fraunces({
   subsets: ["latin"],
-  axes: ["SOFT"],
+  axes: ["SOFT", "WONK"],
+  style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
 })
