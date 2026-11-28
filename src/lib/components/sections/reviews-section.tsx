@@ -2,16 +2,33 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useLayoutEffect, useRef, useState } from "react"
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import { primaryActions } from "@/lib/data/business"
-import { reviewSummary, reviews } from "@/lib/data/support"
+import { reviewSummary, reviews } from "@/lib/data/reviews"
 
 const tagRotations = ["-3deg", "2deg", "-2deg", "3deg"] as const
 const tagDelays = ["0s", "-1.1s", "-2.4s", "-0.6s"] as const
 const reviewGroups = [0, 1, 2]
+const compactReviewsQuery = "(max-width: 640px)"
+
+function subscribeToCompactReviews(onChange: () => void) {
+  const media = window.matchMedia(compactReviewsQuery)
+  media.addEventListener("change", onChange)
+  return () => media.removeEventListener("change", onChange)
+}
+
+function useCompactReviews() {
+  return useSyncExternalStore(
+    subscribeToCompactReviews,
+    () => window.matchMedia(compactReviewsQuery).matches,
+    () => false,
+  )
+}
 
 export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }) {
-  const logicalSlideCount = reviews.length + (showBooking ? 2 : 1)
+  const compact = useCompactReviews()
+  const ratingSlideCount = compact ? 0 : 1
+  const logicalSlideCount = reviews.length + ratingSlideCount + Number(showBooking)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const groupsRef = useRef<Array<HTMLUListElement | null>>([])
   const loopRef = useRef({ start: 0, stride: 0 })
@@ -25,9 +42,8 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
     const scroller = scrollerRef.current
     const firstGroup = groupsRef.current[0]
     const middleGroup = groupsRef.current[1]
-    const middleFirstTag = middleGroup?.querySelector<HTMLElement>(
-      ".home-reviews__collar-tag",
-    )
+    const tags = middleGroup?.querySelectorAll<HTMLElement>(".home-reviews__collar-tag")
+    const middleFirstTag = Array.from(tags ?? []).find((tag) => tag.offsetWidth > 0)
 
     if (!scroller || !firstGroup || !middleGroup || !middleFirstTag) return
 
@@ -61,7 +77,7 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
       if (loopTimerRef.current !== null) window.clearTimeout(loopTimerRef.current)
       if (swayTimerRef.current !== null) window.clearTimeout(swayTimerRef.current)
     }
-  }, [])
+  }, [logicalSlideCount])
 
   function handleScroll() {
     const scroller = scrollerRef.current
@@ -115,14 +131,6 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
     })
   }
 
-  function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
-    const scroller = scrollerRef.current
-    if (!scroller || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
-
-    event.preventDefault()
-    scroller.scrollBy({ left: event.deltaY, behavior: "auto" })
-  }
-
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault()
@@ -132,7 +140,7 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
 
   return (
     <section
-      className="home-reviews section-rainbow"
+      className="home-reviews section-wave"
       id="reviews"
       aria-labelledby="home-reviews-title"
     >
@@ -156,7 +164,6 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
             aria-label="Customer reviews"
             tabIndex={0}
             onScroll={handleScroll}
-            onWheel={handleWheel}
             onKeyDown={handleKeyDown}
           >
             <div
@@ -177,7 +184,7 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
                     inert={!isVisibleGroup}
                   >
                     <li
-                      className="home-reviews__collar-tag"
+                      className="home-reviews__collar-tag home-reviews__rating-slide"
                       style={{
                         "--tag-rotation": tagRotations[0],
                         "--sway-delay": tagDelays[0],
@@ -188,7 +195,7 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
                     >
                       <div className="home-reviews__ticket home-reviews__ticket--rating">
                         <span className="home-reviews__rating-number">{reviewSummary.rating}</span>
-                        <span className="home-reviews__stars" role="img" aria-label="5 out of 5 stars">
+                        <span className="home-reviews__stars" aria-hidden="true">
                           <span aria-hidden="true">★★★★★</span>
                         </span>
                         <span className="home-reviews__rating-count">
@@ -198,7 +205,7 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
                     </li>
 
                     {reviews.map((review, reviewIndex) => {
-                      const tagIndex = reviewIndex + 1
+                      const tagIndex = reviewIndex + ratingSlideCount
 
                       return (
                         <li
@@ -213,9 +220,6 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
                           aria-label={`${tagIndex + 1} of ${logicalSlideCount}: review by ${review.author}`}
                         >
                           <article className="home-reviews__ticket home-reviews__ticket--quote">
-                            <span className="home-reviews__stars" role="img" aria-label="5 out of 5 stars">
-                              <span aria-hidden="true">★★★★★</span>
-                            </span>
                             <blockquote>{review.quote}</blockquote>
                             <p className="home-reviews__reviewer">{review.author}</p>
                           </article>
