@@ -9,11 +9,13 @@ import { businessInfo, navigation, primaryActions } from "@/lib/data/business"
 export default function Navbar() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [previousPathname, setPreviousPathname] = useState(pathname)
   const menuToggleRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => {
+  if (pathname !== previousPathname) {
+    setPreviousPathname(pathname)
     setMenuOpen(false)
-  }, [pathname])
+  }
 
   useEffect(() => {
     if (!menuOpen) return
@@ -48,9 +50,10 @@ export default function Navbar() {
             <Image
               className="nav-logo"
               src="/logo/rainbow-paws-dog-mark.png"
-              alt=""
-              width={48}
-              height={62}
+              alt={businessInfo.shortName}
+              width={360}
+              height={422}
+              sizes="(max-width: 560px) 39px, 44px"
               priority
             />
             <span>{businessInfo.shortName}</span>
