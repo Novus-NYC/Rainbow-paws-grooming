@@ -27,6 +27,7 @@ export type BusinessInfo = {
     mapsUrl: string
   }
   appointmentNote: string
+  openingDays: readonly string[]
   hours: string
   socialLinks: SocialLink[]
 }
@@ -51,6 +52,7 @@ export const businessInfo = {
       "https://www.google.com/maps/search/?api=1&query=660+Hegeman+Ave+Brooklyn+NY+11207",
   },
   appointmentNote: "Private studio, by appointment.",
+  openingDays: [],
   hours: "11:00 AM to 7:00 PM",
   socialLinks: [
     {

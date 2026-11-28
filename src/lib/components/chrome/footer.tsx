@@ -41,9 +41,9 @@ export default function Footer() {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={item.label}
                 >
                   {item.label === "Instagram" ? <InstagramIcon /> : <TikTokIcon />}
+                  <span>{item.label}</span>
                 </a>
               ))}
             </div>
@@ -51,11 +51,13 @@ export default function Footer() {
 
           <nav aria-label="Footer navigation">
             <h3>Explore</h3>
-            {navigation.map((item) => (
-              <Link key={item.href} href={item.href}>
-                {item.label}
-              </Link>
-            ))}
+            <div className="footer-explore-links">
+              {navigation.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </nav>
 
           <div>
@@ -69,6 +71,7 @@ export default function Footer() {
 
           <div>
             <h3>Hours</h3>
+            {businessInfo.openingDays.length > 0 && <p>{businessInfo.openingDays.join(", ")}</p>}
             <p>{businessInfo.hours}</p>
             <p>{sameDayBookingNote}</p>
           </div>
