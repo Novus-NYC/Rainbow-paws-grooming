@@ -85,7 +85,7 @@ export const navigation = [
 export const primaryActions = {
   booking: {
     label: "Book an Appointment",
-    href: "/contact",
+    href: "/contact#book",
   },
   services: {
     label: "View Services and Pricing",

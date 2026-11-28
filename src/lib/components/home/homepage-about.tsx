@@ -3,6 +3,8 @@ import Link from "next/link"
 import type { CSSProperties } from "react"
 import { BoneDoodle, BurstDoodle, PawPrint } from "@/lib/components/visuals/photo-accents"
 
+import { primaryActions } from "@/lib/data/business"
+
 type HomepageAboutProps = {
   imageSrc: string;
   imageAlt?: string;
@@ -61,7 +63,7 @@ export default function HomepageAbout({
   imageAlt = "A groomer gently giving a dog a treat in her home studio",
   imagePosition = "50% 50%",
   meetHref = "#about",
-  bookHref = "#contact",
+  bookHref = primaryActions.booking.href,
 }: HomepageAboutProps) {
   return (
     <section className="rp-home-about" id="about" aria-labelledby="rp-home-about-title">
