@@ -296,58 +296,103 @@
   position: relative;
   z-index: 3;
   width: 100%;
-  margin-inline: 0;
   background: var(--aqua);
   color: var(--deep);
 }
 
-.home-trust-list {
+.home-trust-viewport {
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.home-trust-viewport:focus-visible {
+  outline-offset: -3px;
+}
+
+.home-trust-track {
   display: flex;
-  flex-wrap: wrap;
+  width: max-content;
+  animation: home-trust-scroll 44s linear infinite;
+}
+
+@media (hover: hover) {
+  .home-trust-banner:hover .home-trust-track {
+    animation-play-state: paused;
+  }
+}
+
+.home-trust-viewport:focus-visible .home-trust-track,
+.home-trust-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.home-trust-list {
+  --fact-gap: max(1.5rem, 3cqw);
+  display: flex;
+  flex: none;
+  min-height: 3rem;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem 1.5rem;
-  width: min(100% - 2 * var(--page-gutter), var(--content-width));
-  margin: 0 auto;
-  padding: 1.15rem 0;
+  gap: var(--fact-gap);
+  margin: 0;
+  padding: 0 var(--fact-gap) 0 0;
   list-style: none;
 }
 
 .home-trust-list li {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--fact-gap);
   font-family: var(--font-display);
-  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  font-size: clamp(1rem, 1.55vw, 1.25rem);
   font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .home-trust-list svg {
   flex: none;
-  width: 1.35rem;
-  height: 1.35rem;
-  fill: var(--deep);
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.home-trust-pause {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.home-trust-pause:focus-visible {
+  outline-offset: -3px;
+}
+
+@keyframes home-trust-scroll {
+  to { transform: translateX(-20%); }
 }
 
 @media (max-width: 700px) {
   .site-utility-note {
     display: none;
   }
+}
 
-  .home-trust-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem 1rem;
-    padding: 1rem 0;
+@media (prefers-reduced-motion: reduce) {
+  .home-trust-viewport {
+    padding-inline-start: var(--page-gutter);
+    overflow-x: auto;
+    scrollbar-width: thin;
   }
 
-  .home-trust-list li {
-    font-size: 1rem;
+  .home-trust-track {
+    animation: none;
   }
 
-  .home-trust-list svg {
-    width: 1.1rem;
-    height: 1.1rem;
+  .home-trust-pause,
+  .home-trust-list[aria-hidden="true"] {
+    display: none;
   }
 }
 
