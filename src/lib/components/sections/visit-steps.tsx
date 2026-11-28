@@ -36,7 +36,7 @@ function TimelinePaw({ className }: { className?: string }) {
   )
 }
 
-export function VisitSteps() {
+export function VisitSteps({ showBooking = true }: { showBooking?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -83,9 +83,11 @@ export function VisitSteps() {
           <p>
             Owners of nervous dogs ask this first, so here it is, step by step.
           </p>
-          <Link className="home-visit__button" href={primaryActions.booking.href}>
-            {primaryActions.booking.label}
-          </Link>
+          {showBooking && (
+            <Link className="home-visit__button" href={primaryActions.booking.href}>
+              {primaryActions.booking.label}
+            </Link>
+          )}
 
           <figure className="home-visit__photo">
             <svg className="home-visit__svg-defs" aria-hidden="true" focusable="false">

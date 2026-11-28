@@ -9,9 +9,9 @@ import { reviewSummary, reviews } from "@/lib/data/support"
 const tagRotations = ["-3deg", "2deg", "-2deg", "3deg"] as const
 const tagDelays = ["0s", "-1.1s", "-2.4s", "-0.6s"] as const
 const reviewGroups = [0, 1, 2]
-const logicalSlideCount = reviews.length + 2
 
-export function ReviewsSection() {
+export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }) {
+  const logicalSlideCount = reviews.length + (showBooking ? 2 : 1)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const groupsRef = useRef<Array<HTMLUListElement | null>>([])
   const loopRef = useRef({ start: 0, stride: 0 })
@@ -223,30 +223,32 @@ export function ReviewsSection() {
                       )
                     })}
 
-                    <li
-                      className="home-reviews__collar-tag"
-                      style={{
-                        "--tag-rotation": tagRotations[3],
-                        "--sway-delay": tagDelays[3],
-                      } as React.CSSProperties}
-                      role="group"
-                      aria-roledescription="slide"
-                      aria-label={`${logicalSlideCount} of ${logicalSlideCount}: booking`}
-                    >
-                      <div className="home-reviews__ticket home-reviews__ticket--cta">
-                        <Image
-                          className="home-reviews__logo"
-                          src="/logo/rainbow-paws-dog-mark.png"
-                          alt="Rainbow Paws"
-                          width={68}
-                          height={68}
-                        />
-                        <p>Your dog next?</p>
-                        <Link href={primaryActions.booking.href}>
-                          {primaryActions.booking.label}
-                        </Link>
-                      </div>
-                    </li>
+                    {showBooking && (
+                      <li
+                        className="home-reviews__collar-tag"
+                        style={{
+                          "--tag-rotation": tagRotations[3],
+                          "--sway-delay": tagDelays[3],
+                        } as React.CSSProperties}
+                        role="group"
+                        aria-roledescription="slide"
+                        aria-label={`${logicalSlideCount} of ${logicalSlideCount}: booking`}
+                      >
+                        <div className="home-reviews__ticket home-reviews__ticket--cta">
+                          <Image
+                            className="home-reviews__logo"
+                            src="/logo/rainbow-paws-dog-mark.png"
+                            alt="Rainbow Paws"
+                            width={68}
+                            height={68}
+                          />
+                          <p>Your dog next?</p>
+                          <Link href={primaryActions.booking.href}>
+                            {primaryActions.booking.label}
+                          </Link>
+                        </div>
+                      </li>
+                    )}
                   </ul>
                 )
               })}

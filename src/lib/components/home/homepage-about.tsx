@@ -3,14 +3,11 @@ import Link from "next/link"
 import type { CSSProperties } from "react"
 import { BoneDoodle, BurstDoodle, PawPrint } from "@/lib/components/visuals/photo-accents"
 
-import { primaryActions } from "@/lib/data/business"
-
 type HomepageAboutProps = {
   imageSrc: string;
   imageAlt?: string;
   imagePosition?: string;
   meetHref?: string;
-  bookHref?: string;
 };
 
 const ABOUT_BLOB_PATH =
@@ -63,7 +60,6 @@ export default function HomepageAbout({
   imageAlt = "A groomer gently giving a dog a treat in her home studio",
   imagePosition = "50% 50%",
   meetHref = "#about",
-  bookHref = primaryActions.booking.href,
 }: HomepageAboutProps) {
   return (
     <section className="rp-home-about" id="about" aria-labelledby="rp-home-about-title">
@@ -126,12 +122,6 @@ export default function HomepageAbout({
           <div className="rp-home-about__actions">
             <Link className="rp-home-about__button" href={meetHref}>
               Meet Wynter
-            </Link>
-            <Link
-              className="rp-home-about__button rp-home-about__button--outline"
-              href={bookHref}
-            >
-              Book an Appointment
             </Link>
           </div>
         </div>

@@ -13,7 +13,6 @@ import { HomeServices } from "@/lib/components/home/home-services"
 import { HomeGallery } from "@/lib/components/home/home-gallery"
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
 import { HomeFaqs } from "@/lib/components/home/home-faqs"
-import { primaryActions } from "@/lib/data/business"
 
 export default function HomePage() {
   return (
@@ -25,12 +24,11 @@ export default function HomePage() {
         imageAlt="Wynter gently offering a treat to a tan dog in a pink harness."
         imagePosition="50% 50%"
         meetHref="/about"
-        bookHref={primaryActions.booking.href}
       />
-      <VisitSteps />
+      <VisitSteps showBooking={false} />
       <HomeServices />
       <HomeGallery />
-      <ReviewsSection />
+      <ReviewsSection showBooking={false} />
       <HomeFaqs />
     </>
   )

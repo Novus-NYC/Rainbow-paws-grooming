@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { faqs } from "@/lib/data/support"
-import { primaryActions } from "@/lib/data/business"
 
 const homepageFaqs = faqs.filter((item) => item.placement.home === "list")
 const introduction = faqs.find((item) => item.placement.home === "intro")
@@ -16,12 +15,6 @@ export function HomeFaqs() {
         <aside className="home-faqs__intro">
           <h2 id="home-faqs-title">Why choose Rainbow Paws?</h2>
           <p>{introduction?.answer}</p>
-          <Link
-            className="home-hero-button home-hero-button-primary"
-            href={primaryActions.booking.href}
-          >
-            {primaryActions.booking.label}
-          </Link>
         </aside>
 
         <div className="home-faqs__content">
