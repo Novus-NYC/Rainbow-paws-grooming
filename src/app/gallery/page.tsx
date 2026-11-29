@@ -11,6 +11,7 @@ import { GroomingIllustration } from "@/lib/components/visuals/grooming-illustra
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
 import GalleryBackToTop from "./gallery-back-to-top"
 import GalleryRevealObserver from "./gallery-reveal"
+import GalleryShowMore from "./gallery-show-more"
 import { businessInfo, primaryActions } from "@/lib/data/business"
 import { galleryCategories, type GalleryCategory, type GalleryPhoto } from "@/lib/data/gallery"
 
@@ -18,6 +19,10 @@ export const metadata: Metadata = {
   title: "Gallery",
   description: `Real dogs and grooming photos from ${businessInfo.name}.`,
 }
+
+/** How many items each category shows before "Show more": one row of each layout. */
+const INITIAL_PAIRS = 2
+const INITIAL_SINGLES = 4
 
 const galleryNavigation = [
   { label: "All", href: "#gallery-sections" },
@@ -139,6 +144,13 @@ function GalleryHeroDoodles() {
 
 function GalleryCategorySection({ category }: { category: GalleryCategory }) {
   const individualPhotos = category.id === "fun-styles" || category.id === "pet-safe-dye"
+  const singles = individualPhotos ? category.entries.flatMap((entry) => entry.photos) : []
+  const totalCount = individualPhotos ? singles.length : category.entries.length
+  const initialCount = individualPhotos ? INITIAL_SINGLES : INITIAL_PAIRS
+  const hiddenCount = Math.max(totalCount - initialCount, 0)
+  const photosId = `${category.id}-photos`
+  const entryClass = (base: string, index: number) =>
+    index >= initialCount ? `${base} gallery-category__entry--extra` : base
 
   return (
     <section
@@ -154,14 +166,14 @@ function GalleryCategorySection({ category }: { category: GalleryCategory }) {
         </div>
       </header>
 
-      <div className="gallery-category__photos">
+      <div className="gallery-category__photos" id={photosId}>
         {individualPhotos
-          ? category.entries.flatMap((entry) => entry.photos).map((photo, photoIndex) => (
+          ? singles.map((photo, photoIndex) => (
             <div
-              className="gallery-category__entry gallery-category__entry--individual"
+              className={entryClass("gallery-category__entry gallery-category__entry--individual", photoIndex)}
               key={`${photo.src}-${photo.crop ?? "full"}-${photoIndex}`}
               data-gallery-reveal
-              style={{ "--reveal-delay": `${(photoIndex % 3) * 0.08}s` } as CSSProperties}
+              style={{ "--reveal-delay": `${(photoIndex % 4) * 0.08}s` } as CSSProperties}
             >
               <GalleryPolaroid
                 photo={photo}
@@ -177,10 +189,10 @@ function GalleryCategorySection({ category }: { category: GalleryCategory }) {
           ))
           : category.entries.map((entry, entryIndex) => (
           <div
-            className="gallery-category__entry"
+            className={entryClass("gallery-category__entry", entryIndex)}
             key={entry.id}
             data-gallery-reveal
-            style={{ "--reveal-delay": `${(entryIndex % 3) * 0.08}s` } as CSSProperties}
+            style={{ "--reveal-delay": `${(entryIndex % 2) * 0.08}s` } as CSSProperties}
             role="group"
             aria-label={
               individualPhotos
@@ -208,6 +220,10 @@ function GalleryCategorySection({ category }: { category: GalleryCategory }) {
           </div>
         ))}
       </div>
+
+      {hiddenCount > 0 && (
+        <GalleryShowMore controls={photosId} hiddenCount={hiddenCount} label={category.label} />
+      )}
     </section>
   )
 }

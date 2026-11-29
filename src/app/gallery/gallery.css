@@ -47,7 +47,8 @@
 .gallery-page__content {
   z-index: 1;
   margin-top: -2rem;
-  padding: 5.5rem 0 4.5rem;
+  /* extra bottom room: the reviews section overlaps upward by 72px plus its wave */
+  padding: 5.5rem 0 calc(4.5rem + 72px + 2rem);
   background: #fff;
 }
 
@@ -102,24 +103,25 @@
   scroll-margin-top: calc(var(--nav-height) + 5.5rem);
 }
 
+/* Heading sits above the photos so the grid can use the full width. */
 .gallery-category {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: start;
-  gap: 3.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
   padding: 2.75rem 0 3rem;
   border-bottom: 1px solid var(--border);
   scroll-margin-top: calc(var(--nav-height) + 5.5rem);
 }
 
-.gallery-category__copy {
-  position: sticky;
-  top: calc(var(--nav-height) + 5rem);
-  padding-top: 0.45rem;
+.gallery-category__copy > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 0.75rem 3rem;
 }
 
 .gallery-category__copy h2 {
-  max-width: 13ch;
+  max-width: 18ch;
   margin: 0;
   color: var(--ink);
   font-size: clamp(1.75rem, 3vw, 2.375rem);
@@ -138,17 +140,17 @@
 }
 
 .gallery-category__copy p {
-  max-width: 36ch;
-  margin: 0.75rem 0 0;
+  max-width: 44ch;
+  margin: 0;
   font-size: 1rem;
   line-height: 1.55;
 }
 
 .gallery-category__photos {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 1.75rem;
+  gap: 2rem 2.5rem;
   min-width: 0;
   padding: 0.5rem 0.25rem 0.75rem;
 }
@@ -167,18 +169,48 @@
 }
 
 .gallery-category--individual .gallery-category__photos {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.gallery-category:not([data-expanded="true"]) .gallery-category__entry--extra {
+  display: none;
+}
+
+.gallery-category__more {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-self: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.15rem;
+  border: 2px solid var(--deep);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--deep);
+  cursor: pointer;
+  font: 700 0.9375rem/1 var(--font-body);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.gallery-category__more:hover,
+.gallery-category__more:focus-visible {
+  background: var(--deep);
+  color: #fff;
+}
+
+.gallery-category__more svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
 }
 
 .gallery-category--individual .gallery-category__entry {
   display: block;
-}
-
-.gallery-category--individual#pet-safe-dye .gallery-category__entry:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  width: calc(33.333% - 0.667rem);
-  justify-self: center;
 }
 
 .gallery-polaroid {
@@ -435,20 +467,8 @@
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.9fr);
   }
 
-  .gallery-category {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 1.5rem;
-  }
-
-}
-
-@media (max-width: 1180px) {
   .gallery-category--individual .gallery-category__photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gallery-category--individual#pet-safe-dye .gallery-category__entry:last-child:nth-child(odd) {
-    width: calc(50% - 0.5rem);
   }
 }
 
@@ -488,12 +508,11 @@
   }
 
   .gallery-category {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
-  .gallery-category__copy {
-    position: static;
+  .gallery-category__copy > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gallery-category__copy h2 {
@@ -501,6 +520,7 @@
   }
 
   .gallery-category__photos {
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem 1.25rem;
   }
 }
@@ -566,10 +586,6 @@
     font-size: 1.25rem;
   }
 
-  .gallery-category--individual#pet-safe-dye .gallery-category__entry:last-child:nth-child(odd) {
-    width: calc(50% - 0.4rem);
-  }
-
   .gallery-category__doodle--heart {
     left: -0.9rem;
   }
@@ -591,7 +607,8 @@
     scroll-behavior: auto;
   }
 
-  .gallery-page__category-link {
+  .gallery-page__category-link,
+  .gallery-category__more {
     transition: none;
   }
 
