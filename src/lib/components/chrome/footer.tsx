@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { businessInfo, navigation, primaryActions } from "@/lib/data/business"
+import { businessInfo, navigation, openingDaysLabel, primaryActions } from "@/lib/data/business"
 import { sameDayBookingNote } from "@/lib/data/support"
 
 export default function Footer() {
@@ -71,7 +71,7 @@ export default function Footer() {
 
           <div>
             <h3>Hours</h3>
-            {businessInfo.openingDays.length > 0 && <p>{businessInfo.openingDays.join(", ")}</p>}
+            {openingDaysLabel && <p>{openingDaysLabel}</p>}
             <p>{businessInfo.hours}</p>
             <p>{sameDayBookingNote}</p>
           </div>

@@ -12,7 +12,8 @@ import {
   SparkleCluster,
 } from "@/lib/components/visuals/photo-accents"
 import { GroomingIllustration } from "@/lib/components/visuals/grooming-illustrations"
-import { businessInfo, primaryActions } from "@/lib/data/business"
+import { PhotoFrame, PhotoShapeDefs } from "@/lib/components/visuals/photo-frames"
+import { businessInfo, openingDaysLabel, primaryActions } from "@/lib/data/business"
 import { faqs } from "@/lib/data/support"
 
 export const metadata: Metadata = {
@@ -92,36 +93,41 @@ export default function ContactPage() {
 
   return (
     <div className="contact-page">
+      <PhotoShapeDefs />
       <header className="contact-page__hero" aria-labelledby="contact-title">
         <div className="contact-page__hero-inner">
-          <span className="contact-page__blob contact-page__blob--hero" aria-hidden="true" />
           <div className="contact-page__hero-copy">
             <h1 id="contact-title">Book online or ask a question.</h1>
             <p className="contact-page__lead">
               Same day appointments may be available. Request a time below, or call to check
               availability.
             </p>
-          </div>
-
-          <aside className="contact-page__same-day" aria-labelledby="same-day-title">
-            <div className="contact-page__deco" aria-hidden="true">
-              <Accent pos={{ right: "-5cqw", top: "44cqw" }} size={14} tilt={5}>
-                <GroomingIllustration type="scissors" size={96} decorative />
-              </Accent>
-              <Accent pos={{ left: "-6cqw", top: "2cqw" }} size={11} color="var(--r3)" tilt={-5} minor>
-                <SparkleCluster />
-              </Accent>
-            </div>
-            <h2 id="same-day-title">Same day appointments</h2>
-            <p>
-              After you request a time, Wynter reviews your dog’s needs and confirms the best
-              service, timing, and pricing.
-            </p>
-            <a className="home-hero-button home-hero-button-primary" href={phone.href}>
+            <a className="home-hero-button home-hero-button-secondary" href={phone.href}>
               <span className="contact-page__button-icon"><ContactIcon kind="phone" /></span>
               Call to check same day availability
             </a>
-          </aside>
+          </div>
+
+          <PhotoFrame
+            className="contact-page__hero-photo"
+            shape="cloud"
+            accent="var(--aqua)"
+            backdrop="var(--aqua)"
+            src="/wynter/wynter-1.webp"
+            alt="Wynter smiling beside a fluffy apricot goldendoodle."
+            sizes="(max-width: 980px) 340px, 400px"
+            priority
+          >
+            <Accent pos={{ left: "-6%", top: "6%" }} size={9} color="var(--r3)">
+              <SparkleCluster />
+            </Accent>
+            <Accent pos={{ right: "-7%", bottom: "8%" }} size={16} tilt={18}>
+              <GroomingIllustration type="scissors" size={96} decorative />
+            </Accent>
+            <Accent pos={{ left: "-2%", bottom: "-2%" }} size={8} tilt={-18} color="var(--deep)">
+              <PawPrint />
+            </Accent>
+          </PhotoFrame>
         </div>
       </header>
 
@@ -131,13 +137,13 @@ export default function ContactPage() {
         <div className="contact-page__booking-inner">
           <div className="contact-page__square-panel">
             <div className="contact-page__deco" aria-hidden="true">
-              <Accent pos={{ left: "-4cqw", top: "-2cqw" }} size={12} tilt={-12}>
+              <Accent pos={{ left: "-3.5cqw", top: "-4cqw" }} size={7} tilt={-12}>
                 <GroomingIllustration type="dryer" size={96} decorative />
               </Accent>
-              <Accent pos={{ left: "6cqw", top: "-2cqw" }} size={8} color="var(--r3)">
+              <Accent pos={{ left: "3.5cqw", top: "-3.5cqw" }} size={5} color="var(--r3)">
                 <SparkleCluster />
               </Accent>
-              <Accent pos={{ right: "-4cqw", bottom: "-8cqw" }} size={14} color="var(--deep)" minor>
+              <Accent pos={{ right: "-2.5cqw", bottom: "-4.5cqw" }} size={8} color="var(--deep)" minor>
                 <PawTrail />
               </Accent>
             </div>
@@ -186,7 +192,7 @@ export default function ContactPage() {
               </li>
               <li>
                 <span className="contact-page__info-icon"><ContactIcon kind="clock" /></span>
-                <span><strong>Hours</strong>{hours}</span>
+                <span><strong>Hours</strong>{openingDaysLabel}, {hours}</span>
               </li>
               <li>
                 <span className="contact-page__info-icon"><ContactIcon kind="phone" /></span>

@@ -7,7 +7,7 @@
 .contact-page__hero {
   position: relative;
   overflow-x: clip;
-  padding: 4rem 0 calc(var(--section-space) + 1.5rem);
+  padding: 3.5rem 0 calc(4.5rem + 2.5rem);
   background: var(--mist);
 }
 
@@ -22,12 +22,28 @@
 
 .contact-page__hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: 3rem;
+  gap: 2rem 3rem;
 }
 
-.contact-page__hero-copy h1 {
+.contact-page__hero-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.125rem;
+}
+
+.contact-page__hero-photo {
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+}
+
+.contact-page__hero-photo img {
+  object-position: 40% 45%;
+}
+
+.contact-page__hero-inner h1 {
   max-width: 12ch;
   color: var(--ink);
   font-size: clamp(2.5rem, 5.4vw, 4.5rem);
@@ -36,26 +52,13 @@
 
 .contact-page__lead {
   max-width: 44ch;
-  margin: 1.125rem 0 0;
+  margin: 0 0 1.25rem;
   font-size: 1.1875rem;
 }
 
-.contact-page__same-day {
-  padding: 1.875rem;
-  border-radius: 1.75rem;
-  background: var(--deep);
-  color: #fff;
-}
-
-.contact-page__same-day h2 {
-  margin: 0 0 0.5rem;
-  color: #fff;
-  font-size: 1.875rem;
-}
-
-.contact-page__same-day p {
-  margin: 0 0 1rem;
-  color: var(--on-dark-muted);
+.contact-page__hero-copy .home-hero-button {
+  max-width: 100%;
+  white-space: normal;
 }
 
 .contact-page__button-icon {
@@ -78,27 +81,26 @@
   height: 1.125rem;
 }
 
-.contact-page__same-day .home-hero-button {
-  max-width: 100%;
-  border-color: var(--aqua);
-  white-space: normal;
-}
-
 /* The booking and visit area uses the mockup's rounded white section and two-column grid. */
 .contact-page__booking {
   position: relative;
   scroll-margin-top: 2rem;
   z-index: 1;
   margin-top: -4.5rem;
-  padding: calc(var(--section-space) + 1.5rem) 0 calc(var(--section-space) + 4.5rem);
+  padding: calc(4.5rem + 2.5rem) 0 calc(var(--section-space) + 4.5rem);
   background: #fff;
 }
 
 .contact-page__booking-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: 3rem;
+}
+
+/* Booking is the main task on this page, so Square gets the full row. */
+.contact-page__square-panel {
+  grid-column: 1 / -1;
 }
 
 .contact-page__square-panel {
@@ -113,8 +115,14 @@
   color: var(--ink);
 }
 
+/* Heading and intro sit side by side so the copy spans the wide panel
+   without stretching lines past a readable length. */
 .contact-page__booking-copy {
-  margin-bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: 0.75rem 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .contact-page__booking-copy .contact-page__handwritten {
@@ -123,14 +131,16 @@
 }
 
 .contact-page__booking-copy h2 {
-  margin: 0 0 0.625rem;
+  margin: 0;
+  text-wrap: balance;
   color: var(--ink);
   font-size: clamp(1.75rem, 3vw, 2.375rem);
 }
 
 .contact-page__booking-copy > p:last-child {
-  max-width: 62ch;
+  max-width: 64ch;
   margin: 0;
+  padding-top: 0.35rem;
 }
 
 .contact-page__booking-fallback {
@@ -170,7 +180,7 @@
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  min-height: 31.5rem;
+  min-height: clamp(36rem, 85svh, 52rem);
   border: 3px dashed var(--deep);
   border-radius: 0.75rem;
   padding: 0.625rem;
@@ -184,7 +194,7 @@
   min-width: 0;
   max-width: 100%;
   margin-inline: auto;
-  height: 31.5rem;
+  height: clamp(36rem, 85svh, 52rem);
   border: 0;
   background: #fff;
 }
@@ -279,12 +289,10 @@
 
 .contact-page__social {
   position: relative;
-  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: 1.5rem;
-  margin-top: 1rem;
   padding: 2.125rem 2.375rem 2.625rem;
   border-radius: 2rem;
   background:
@@ -319,7 +327,7 @@
 
 .contact-page__social-links {
   display: flex;
-  justify-self: end;
+  justify-self: start;
   flex-wrap: wrap;
   gap: 0.875rem;
 }
@@ -547,8 +555,9 @@
     gap: 2rem;
   }
 
-  .contact-page__same-day {
-    max-width: 42rem;
+  .contact-page__hero-photo {
+    max-width: 340px;
+    margin-bottom: 2rem;
   }
 
   .contact-page__booking-inner {
@@ -570,16 +579,21 @@
   }
 }
 
+@media (max-width: 760px) {
+  .contact-page__booking-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-page__booking-copy > p:last-child {
+    padding-top: 0;
+  }
+}
+
 @media (max-width: 700px) {
   .contact-page__square-panel {
     padding: 1.75rem 0rem 0.5rem 1.25rem;
   }
 
-  .contact-page__square-surface,
-  .contact-page__square-frame {
-    min-height: 36rem;
-    height: 36rem;
-  }
 }
 
 @media (max-width: 560px) {
@@ -593,12 +607,8 @@
     padding-inline: 1.125rem;
   }
 
-  .contact-page__hero-copy h1 {
+  .contact-page__hero-inner h1 {
     font-size: clamp(2.5rem, 11vw, 3.25rem);
-  }
-
-  .contact-page__same-day {
-    padding: 1.5rem;
   }
 
   .contact-page__booking,
@@ -611,12 +621,6 @@
   .contact-page__square-panel {
     padding: 1.75rem 0rem 0.5rem 1.25rem;
     border-radius: 1.25rem;
-  }
-
-  .contact-page__square-surface,
-  .contact-page__square-frame {
-    min-height: 38rem;
-    height: 38rem;
   }
 
   .contact-page__studio {
@@ -690,7 +694,6 @@
 }
 
 /* Offset shape behind each card. Solid colour, no outline. */
-.contact-page__same-day,
 .contact-page__square-panel,
 .contact-page__studio,
 .contact-page__social,
@@ -701,7 +704,6 @@
   --oy: 12px;
 }
 
-.contact-page__same-day::before,
 .contact-page__square-panel::before,
 .contact-page__studio::before,
 .contact-page__social::before,
@@ -709,12 +711,10 @@
   content: none;
 }
 
-.contact-page__same-day { --offset: var(--aqua); }
 .contact-page__studio { --offset: var(--r3); }
 .contact-page__why { --offset: var(--aqua); --ox: -12px; }
 
 /* A solid shadow makes the offset visible behind each card's own background. */
-.contact-page__same-day,
 .contact-page__studio,
 .contact-page__why {
   box-shadow: var(--ox) var(--oy) 0 var(--offset);
@@ -752,12 +752,6 @@
   height: max(var(--s), 2.25rem);
 }
 
-/* Social card: text appears on the left and links on the right on wider screens.
-   Keeping text first in the DOM preserves the reading order on phones too. */
-.contact-page__social {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
 /* Soft backdrop blobs, same idea as the photo collages. */
 .contact-page__blob {
   position: absolute;
@@ -766,14 +760,6 @@
   opacity: var(--blob-o, 0.2);
   border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
   pointer-events: none;
-}
-
-.contact-page__blob--hero {
-  --blob-o: 0.3;
-  top: -3rem;
-  right: -4rem;
-  width: min(30rem, 80%);
-  aspect-ratio: 1.15;
 }
 
 .contact-page__blob--booking-a {
@@ -820,10 +806,9 @@
 }
 
 @media (max-width: 560px) {
-  .contact-page__blob--hero {
-    top: 15rem;
-    right: -2rem;
-    width: min(24rem, 85%);
+  /* On phones the photo would push booking down; the widget matters more. */
+  .contact-page__hero-photo {
+    display: none;
   }
 
   .contact-page__social {
@@ -834,7 +819,6 @@
     justify-self: stretch;
   }
 
-  .contact-page__same-day,
   .contact-page__square-panel,
   .contact-page__studio,
   .contact-page__social {

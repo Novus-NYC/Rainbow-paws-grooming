@@ -55,7 +55,7 @@ export const businessInfo = {
       "https://www.google.com/maps/search/?api=1&query=660+Hegeman+Ave+Brooklyn+NY+11207",
   },
   appointmentNote: "Private studio, by appointment.",
-  openingDays: [],
+  openingDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
   hours: "11:00 AM to 7:00 PM",
   socialLinks: [
     {
@@ -125,3 +125,7 @@ export const faqPhoto = {
   src: "/wynter/wynter-white-dog-portrait.webp",
   alt: "Wynter smiling beside a white dog wearing a patterned bandana",
 } as const
+
+/** Short label for the regular schedule, e.g. "Every day". */
+export const openingDaysLabel =
+  businessInfo.openingDays.length === 7 ? "Every day" : businessInfo.openingDays.join(", ")
