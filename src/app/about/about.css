@@ -105,6 +105,11 @@
   gap: 56px;
 }
 
+.about-page__areas-copy {
+  position: sticky;
+  top: calc(var(--nav-height) + 40px);
+}
+
 .about-page__area-list {
   display: flex;
   flex-wrap: wrap;
@@ -204,6 +209,7 @@
   }
 
   .about-page__areas-copy {
+    position: static;
     max-width: 720px;
   }
 }
