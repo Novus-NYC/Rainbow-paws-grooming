@@ -9,7 +9,7 @@ import type { Metadata } from "next"
 import { GroomingIllustration } from "@/lib/components/visuals/grooming-illustrations"
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
 import { VisitSteps } from "@/lib/components/sections/visit-steps"
-import { primaryActions } from "@/lib/data/business"
+import { groomingPhoto, heroPortrait, primaryActions } from "@/lib/data/business"
 import {
   Accent,
   BurstDoodle,
@@ -35,6 +35,24 @@ const serviceAreas = [
   "Crown Heights",
   "Howard Beach",
   "Flatbush",
+] as const
+
+const beliefs = [
+  {
+    id: "about-vision",
+    title: "My Vision",
+    body: "My vision is to create a welcoming space for dogs who have been overlooked, turned away, or misunderstood, where they can finally feel safe. At Rainbow Paws Grooming, I aim to be the first choice for pet parents of anxious dogs, offering compassionate, specialized grooming. I strive to provide an experience built on trust, and I cater to the needs of younger pups too, ensuring that every dog feels comfortable and cared for.",
+  },
+  {
+    id: "about-specialty",
+    title: "Specialty Grooming Tailored to Your Dog",
+    body: "Every dog is unique, which is why my grooming is designed to cater to your dog’s specific needs. As an experienced groomer, I provide personalized one-on-one grooming that addresses everything from routine maintenance to specialized care for senior, medically compromised, fearful, and first-time puppies.",
+  },
+  {
+    id: "about-philosophy",
+    title: "My Philosophy",
+    body: "My job isn’t to force your dog through the grooming process; it’s to adjust the experience to fit your dog’s needs. Some dogs require more than just a haircut; they need a groomer who has the patience and experience to handle their unique challenges. That’s exactly why Rainbow Paws Grooming was established in Brooklyn. Every appointment is focused on building trust and reducing stress so your dog feels more comfortable with grooming over time.",
+  },
 ] as const
 
 export default function AboutPage() {
@@ -63,8 +81,8 @@ export default function AboutPage() {
                             <div className="home-hero-photo-frame">
                               <Image
                                 className="home-hero-photo"
-                                src="/wynter/wynter-4.webp"
-                                alt="Wynter seated with a small black-and-tan dog on her lap."
+                                src={groomingPhoto.src}
+                                alt={groomingPhoto.alt}
                                 fill
                                 priority
                                 sizes="(max-width: 760px) 78vw, (max-width: 980px) 420px, 36vw"
@@ -201,75 +219,30 @@ export default function AboutPage() {
           <div className="about-page__areas-copy">
             <h2 id="about-page-areas-title">Areas we serve</h2>
             <p>
-              In areas like East New York, Brownsville, and Canarsie, you can
-              find a patient dog groomer who caters to anxious dogs or dogs who
-              aren’t groomed often. If you’re searching for dog grooming in
-              Brooklyn or looking for anxious dog grooming or first-time puppy
-              grooming, many clients travel from Bedford-Stuyvesant, Park Slope,
-              Crown Heights, and Howard Beach. Residents in Flatbush can also
-              access top-notch dog grooming services, including creative
-              grooming.
+              My studio is in East New York, and I’m a patient groomer for
+              anxious dogs and dogs who aren’t groomed often. Clients travel
+              from all over Brooklyn, including the neighborhoods below.
             </p>
 
-            <ul className="about-page__area-list" aria-label="Service areas">
+            <ul className="about-page__area-list" aria-label="Neighborhoods clients travel from">
               {serviceAreas.map((area) => (
                 <li key={area}>{area}</li>
               ))}
             </ul>
           </div>
 
-          <div className="about-page__disclosures">
-            <details>
-              <summary>My Vision</summary>
-              <p>
-                My vision is to create a welcoming space for dogs who have been
-                overlooked, turned away, or misunderstood, where they can
-                finally feel safe. At Rainbow Paws Grooming, I aim to be the
-                first choice for pet parents searching for an anxious dog
-                groomer, offering compassionate and specialized dog grooming in
-                Brooklyn. I strive to provide an experience built on trust,
-                whether you are looking for dog grooming near me or exploring
-                East NY dog grooming options. Additionally, I cater to the needs
-                of younger pups with our puppy grooming services, ensuring that
-                every dog feels comfortable and cared for.
-              </p>
-            </details>
-
-            <details>
-              <summary>Specialty Grooming Tailored to Your Dog</summary>
-              <p>
-                Every dog is unique, which is why my dog grooming services in
-                Brooklyn are designed to cater to your dog’s specific needs. As
-                an experienced anxious dog groomer, I provide personalized
-                one-on-one grooming that addresses everything from routine
-                maintenance to specialized care for senior, medically
-                compromised, fearful, and first-time puppies. If you’re
-                searching for calm dog grooming in Brooklyn, I ensure that each
-                experience is tailored to suit your dog’s individual
-                requirements.
-              </p>
-            </details>
-
-            <details>
-              <summary>My Philosophy</summary>
-              <p>
-                My job isn’t to force your dog through the grooming process; it’s
-                to adjust the experience to fit your dog’s needs. Some dogs
-                require more than just a haircut; they need the attention of an
-                anxious dog groomer who has the patience and experience to
-                handle their unique challenges. That’s exactly why Rainbow Paws
-                Grooming was established in Brooklyn. Every appointment is
-                focused on building trust and reducing stress so your dog feels
-                more comfortable with grooming over time. If you’re looking for
-                dog grooming near Brooklyn, including East NY, know that I’m
-                here to help.
-              </p>
-            </details>
+          <div className="about-page__beliefs">
+            {beliefs.map((belief) => (
+              <section key={belief.title} className="about-page__belief" aria-labelledby={belief.id}>
+                <h3 id={belief.id}>{belief.title}</h3>
+                <p>{belief.body}</p>
+              </section>
+            ))}
           </div>
         </div>
       </section>
 
-      <VisitSteps />
+      <VisitSteps photo={heroPortrait} />
       <ReviewsSection />
     </div>
   )

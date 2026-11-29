@@ -108,72 +108,60 @@
 .about-page__area-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 26px 0 0;
+  gap: 8px 22px;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .about-page__area-list li {
-  padding: 6px 16px;
-  border: 2px solid var(--deep);
-  border-radius: 999px;
-  background: transparent;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.about-page__disclosures {
-  border-top: 1px solid var(--border);
-}
-
-.about-page__disclosures details {
-  border-bottom: 1px solid var(--border);
-}
-
-.about-page__disclosures summary {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px 0;
+  gap: 8px;
   color: var(--ink);
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-  font-weight: 600;
-  line-height: 1.25;
-  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-.about-page__disclosures summary::-webkit-details-marker {
-  display: none;
-}
-
-.about-page__disclosures summary::after {
-  display: grid;
+.about-page__area-list li::before {
+  width: 7px;
+  height: 7px;
   flex: none;
-  width: 34px;
-  height: 34px;
-  place-items: center;
   border-radius: 50%;
   background: var(--aqua);
+  content: "";
+}
+
+.about-page__beliefs {
+  display: grid;
+  gap: 32px;
+}
+
+.about-page__belief {
+  padding-top: 18px;
+  border-top: 3px solid var(--belief-accent, var(--aqua));
+}
+
+.about-page__belief:nth-child(2) {
+  --belief-accent: var(--r3);
+}
+
+.about-page__belief:nth-child(3) {
+  --belief-accent: var(--r7);
+}
+
+.about-page__belief h3 {
+  margin-bottom: 10px;
   color: var(--ink);
-  content: "+";
-  font: 700 22px/1 var(--font-body);
-  transition: transform 0.3s ease;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
 }
 
-.about-page__disclosures details[open] summary::after {
-  transform: rotate(45deg);
-}
-
-.about-page__disclosures details p {
+.about-page__belief p {
   max-width: 64ch;
   margin: 0;
-  padding: 0 26px 20px 0;
   color: var(--ink);
-  font-size: 1rem;
   line-height: 1.65;
 }
 
@@ -274,21 +262,17 @@
   }
 
   .about-page__area-list {
-    gap: 8px;
+    gap: 8px 18px;
   }
 
-  .about-page__disclosures summary {
-    padding-block: 17px;
+  .about-page__beliefs {
+    gap: 26px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .about-page__portrait-wrap .home-hero-photo-frame {
     animation: none;
-  }
-
-  .about-page__disclosures summary::after {
-    transition: none;
   }
 }
 
