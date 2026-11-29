@@ -3,6 +3,7 @@ import "@/lib/components/visuals/photo-frames.css"
 import "@/lib/components/sections/reviews-section.css"
 import Link from "next/link"
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/data/page-metadata"
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
 import {
   Accent,
@@ -16,10 +17,11 @@ import { PhotoFrame, PhotoShapeDefs } from "@/lib/components/visuals/photo-frame
 import { businessInfo, openingDaysLabel, primaryActions } from "@/lib/data/business"
 import { faqs } from "@/lib/data/support"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: `Book an appointment or contact ${businessInfo.name}.`,
-}
+  path: "/contact",
+})
 
 const contactFaqs = faqs.filter((item) => item.placement.contact === "list")
 

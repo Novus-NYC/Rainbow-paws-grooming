@@ -6,6 +6,7 @@ import "@/lib/components/visuals/photo-frames.css"
 import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/data/page-metadata"
 import { GroomingIllustration } from "@/lib/components/visuals/grooming-illustrations"
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
 import { VisitSteps } from "@/lib/components/sections/visit-steps"
@@ -20,11 +21,11 @@ import {
 } from "@/lib/components/visuals/photo-accents"
 import { PhotoFrame, PhotoShapeDefs } from "@/lib/components/visuals/photo-frames"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
-  description:
-    "Over 16 years of grooming, a veterinary technician background, and a studio built around patience.",
-}
+  description: "Over 16 years of grooming, a veterinary technician background, and a studio built around patience.",
+  path: "/about",
+})
 
 const serviceAreas = [
   "East New York",

@@ -9,6 +9,14 @@ export type SocialLink = {
   handle: string
 }
 
+/**
+ * Public address of this build, used for share previews and structured data.
+ * Set NEXT_PUBLIC_SITE_URL when the site moves to its permanent domain.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://rainbow-paws-grooming.vercel.app"
+).replace(/\/$/, "")
+
 export type BusinessInfo = {
   name: string
   shortName: string
@@ -29,6 +37,8 @@ export type BusinessInfo = {
   appointmentNote: string
   openingDays: readonly string[]
   hours: string
+  /** 24-hour opening and closing times for structured data. */
+  hoursRange: { opens: string; closes: string }
   socialLinks: SocialLink[]
 }
 
@@ -57,6 +67,7 @@ export const businessInfo = {
   appointmentNote: "Private studio, by appointment.",
   openingDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
   hours: "11:00 AM to 7:00 PM",
+  hoursRange: { opens: "11:00", closes: "19:00" },
   socialLinks: [
     {
       label: "Instagram",

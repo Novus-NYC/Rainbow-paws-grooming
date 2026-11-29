@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import type { CSSProperties } from "react"
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/data/page-metadata"
 import { PhotoFrame, PhotoShapeDefs } from "@/lib/components/visuals/photo-frames"
 import { Accent, HeartDoodle, PawPrint, SparkleDoodle } from "@/lib/components/visuals/photo-accents"
 import { GroomingIllustration } from "@/lib/components/visuals/grooming-illustrations"
@@ -15,10 +16,11 @@ import GalleryShowMore from "./gallery-show-more"
 import { businessInfo, primaryActions } from "@/lib/data/business"
 import { galleryCategories, type GalleryCategory, type GalleryPhoto } from "@/lib/data/gallery"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Gallery",
   description: `Real dogs and grooming photos from ${businessInfo.name}.`,
-}
+  path: "/gallery",
+})
 
 /** How many items each category shows before "Show more": one row of each layout. */
 const INITIAL_PAIRS = 2

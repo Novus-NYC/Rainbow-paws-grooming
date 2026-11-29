@@ -4,6 +4,7 @@ import "@/lib/components/visuals/photo-frames.css"
 import "@/lib/components/visuals/photo-collage.css"
 import Link from "next/link"
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/data/page-metadata"
 import {
   Accent,
   BoneDoodle,
@@ -26,10 +27,11 @@ import {
   servicesPageIntro,
 } from "@/lib/data/services"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services & Pricing",
   description: `Grooming services and starting prices from ${businessInfo.name}.`,
-}
+  path: "/services",
+})
 
 const heroPhotos: CollageItem[] = [
   {

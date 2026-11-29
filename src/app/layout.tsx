@@ -2,7 +2,9 @@ import "./globals.css"
 import "@/lib/components/chrome/site-chrome.css"
 import Navbar from "@/lib/components/chrome/navbar"
 import Footer from "@/lib/components/chrome/footer"
-import { businessInfo } from "@/lib/data/business"
+import { businessInfo, siteUrl } from "@/lib/data/business"
+import { sharedOpenGraph } from "@/lib/data/page-metadata"
+import { localBusinessJsonLd, toJsonLdScript } from "@/lib/data/structured-data"
 import { Caveat, Figtree, Fraunces } from "next/font/google"
 import type { Metadata } from "next"
 
@@ -29,13 +31,24 @@ const caveat = Caveat({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: businessInfo.name,
     template: `%s | ${businessInfo.shortName}`,
   },
   description: businessInfo.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    ...sharedOpenGraph,
+    title: businessInfo.name,
+    description: businessInfo.description,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: "/logo/rainbow-paws-dog-mark.png",
+    // Listed explicitly: a config `icons` object stops Next from linking app/apple-icon.tsx on its own.
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
   },
 }
 
@@ -50,6 +63,10 @@ export default function RootLayout({
       className={`${fraunces.variable} ${figtree.variable} ${caveat.variable}`}
     >
       <body className="min-h-screen flex flex-col font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: toJsonLdScript(localBusinessJsonLd()) }}
+        />
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
