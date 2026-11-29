@@ -20,7 +20,7 @@
 .services-page__hero {
   position: relative;
   overflow: clip;
-  padding-block: 64px calc(var(--section-space) + 24px);
+  padding-block: 64px 56px;
   background: var(--mist);
 }
 
@@ -57,7 +57,8 @@
 }
 
 .services-page__packages {
-  padding-block: var(--section-space);
+  /* extra bottom room: the reviews section overlaps upward by 72px plus its wave */
+  padding-block: 64px calc(var(--section-space) + 72px);
   background: var(--surface);
 }
 
@@ -66,7 +67,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   align-items: stretch;
-  margin-top: 44px;
+  margin-top: 0;
   gap: 24px;
 }
 
@@ -123,6 +124,27 @@
   align-self: flex-start;
   font-family: var(--font-body);
   font-size: 0.9rem;
+}
+
+.services-page__duration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -2px 0 0;
+  color: var(--deep);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.services-page__duration svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
 }
 
 .services-page__features {
@@ -278,9 +300,28 @@
   line-height: 1.2;
 }
 
-.services-page__color-note {
-  margin-top: 12px;
+.services-page__color-rules {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
   font-size: 0.9375rem;
+}
+
+.services-page__color-rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.services-page__color-rules svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  color: var(--r7);
 }
 
 .services-page__actions {
@@ -473,7 +514,7 @@
 
 @media (max-width: 700px) {
   .services-page__hero {
-    padding-block: 48px 64px;
+    padding-block: 48px 40px;
   }
 
   .services-page__hero-inner,
@@ -486,7 +527,7 @@
   }
 
   .services-page__packages {
-    padding-block: 64px 112px;
+    padding-block: 64px 168px;
   }
 
   .services-page__cards {

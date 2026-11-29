@@ -160,6 +160,14 @@ export default function ServicesPage() {
                       />
                     ))}
                   </div>
+                  <p className="services-page__duration">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span className="sr-only">Appointment length: </span>
+                    {service.duration}
+                  </p>
                   <ul className="services-page__features">
                     {service.includes.map((feature) => (
                       <li key={feature}>
@@ -230,13 +238,14 @@ export default function ServicesPage() {
                 <p className="services-page__starting-price">Starts at {colorStudio.startingPrice}</p>
                 <p>{colorStudio.description}</p>
                 <p className="services-page__lightener-note">{colorStudio.lightenerNote}</p>
-                <p className="services-page__color-note">
-                  Coloring services must be booked alongside a Comfort Bath, Refresh Groom, or our
-                  Paws Signature grooming package. It is not a stand-alone service. Full body
-                  transformations require a free consultation in advance and are not suitable for
-                  puppies under 9 months, or dogs that are behaviorally challenging or receiving a
-                  Miracle Makeover.
-                </p>
+                <ul className="services-page__color-rules" aria-label="Before booking color">
+                  {colorStudio.bookingRules.map((rule) => (
+                    <li key={rule}>
+                      <PawPrint />
+                      <span>{rule}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </section>
 
