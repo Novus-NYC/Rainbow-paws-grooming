@@ -1,13 +1,12 @@
 import Link from "next/link"
 import Image from "next/image"
 import { businessInfo, navigation, openingDaysLabel, primaryActions } from "@/lib/data/business"
-import { sameDayBookingNote } from "@/lib/data/support"
 
 export default function Footer() {
   const address = businessInfo.address
 
   return (
-    <footer className="site-footer section-wave">
+    <footer className="site-footer section-rainbow">
       <div className="footer-inner">
         <div className="footer-lead">
           <h2>Give your dog a <em>calmer groom.</em></h2>
@@ -22,7 +21,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-columns">
-          <div>
+          <div className="footer-about">
             <div className="footer-brand">
               <Image
                 src="/logo/rainbow-paws-dog-mark.png"
@@ -32,7 +31,32 @@ export default function Footer() {
               />
               <h3>{businessInfo.name}</h3>
             </div>
-            <p>Private, home-based grooming for dogs who need extra patience and comfort.</p>
+            <p className="footer-tagline">
+              Private, home-based grooming for dogs who need extra patience and comfort.
+            </p>
+          </div>
+
+          <nav aria-label="Footer navigation">
+            <h3>Explore</h3>
+            <div className="footer-explore-links">
+              {navigation.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+
+          <div>
+            <h3>Contact</h3>
+            <a href={businessInfo.phone.href}>{businessInfo.phone.display}</a>
+            <a href={address.mapsUrl} target="_blank" rel="noreferrer">
+              {address.street}, {address.city}, {address.region} {address.postalCode}
+            </a>
+            <p>
+              {openingDaysLabel ? `${openingDaysLabel}, ` : ""}
+              {businessInfo.hours}
+            </p>
             <div className="footer-socials">
               {businessInfo.socialLinks.map((item) => (
                 <a
@@ -48,33 +72,6 @@ export default function Footer() {
               ))}
             </div>
           </div>
-
-          <nav aria-label="Footer navigation">
-            <h3>Explore</h3>
-            <div className="footer-explore-links">
-              {navigation.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </nav>
-
-          <div>
-            <h3>Visit</h3>
-            <a href={address.mapsUrl} target="_blank" rel="noreferrer">
-              {address.street}<br />
-              {address.city}, {address.region} {address.postalCode}
-            </a>
-            <a href={businessInfo.phone.href}>{businessInfo.phone.display}</a>
-          </div>
-
-          <div>
-            <h3>Hours</h3>
-            {openingDaysLabel && <p>{openingDaysLabel}</p>}
-            <p>{businessInfo.hours}</p>
-            <p>{sameDayBookingNote}</p>
-          </div>
         </div>
 
         <div className="footer-bottom">
@@ -84,7 +81,6 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="footer-rainbow" aria-hidden="true" />
     </footer>
   )
 }

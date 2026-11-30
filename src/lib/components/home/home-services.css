@@ -65,14 +65,14 @@
 }
 
 .home-services__button--primary {
-  border-color: var(--aqua);
-  background: var(--aqua);
-  color: var(--ink);
+  border-color: var(--deep);
+  background: var(--deep);
+  color: #fff;
 }
 
 .home-services__button--primary:hover {
-  border-color: var(--action-hover);
-  background: var(--action-hover);
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
 .home-services__button--outline {
@@ -135,7 +135,7 @@
 .home-services__price small {
   display: block;
   margin-top: 0.3rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 

@@ -2,9 +2,7 @@
   position: relative;
   z-index: 8;
   width: 100%;
-  margin-top: -72px;
-  margin-bottom: -72px;
-  padding: 128px 0 176px;
+  padding: clamp(4rem, 7vw, 6rem) 0 clamp(4.5rem, 8vw, 6.5rem);
   background: var(--tint);
   --section-edge: var(--tint);
   color: var(--ink);
@@ -12,179 +10,199 @@
 
 .home-faqs__inner {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: start;
-  gap: 56px;
+  gap: 40px 72px;
   width: min(100%, 1120px);
   margin: 0 auto;
   padding-inline: 22px;
 }
 
-.home-faqs__studio-photo {
-  width: min(100% - 0.75rem, 330px);
-  margin: 0 auto;
+/* the intro stays in view while the questions scroll, like Services */
+.home-faqs__intro {
+  position: sticky;
+  top: 130px;
 }
 
-.home-faqs__studio-frame {
-  position: relative;
-  isolation: isolate;
-  container-type: inline-size;
-  aspect-ratio: 2 / 3;
+.home-faqs__intro h2 {
+  margin-bottom: 1rem;
 }
 
-.home-faqs__studio-image {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border: 6px solid #fff;
-  border-radius: 0.65rem;
-  background: var(--surface);
-  box-shadow: 0.55rem 0.55rem 0 var(--aqua);
-  rotate: -1.5deg;
+.home-faqs__lead {
+  max-width: 34ch;
+  margin: 0 0 1.75rem;
+  font-size: var(--text-lead);
+  line-height: 1.55;
 }
 
-.home-faqs__studio-image img {
-  object-fit: cover;
-  object-position: center 40%;
+.home-faqs__contact {
+  max-width: 34ch;
+  margin: 0;
+  line-height: 1.55;
 }
 
-.home-faqs__content h2 {
-  margin-bottom: 1.4rem;
-  font-weight: 650;
+.home-faqs__contact a {
+  color: var(--deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
 }
 
-.home-faqs__accordion {
+.home-faqs__hours {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+}
+
+.good-to-know__list {
   border-bottom: 2px solid var(--border);
 }
 
-.home-faqs__accordion details {
+.good-to-know__list details + details {
   border-top: 2px solid var(--border);
 }
 
-.home-faqs__accordion summary {
+.good-to-know__list summary {
   display: flex;
   min-height: 52px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 0;
+  padding: 20px 0;
   cursor: pointer;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.2;
   list-style: none;
 }
 
-.home-faqs__accordion summary::-webkit-details-marker {
+.good-to-know__list summary::-webkit-details-marker {
   display: none;
 }
 
-.home-faqs__accordion summary::marker {
+.good-to-know__list summary::marker {
   content: "";
 }
 
-.home-faqs__accordion summary::after {
+.good-to-know__list summary::after {
   display: grid;
   flex: none;
   width: 34px;
   height: 34px;
   place-items: center;
   border-radius: 50%;
-  background: var(--aqua);
-  color: var(--ink);
+  background: var(--deep);
+  color: #fff;
   content: "+";
   font-family: var(--font-body);
   font-size: 22px;
   font-weight: 700;
   line-height: 1;
-  transition: transform 250ms ease;
 }
 
-.home-faqs__accordion details[open] summary::after {
-  transform: rotate(45deg);
+.good-to-know__list details[open] summary::after {
+  transform: none;
+  rotate: none;
+  content: "\2212";
 }
 
-.home-faqs__accordion details > p {
+.good-to-know__list details > p {
   max-width: 56ch;
   margin: 0;
-  padding: 0 50px 18px 0;
+  padding: 0 50px 0 0;
 }
 
-.home-faqs__more {
-  margin-top: 22px;
+/* one gap under every open answer, whether it's a sentence or the step list */
+.good-to-know__list details[open] {
+  padding-bottom: 28px;
+}
+
+/* Visit steps inside the first answer: a dotted line linking colored dots. */
+.home-faqs__steps {
+  display: grid;
+  gap: 16px;
+  margin: 4px 0 0;
+  padding: 0 50px 0 0;
+  list-style: none;
+}
+
+.home-faqs__steps li {
+  display: block;
+  position: relative;
+  padding-left: 40px;
+  line-height: 1.55;
+}
+
+.home-faqs__steps li::before {
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--step-color);
+  content: "";
+}
+
+/* the dotted connector runs from each dot down to the next one;
+   the last dot trails off in a short tail */
+.home-faqs__steps li::after {
+  position: absolute;
+  top: calc(0.2em + 22px);
+  bottom: -14px;
+  left: 8px;
+  border-left: 2px dotted #7fa8a3;
+  content: "";
+}
+
+.home-faqs__steps li:last-child::after {
+  bottom: auto;
+  height: 14px;
+}
+
+.home-faqs__steps strong {
+  font-weight: 700;
 }
 
 .home-faqs__all-link {
-  display: inline-flex;
-  min-height: 50px;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 24px;
-  border: 2px solid var(--aqua);
-  border-radius: var(--radius-control);
-  background: var(--aqua);
-  color: var(--ink);
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--deep);
   font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  transition: transform 250ms ease, background-color 250ms ease;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 .home-faqs__all-link:hover {
-  border-color: var(--action-hover);
-  background: var(--action-hover);
-  transform: translateY(-2px);
+  color: var(--ink);
 }
 
 @media (max-width: 980px) {
-  .home-faqs {
-    margin-top: -44px;
-    margin-bottom: -24px;
-    padding-top: 64px;
-    padding-bottom: 76px;
-  }
-
   .home-faqs__inner {
     grid-template-columns: 1fr;
-    gap: 42px;
+  }
+
+  .home-faqs__intro {
+    position: static;
   }
 }
 
 @media (max-width: 560px) {
-  .home-faqs {
-    padding-top: 52px;
-    padding-bottom: 60px;
-    margin-bottom: -12px;
-  }
-
   .home-faqs__inner {
-    gap: 26px;
+    gap: 30px;
     padding-inline: 18px;
   }
 
-  .home-faqs__accordion summary {
-    font-size: 18px;
+  .good-to-know__list summary {
+    font-size: 19px;
   }
 
-  .home-faqs__accordion details > p {
+  .good-to-know__list details > p,
+  .home-faqs__steps {
     padding-right: 0;
-    padding-bottom: 16px;
-  }
-
-  .home-faqs__all-link {
-    width: 100%;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .home-faqs__accordion summary::after,
-  .home-faqs__all-link {
-    transition: none;
-  }
-
-  .home-faqs__all-link:hover {
-    transform: none;
-  }
-}

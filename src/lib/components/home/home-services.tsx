@@ -30,19 +30,13 @@ export function HomeServices() {
             >
               View Full Menu
             </Link>
-            <Link
-              className="home-services__button home-services__button--outline"
-              href={primaryActions.booking.href}
-            >
-              Book an Appointment
-            </Link>
           </div>
         </div>
 
         <ul className="home-services__list">
           {groomingServices.map((service, index) => {
             const price = service.prices[0]
-            const audience = price && "appliesTo" in price ? price.appliesTo.split(/\s+/)[0] : undefined
+            const audience = price && "appliesTo" in price ? price.appliesTo : undefined
 
             return (
               <li className="home-services__row" key={service.name}>
@@ -57,7 +51,7 @@ export function HomeServices() {
                   {price?.amount}
                   {audience && <small>{audience}</small>}
                 </div>
-                <p>{service.summary}</p>
+                <p>{service.teaser}</p>
               </li>
             )
           })}

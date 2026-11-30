@@ -1,6 +1,5 @@
 import "@/lib/components/home/home-sections.css"
 import "@/lib/components/home/homepage-about.css"
-import "@/lib/components/sections/visit-steps.css"
 import "@/lib/components/home/home-services.css"
 import "@/lib/components/home/home-gallery.css"
 import "@/lib/components/sections/reviews-section.css"
@@ -9,7 +8,6 @@ import "@/lib/components/visuals/photo-frames.css"
 import { HomeHero } from "@/lib/components/home/home-hero"
 import { TrustBanner } from "@/lib/components/home/trust-banner"
 import HomepageAbout from "@/lib/components/home/homepage-about"
-import { VisitSteps } from "@/lib/components/sections/visit-steps"
 import { HomeServices } from "@/lib/components/home/home-services"
 import { HomeGallery } from "@/lib/components/home/home-gallery"
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
@@ -26,10 +24,9 @@ export default function HomePage() {
         imagePosition="50% 50%"
         meetHref="/about"
       />
-      <VisitSteps showBooking={false} />
-      <HomeServices />
       <HomeGallery />
       <ReviewsSection showBooking={false} />
+      <HomeServices />
       <HomeFaqs />
     </>
   )

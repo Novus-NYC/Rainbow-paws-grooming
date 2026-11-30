@@ -119,3 +119,10 @@ h3 {
     --nav-height: 4.375rem;
   }
 }
+
+/* Small handwritten label above a section heading (matches the About page notes). */
+.section-note {
+  margin: 0 0 6px;
+  color: var(--deep);
+  font: 600 1.625rem/1 var(--font-handwritten);
+}

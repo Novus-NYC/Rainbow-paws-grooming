@@ -26,14 +26,14 @@ export function HomeHero() {
             >
               {primaryActions.services.label}
             </Link>
-            <p className="home-hero-rating">
-              <span className="home-hero-rating-marks" aria-hidden="true">
-                <span className="home-hero-rating-google">G</span>
-                <span className="home-hero-rating-stars">★★★★★</span>
-              </span>
-              <span>{reviewSummary.rating} · {reviewSummary.count} {reviewSummary.platform} reviews</span>
-            </p>
           </div>
+          <p className="home-hero-rating">
+            <span className="home-hero-rating-marks" aria-hidden="true">
+              <span className="home-hero-rating-google">G</span>
+              <span className="home-hero-rating-stars">★★★★★</span>
+            </span>
+            <span>{reviewSummary.rating} · {reviewSummary.count} {reviewSummary.platform} reviews</span>
+          </p>
         </div>
 
         <div className="home-hero-visual">
@@ -63,7 +63,6 @@ export function HomeHero() {
                 </div>
               </div>
             </div>
-            <p className="home-hero-note">no rush, ever</p>
           </div>
         </div>
       </div>

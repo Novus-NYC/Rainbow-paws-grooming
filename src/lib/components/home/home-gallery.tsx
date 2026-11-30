@@ -2,12 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useLayoutEffect, useRef, useState } from "react"
-import {
-  BurstDoodle,
-  PawPrint,
-  SparkleDoodle,
-} from "@/lib/components/visuals/photo-accents"
+import { useEffect, useRef, useState } from "react"
 import { primaryActions } from "@/lib/data/business"
 import { homepageGalleryItems } from "@/lib/data/gallery"
 
@@ -19,106 +14,65 @@ const galleryColors = [
   "var(--r2)",
 ] as const
 
-const galleryDecorations = [
-  BurstDoodle,
-  PawPrint,
-  SparkleDoodle,
-  BurstDoodle,
-  PawPrint,
-] as const
-
-const galleryGroups = [0, 1, 2]
-const slideCount = homepageGalleryItems.length
-
+/**
+ * Paged strip: three whole cards per page on desktop, one on phones.
+ * The last page lines up with the end of the strip, so seven cards page as
+ * 1 to 3, 4 to 6, then 5 to 7, and no page is ever half empty.
+ */
 export function HomeGallery() {
-  const scrollerRef = useRef<HTMLDivElement>(null)
-  const groupsRef = useRef<Array<HTMLUListElement | null>>([])
-  const loopRef = useRef({ start: 0, stride: 0 })
-  const loopTimerRef = useRef<number | null>(null)
-  const [activeSlide, setActiveSlide] = useState(0)
+  const trackRef = useRef<HTMLUListElement>(null)
+  const [page, setPage] = useState(0)
+  const [pageCount, setPageCount] = useState(1)
 
-  useLayoutEffect(() => {
-    const scroller = scrollerRef.current
-    const groups = groupsRef.current
-    const middleGroup = groups[1]
-    const firstGroup = groups[0]
-    const firstCard = middleGroup?.firstElementChild
+  function measure() {
+    const track = trackRef.current
+    const card = track?.firstElementChild as HTMLElement | null
+    if (!track || !card) return null
 
-    if (!scroller || !middleGroup || !firstGroup || !firstCard) return
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0
+    const step = card.offsetWidth + gap
+    const perView = Math.max(1, Math.round((track.clientWidth + gap) / step))
+    const pages = Math.ceil(homepageGalleryItems.length / perView)
+    const maxScroll = track.scrollWidth - track.clientWidth
 
-    const updateMeasurements = () => {
-      const scrollLeft = scroller.scrollLeft
-      const firstRect = firstGroup.getBoundingClientRect()
-      const middleRect = middleGroup.getBoundingClientRect()
-      const stride = middleRect.left - firstRect.left
-      const cardRect = firstCard.getBoundingClientRect()
-      const center = getComputedStyle(firstCard).scrollSnapAlign === "center"
-      const alignment = center ? (scroller.clientWidth - cardRect.width) / 2 : 0
-      const start = cardRect.left - scroller.getBoundingClientRect().left + scrollLeft - alignment
-
-      if (stride <= 0) return
-
-      loopRef.current = { start, stride }
-      scroller.scrollLeft = start
-    }
-
-    updateMeasurements()
-
-    const resizeObserver = new ResizeObserver(updateMeasurements)
-    resizeObserver.observe(scroller)
-    resizeObserver.observe(firstGroup)
-
-    return () => {
-      resizeObserver.disconnect()
-      if (loopTimerRef.current !== null) window.clearTimeout(loopTimerRef.current)
-    }
-  }, [])
-
-  function handleScroll() {
-    const scroller = scrollerRef.current
-    const { start, stride } = loopRef.current
-
-    if (!scroller || stride <= 0) return
-
-    const scrollLeft = scroller.scrollLeft
-    const step = stride / slideCount
-    const slide = Math.round((scrollLeft - start) / step)
-    const nextSlide = ((slide % slideCount) + slideCount) % slideCount
-    setActiveSlide(nextSlide)
-
-    // Recenter only after scrolling settles. Adjusting scrollLeft mid-smooth-scroll
-    // changes the browser's animation target and can make the strip jump.
-    if (loopTimerRef.current !== null) window.clearTimeout(loopTimerRef.current)
-    loopTimerRef.current = window.setTimeout(() => {
-      const currentScroller = scrollerRef.current
-      if (!currentScroller) return
-
-      const distanceFromMiddle = currentScroller.scrollLeft - start
-      if (distanceFromMiddle < -step / 2) {
-        currentScroller.scrollLeft += stride
-      } else if (distanceFromMiddle >= stride - step / 2) {
-        currentScroller.scrollLeft -= stride
-      }
-    }, 220)
+    return { track, step, perView, pages, maxScroll }
   }
 
-  function moveStrip(direction: -1 | 1) {
-    const scroller = scrollerRef.current
+  function syncPage() {
+    const m = measure()
+    if (!m) return
 
-    if (!scroller) return
+    const atEnd = m.track.scrollLeft >= m.maxScroll - 4
+    const current = Math.round(m.track.scrollLeft / (m.step * m.perView))
+    setPageCount(m.pages)
+    setPage(atEnd ? m.pages - 1 : Math.min(m.pages - 1, current))
+  }
 
+  useEffect(() => {
+    // ResizeObserver reports once on observe, which sets the first page count.
+    const track = trackRef.current
+    if (!track) return
+    const observer = new ResizeObserver(syncPage)
+    observer.observe(track)
+    return () => observer.disconnect()
+  }, [])
+
+  function goTo(nextPage: number) {
+    const m = measure()
+    if (!m) return
+
+    const target = (nextPage + m.pages) % m.pages
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
-    scroller.scrollBy({
-      left: direction * (loopRef.current.stride / slideCount),
+    m.track.scrollTo({
+      left: Math.min(target * m.perView * m.step, m.maxScroll),
       behavior: reduceMotion ? "auto" : "smooth",
     })
   }
 
-  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+  function handleKeyDown(event: React.KeyboardEvent<HTMLUListElement>) {
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault()
-      moveStrip(event.key === "ArrowLeft" ? -1 : 1)
+      goTo(page + (event.key === "ArrowLeft" ? -1 : 1))
     }
   }
 
@@ -130,114 +84,94 @@ export function HomeGallery() {
     >
       <div className="home-gallery__inner">
         <header className="home-gallery__heading">
-          <h2 id="home-gallery-title">Fresh from the studio</h2>
+          <div>
+            <p className="section-note">Recent work</p>
+            <h2 id="home-gallery-title">Fresh from the studio</h2>
+          </div>
           <Link className="home-gallery__button" href={primaryActions.gallery.href}>
             See the Full Gallery
           </Link>
         </header>
 
-        <div className="home-gallery__carousel">
-          <div
+        <div
+          className="home-gallery__carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Gallery photos"
+        >
+          <ul
             className="home-gallery__track"
-            ref={scrollerRef}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Gallery photos"
+            ref={trackRef}
             tabIndex={0}
-            onScroll={handleScroll}
+            onScroll={syncPage}
             onKeyDown={handleKeyDown}
           >
-            {galleryGroups.map((groupIndex) => (
-              <ul
-                className="home-gallery__group"
-                key={groupIndex}
-                ref={(element) => {
-                  groupsRef.current[groupIndex] = element
-                }}
-                aria-hidden={groupIndex !== 1}
-                inert={groupIndex !== 1}
+            {homepageGalleryItems.map((item, index) => (
+              <li
+                className="home-gallery__card"
+                key={item.title}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${homepageGalleryItems.length}: ${item.title}`}
               >
-                {homepageGalleryItems.map((item, itemIndex) => {
-                  const Decoration =
-                    galleryDecorations[itemIndex % galleryDecorations.length]
-                  const isVisibleGroup = groupIndex === 1
-
-                  return (
-                    <li
-                      className="home-gallery__card"
-                      key={`${groupIndex}-${item.title}`}
-                      role="group"
-                      aria-roledescription="slide"
-                      aria-label={`${itemIndex + 1} of ${slideCount}: ${item.title}`}
-                    >
-                      <div
-                        className="home-gallery__photo-wrap"
-                        style={{
-                          "--card-accent":
-                            galleryColors[itemIndex % galleryColors.length],
-                          "--card-rotation": itemIndex % 2 === 0 ? "-1.5deg" : "1.2deg",
-                        } as React.CSSProperties}
-                      >
-                        <div className="home-gallery__photo">
-                          <Image
-                            src={item.src}
-                            alt={isVisibleGroup ? item.alt : ""}
-                            fill
-                            sizes="(max-width: 420px) 78vw, 300px"
-                            loading="lazy"
-                          />
-                          {item.comparison && (
-                            <>
-                              <span className="home-gallery__photo-tag home-gallery__photo-tag--before" aria-hidden="true">
-                                Before
-                              </span>
-                              <span className="home-gallery__photo-tag home-gallery__photo-tag--after" aria-hidden="true">
-                                After
-                              </span>
-                            </>
-                          )}
-                        </div>
-                        <Decoration
-                          className={`home-gallery__decoration home-gallery__decoration--${itemIndex + 1}`}
-                        />
-                      </div>
-                      <h3>{item.title}</h3>
-                      <p>{item.description}</p>
-                    </li>
-                  )
-                })}
-              </ul>
+                <div
+                  className="home-gallery__photo"
+                  style={{ "--card-accent": galleryColors[index % galleryColors.length] } as React.CSSProperties}
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 640px) 86vw, 340px"
+                    loading="lazy"
+                  />
+                  {item.comparison && (
+                    <>
+                      <span className="home-gallery__photo-tag home-gallery__photo-tag--before" aria-hidden="true">
+                        Before
+                      </span>
+                      <span className="home-gallery__photo-tag home-gallery__photo-tag--after" aria-hidden="true">
+                        After
+                      </span>
+                    </>
+                  )}
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <div className="home-gallery__controls">
-            <button
-              className="home-gallery__arrow"
-              type="button"
-              aria-label="Previous gallery photos"
-              onClick={() => moveStrip(-1)}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15 5 8 12l7 7" />
-              </svg>
-            </button>
+          {pageCount > 1 && (
+            <div className="home-gallery__controls">
+              <button
+                className="home-gallery__arrow"
+                type="button"
+                aria-label="Previous gallery photos"
+                onClick={() => goTo(page - 1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 5 8 12l7 7" />
+                </svg>
+              </button>
 
-            <span className="carousel-counter" role="status">
-              <span className="sr-only">Current gallery slide: </span>
-              {activeSlide + 1} / {slideCount}
-            </span>
+              <span className="carousel-counter" role="status">
+                <span className="sr-only">Gallery page </span>
+                {page + 1} / {pageCount}
+              </span>
 
-            <button
-              className="home-gallery__arrow"
-              type="button"
-              aria-label="Next gallery photos"
-              onClick={() => moveStrip(1)}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 5 7 7-7 7" />
-              </svg>
-            </button>
-          </div>
+              <button
+                className="home-gallery__arrow"
+                type="button"
+                aria-label="Next gallery photos"
+                onClick={() => goTo(page + 1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

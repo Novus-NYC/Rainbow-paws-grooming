@@ -1,12 +1,14 @@
-import Image from "next/image"
 import Link from "next/link"
-import { GroomingIllustration } from "@/lib/components/visuals/grooming-illustrations"
-import { Accent, BurstDoodle, PawPrint } from "@/lib/components/visuals/photo-accents"
-import { faqPhoto } from "@/lib/data/business"
+import type { CSSProperties } from "react"
+import { businessInfo, openingDaysLabel } from "@/lib/data/business"
+import { groomingSteps } from "@/lib/data/services"
 import { faqs } from "@/lib/data/support"
 
 const homepageFaqs = faqs.filter((item) => item.placement.home === "list")
+const stepColors = ["var(--r2)", "var(--r3)", "var(--r4)", "var(--r5)", "var(--r6)"] as const
 
+/** "Good to know": the visit steps live inside the first question, so the
+ *  section reads as one list of answers instead of two competing blocks. */
 export function HomeFaqs() {
   return (
     <section
@@ -15,38 +17,38 @@ export function HomeFaqs() {
       aria-labelledby="home-faqs-title"
     >
       <div className="home-faqs__inner">
-        <figure className="home-faqs__studio-photo">
-          <div className="home-faqs__studio-frame">
-            <div className="home-faqs__studio-image">
-              <Image
-                src={faqPhoto.src}
-                alt={faqPhoto.alt}
-                fill
-                sizes="(max-width: 400px) calc(100vw - 56px), 330px"
-              />
-            </div>
-            <Accent pos={{ left: "-3%", top: "3%" }} size={12} tilt={-24} color="var(--r3)">
-              <BurstDoodle />
-            </Accent>
-            <Accent pos={{ right: "-2%", bottom: "7%" }} size={19} tilt={24}>
-              <GroomingIllustration type="scissors" decorative />
-            </Accent>
-            <Accent pos={{ left: "-4%", bottom: "14%" }} size={8} tilt={-24} color="var(--deep)">
-              <PawPrint />
-            </Accent>
-            <Accent pos={{ left: "-1%", bottom: "23%" }} size={5.5} tilt={-10} color="var(--deep)" opacity={0.72}>
-              <PawPrint />
-            </Accent>
-          </div>
-        </figure>
+        <div className="home-faqs__intro">
+          <p className="section-note">Before you book</p>
+          <h2 id="home-faqs-title">Good to know</h2>
+          <p className="home-faqs__lead">
+            What happens during a visit, plus the questions pet parents ask most.
+          </p>
+          <p className="home-faqs__contact">
+            Still wondering about something? Call or text{" "}
+            <a href={businessInfo.phone.href}>{businessInfo.phone.display}</a>
+          </p>
+          <p className="home-faqs__hours">
+            {openingDaysLabel ? `${openingDaysLabel}, ` : ""}
+            {businessInfo.hours}
+          </p>
+        </div>
 
         <div className="home-faqs__content">
-          <h2 id="home-faqs-title">Frequently asked questions</h2>
-          <div
-            className="home-faqs__accordion"
-            role="group"
-            aria-label="Frequently asked questions"
-          >
+          <div className="good-to-know__list">
+            <details name="homepage-faq" open>
+              <summary>What happens at my appointment?</summary>
+              <ol className="home-faqs__steps">
+                {groomingSteps.map((step, index) => (
+                  <li
+                    key={step.title}
+                    style={{ "--step-color": stepColors[index % stepColors.length] } as CSSProperties}
+                  >
+                    <span><strong>{step.shortTitle}.</strong> {step.description}</span>
+                  </li>
+                ))}
+              </ol>
+            </details>
+
             {homepageFaqs.map((item) => (
               <details name="homepage-faq" key={item.question}>
                 <summary>{item.question}</summary>
@@ -55,11 +57,9 @@ export function HomeFaqs() {
             ))}
           </div>
 
-          <div className="home-faqs__more">
-            <Link className="home-faqs__all-link" href="/contact#faqs">
-              See All FAQs
-            </Link>
-          </div>
+          <Link className="home-faqs__all-link" href="/contact#faqs">
+            See all FAQs
+          </Link>
         </div>
       </div>
     </section>
