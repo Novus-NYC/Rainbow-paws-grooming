@@ -1,16 +1,22 @@
 import "./about.css"
 import "@/lib/components/home/home-sections.css"
-import "@/lib/components/sections/visit-steps.css"
-import "@/lib/components/sections/reviews-section.css"
 import "@/lib/components/visuals/photo-frames.css"
-import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/data/page-metadata"
 import { GroomingIllustration } from "@/lib/components/visuals/grooming-illustrations"
-import { ReviewsSection } from "@/lib/components/sections/reviews-section"
-import { VisitSteps } from "@/lib/components/sections/visit-steps"
-import { groomingPhoto, heroPortrait, primaryActions } from "@/lib/data/business"
+import Image from "next/image"
+import {
+  businessInfo,
+  apronPhoto,
+  houseCallPhoto,
+  primaryActions,
+  sundaeEventPhoto,
+  sundaePhoto,
+} from "@/lib/data/business"
+import { BrushSwash } from "@/lib/components/visuals/brush-swash"
+import { SocialIcon } from "@/lib/components/visuals/social-icons"
+import { SundaeTag } from "@/lib/components/visuals/sundae-tag"
 import {
   Accent,
   BurstDoodle,
@@ -27,6 +33,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 })
 
+const instagram = businessInfo.socialLinks.find((link) => link.label === "Instagram")
+const tiktok = businessInfo.socialLinks.find((link) => link.label === "TikTok")
+
 const serviceAreas = [
   "East New York",
   "Brownsville",
@@ -36,6 +45,37 @@ const serviceAreas = [
   "Crown Heights",
   "Howard Beach",
   "Flatbush",
+] as const
+
+const reels = [
+  {
+    src: "/social/reel-groom-differently-tall.webp",
+    width: 513,
+    height: 866,
+    title: "This is why I groom differently",
+    href: "https://www.instagram.com/reel/DeH3sd-JLWW/",
+  },
+  {
+    src: "/social/reel-puppy-first-groom-tall.webp",
+    width: 506,
+    height: 851,
+    title: "Let’s do a puppy’s first groom",
+    href: "https://www.instagram.com/reel/DfazeshOHxN/",
+  },
+  {
+    src: "/social/reel-difficult-puppy-tall.webp",
+    width: 495,
+    height: 834,
+    title: "Meet a puppy who is “difficult for grooming”",
+    href: "https://www.instagram.com/reel/DeK6gAwOpkJ/",
+  },
+  {
+    src: "/social/reel-falls-asleep-tall.webp",
+    width: 515,
+    height: 859,
+    title: "When a puppy is so trusting he falls asleep",
+    href: "https://www.instagram.com/reel/De23XO_u30O/",
+  },
 ] as const
 
 const beliefs = [
@@ -68,6 +108,14 @@ export default function AboutPage() {
               Over 16 years of grooming, a veterinary technician background,
               and a studio built around patience.
             </p>
+            <div className="about-page__actions">
+              <Link
+                className="home-hero-button home-hero-button-primary"
+                href={primaryActions.booking.href}
+              >
+                {primaryActions.booking.label}
+              </Link>
+            </div>
           </div>
 
           <div className="about-page__portrait-wrap">
@@ -82,8 +130,8 @@ export default function AboutPage() {
                             <div className="home-hero-photo-frame">
                               <Image
                                 className="home-hero-photo"
-                                src={groomingPhoto.src}
-                                alt={groomingPhoto.alt}
+                                src={apronPhoto.src}
+                                alt={apronPhoto.alt}
                                 fill
                                 priority
                                 sizes="(max-width: 760px) 78vw, (max-width: 980px) 420px, 36vw"
@@ -96,20 +144,11 @@ export default function AboutPage() {
                   </div>
                 </div>
               </div>
-              <Accent a={-56} g={4} size={12} color="var(--r3)">
+              <Accent pos={{ left: "18px", top: "20px" }} tilt={-50} size={12} color="var(--r3)">
                 <BurstDoodle />
-              </Accent>
-              <Accent a={-80} g={4} size={8} tilt={60} color="var(--r7)" bob>
-                <HeartDoodle />
               </Accent>
               <Accent a={114} g={2} size={22} tilt={40}>
                 <GroomingIllustration type="comb" size={110} decorative />
-              </Accent>
-              <Accent a={38} g={2} size={7} color="var(--r3)" minor>
-                <SparkleDoodle />
-              </Accent>
-              <Accent a={60} g={3} size={4} color="var(--aqua)" minor>
-                <DiamondDoodle />
               </Accent>
               <Accent pos={{ left: "-8cqw", bottom: "4cqw" }} size={9} tilt={-20} color="var(--aqua)">
                 <PawPrint />
@@ -129,68 +168,6 @@ export default function AboutPage() {
         <div className="about-page__story-inner">
           <div className="about-page__story-row">
             <PhotoFrame
-              className="about-page__photo about-page__photo--first"
-              shape="scallop"
-              accent="var(--r2)"
-              backdrop="var(--r2)"
-              src="/wynter/wynter-3.webp"
-              alt="Wynter gently offering a treat to a tan dog in a pink harness."
-              sizes="(max-width: 980px) min(82vw, 420px), (max-width: 1200px) 40vw, 440px"
-            >
-              <Accent a={45} g={6} size={11} color="var(--r3)"><BurstDoodle /></Accent>
-              <Accent a={-68} g={3} size={8} tilt={50} color="var(--r1)" bob><HeartDoodle /></Accent>
-              <Accent a={-20} g={6} size={4.5} color="var(--aqua)" minor><DiamondDoodle /></Accent>
-              <Accent a={-152} g={3} size={6} tilt={90} color="var(--aqua)" opacity={0.5}><PawPrint /></Accent>
-              <Accent a={-133} g={5} size={7.5} tilt={90} color="var(--aqua)" opacity={0.75}><PawPrint /></Accent>
-              <Accent a={-114} g={3} size={9} tilt={90} color="var(--aqua)"><PawPrint /></Accent>
-            </PhotoFrame>
-
-            <div className="about-page__story-copy">
-              <h2>Why I started Rainbow Paws</h2>
-              <p>
-                I created Rainbow Paws Grooming to offer something different from
-                the fast-paced salon experience. Before each session begins,
-                your dog gets time to acclimate and relax. During longer
-                appointments, your dog gets a break halfway through for rest,
-                water, and treats (if allowed).
-              </p>
-              <p>
-                My private, home-based studio is a calm, personalized space,
-                perfect for dogs who are senior, medically compromised, fearful,
-                or experiencing grooming for the first time.
-              </p>
-            </div>
-          </div>
-
-          <div className="about-page__story-row about-page__story-row--reverse">
-            <div className="about-page__story-copy">
-              <h2>The Rainbow Paws difference</h2>
-              <p>
-                At Rainbow Paws, grooming is never rushed. Every appointment is
-                personalized and one-on-one, so I can focus entirely on your
-                dog’s comfort, safety, and individual needs.
-              </p>
-              <p>
-                My goal is an experience built on trust, patience, and
-                compassionate care. I believe every dog deserves to feel safe.
-              </p>
-              <div className="about-page__actions">
-                <Link
-                  className="home-hero-button home-hero-button-primary"
-                  href={primaryActions.booking.href}
-                >
-                  {primaryActions.booking.label}
-                </Link>
-                <Link
-                  className="home-hero-button home-hero-button-secondary"
-                  href={primaryActions.services.href}
-                >
-                  {primaryActions.services.label}
-                </Link>
-              </div>
-            </div>
-
-            <PhotoFrame
               className="about-page__photo about-page__photo--second"
               shape="blob"
               accent="var(--r7)"
@@ -202,12 +179,96 @@ export default function AboutPage() {
               <Accent pos={{ left: "-5%", top: "4%" }} size={9} color="var(--r3)"><SparkleDoodle /></Accent>
               <Accent pos={{ left: "4%", top: "-7%" }} size={5} color="var(--r3)" minor><SparkleDoodle /></Accent>
               <Accent pos={{ right: "3%", top: "-2%" }} size={11} tilt={34} color="var(--aqua)"><BurstDoodle /></Accent>
-              <Accent pos={{ right: "-8%", bottom: "4%" }} size={17} tilt={22}>
+              <Accent pos={{ right: "-8%", bottom: "4%" }} size={17} tilt={-134}>
                 <GroomingIllustration type="brush" size={96} decorative />
               </Accent>
               <Accent pos={{ left: "-5%", bottom: "-3%" }} size={9} tilt={-18} color="var(--r7)"><PawPrint /></Accent>
               <Accent pos={{ right: "-5%", top: "44%" }} size={5} color="var(--r1)" minor><DiamondDoodle /></Accent>
             </PhotoFrame>
+
+            <div className="about-page__story-copy">
+              <h2>Why I started Rainbow Paws</h2>
+              {/* Wynter's own sentences from the two former story sections, trimmed. */}
+              <p>
+                I created Rainbow Paws Grooming to offer something different from
+                the fast-paced salon experience. At Rainbow Paws, grooming is never
+                rushed. Every appointment is personalized and one-on-one, so I can
+                focus entirely on your dog’s comfort, safety, and individual needs.
+              </p>
+              <p>
+                My private, home-based studio is a calm, personalized space,
+                perfect for dogs who are senior, medically compromised, fearful,
+                or experiencing grooming for the first time. I believe every dog
+                deserves to feel safe.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-page__sundae section-wave" aria-labelledby="about-sundae-title">
+        <div className="about-page__sundae-inner">
+          <div className="about-page__sundae-photos">
+            <PhotoFrame
+              className="about-page__photo about-page__photo--sundae"
+              shape="wave"
+              accent="var(--sundae-rainbow)"
+              src={sundaePhoto.src}
+              alt={sundaePhoto.alt}
+              sizes="(max-width: 980px) min(78vw, 400px), 400px"
+            >
+            </PhotoFrame>
+
+            <PhotoFrame
+              className="about-page__sundae-snapshot"
+              shape="wave"
+              accent="var(--sundae-rainbow)"
+              offset={[8, 8]}
+              src={sundaeEventPhoto.src}
+              alt={sundaeEventPhoto.alt}
+              sizes="(max-width: 560px) 40vw, 210px"
+            >
+              <SundaeTag className="about-page__sundae-tag" />
+            </PhotoFrame>
+          </div>
+
+          <div className="about-page__sundae-copy">
+            <p className="about-page__note">The Rainbow Dog</p>
+            <div className="about-page__sundae-heading">
+              <h2 id="about-sundae-title">
+                Meet{" "}
+                <span className="about-page__brush-word">
+                  Sundae
+                  <BrushSwash className="about-page__brush" gradientId="about-sundae-brush" />
+                </span>
+              </h2>
+              {/* The Rainbow Paws logo is Sundae. */}
+              <Image
+                className="about-page__sundae-mascot"
+                src="/logo/rainbow-paws-dog-mark.png"
+                alt="Sundae, drawn as the Rainbow Paws logo"
+                width={76}
+                height={98}
+              />
+            </div>
+            {/* Wynter's own words, from her Instagram post about Sundae. */}
+            <p>
+              The name Rainbow Paws Grooming didn’t just come from Pride. It came from Sundae. From
+              the way his colorful spirit brought joy, laughter, and comfort to everyone who met
+              him. Especially children. Each new person called him “Rainbow Dog” without knowing
+              that previous people called him that too.
+            </p>
+            <p>
+              He made people smile without even trying. That’s the kind of feeling I want every dog
+              and every owner to leave with after spending time with me. Not just a beautiful
+              groom, but a little more happiness than they came in with.
+            </p>
+            <blockquote className="about-page__sundae-quote">
+              <p>
+                Rainbow Paws has always been his legacy as much as it is my business.
+                <HeartDoodle className="about-page__sundae-heart" />
+              </p>
+            </blockquote>
           </div>
         </div>
       </section>
@@ -230,12 +291,27 @@ export default function AboutPage() {
                 <li key={area}>{area}</li>
               ))}
             </ul>
+
+            <PhotoFrame
+              className="about-page__photo about-page__photo--community"
+              shape="blob"
+              accent="var(--r5)"
+              src={houseCallPhoto.src}
+              alt={houseCallPhoto.alt}
+              sizes="(max-width: 980px) min(78vw, 360px), 340px"
+            >
+              <Accent a={-40} g={4} size={9} color="var(--r3)"><SparkleDoodle /></Accent>
+              <Accent pos={{ left: "-7%", bottom: "8%" }} size={8} tilt={-20} color="var(--r5)"><PawPrint /></Accent>
+            </PhotoFrame>
           </div>
 
           <div className="about-page__beliefs">
             {beliefs.map((belief) => (
               <section key={belief.title} className="about-page__belief" aria-labelledby={belief.id}>
-                <h3 id={belief.id}>{belief.title}</h3>
+                <h3 id={belief.id}>
+                  <PawPrint className="about-page__belief-paw" />
+                  {belief.title}
+                </h3>
                 <p>{belief.body}</p>
               </section>
             ))}
@@ -243,8 +319,44 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <VisitSteps photo={heroPortrait} />
-      <ReviewsSection />
+      <section className="about-page__social section-wave" aria-labelledby="about-social-title">
+        <div className="about-page__social-inner">
+          <div className="about-page__social-copy">
+            <p className="section-note">Follow along</p>
+            <h2 id="about-social-title">See it on video</h2>
+            <p>
+              Most of what I do is easier to show than tell. You can find first grooms,
+              nervous pups, and color on Instagram and TikTok.
+            </p>
+            {instagram && (
+              <a className="about-page__follow" href={instagram.href} target="_blank" rel="noreferrer">
+                <SocialIcon label="Instagram" />
+                Follow {instagram.handle}
+              </a>
+            )}
+            {tiktok && (
+              <a className="about-page__tiktok" href={tiktok.href} target="_blank" rel="noreferrer">
+                <SocialIcon label="TikTok" />
+                <span>{tiktok.handle} on TikTok</span>
+              </a>
+            )}
+          </div>
+
+          <ul className="about-page__reels">
+            {reels.map((reel) => (
+              <li key={reel.src}>
+                <a href={reel.href} target="_blank" rel="noreferrer">
+                  <Image src={reel.src} alt="" width={reel.width} height={reel.height} sizes="(max-width: 560px) 45vw, 180px" />
+                  <span className="about-page__reel-play" aria-hidden="true" />
+                  <span className="sr-only">Watch on Instagram: </span>
+                  <span className="sr-only">{reel.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
     </div>
   )
 }
