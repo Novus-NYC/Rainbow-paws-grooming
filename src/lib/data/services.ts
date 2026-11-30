@@ -139,7 +139,8 @@ export const addOnServices = [
   { name: "Dematting", price: "from $20" },
   { name: "Anal gland expression", price: "$20" },
   {
-    name: "Deshedding (short-hair shedding breeds only)",
+    name: "Deshedding",
+    note: "Short-hair shedding breeds only",
     price: "from $25",
   },
 ] as const

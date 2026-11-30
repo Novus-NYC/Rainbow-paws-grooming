@@ -2,23 +2,21 @@ import "./services.css"
 import "@/lib/components/sections/reviews-section.css"
 import "@/lib/components/visuals/photo-frames.css"
 import "@/lib/components/visuals/photo-collage.css"
-import Link from "next/link"
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/data/page-metadata"
 import {
   Accent,
-  BoneDoodle,
-  BurstDoodle,
   PawPrint,
   SparkleCluster,
   SquiggleDoodle,
   SwishDoodle,
 } from "@/lib/components/visuals/photo-accents"
 import { GroomingIllustration } from "@/lib/components/visuals/grooming-illustrations"
+import { BrushSwash } from "@/lib/components/visuals/brush-swash"
 import { CollageDefs, PhotoCollage } from "@/lib/components/visuals/photo-collage"
 import type { CollageBackdrop, CollageItem } from "@/lib/components/visuals/photo-collage"
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
-import { businessInfo, primaryActions } from "@/lib/data/business"
+import { businessInfo } from "@/lib/data/business"
 import {
   aLaCarteServices,
   addOnServices,
@@ -83,21 +81,30 @@ const colorBackdrops: CollageBackdrop[] = [
 ]
 
 
+/** Price on a painted brush stroke, like Wynter's flyer, tinted by the card's accent color. */
 function ServicePrice({ amount, appliesTo }: { amount: string; appliesTo?: string }) {
   return (
-    <span className="services-page__price-pill">
-      <strong>{amount}</strong>
+    <span className="services-page__price">
+      <span className="services-page__price-amount">
+        {amount}
+        <BrushSwash className="services-page__price-brush" color="var(--card-accent)" />
+      </span>
       {appliesTo ? <small>{appliesTo}</small> : null}
     </span>
   )
 }
 
-function PriceList({ items }: { items: readonly { name: string; price: string }[] }) {
+type PriceItem = { name: string; price: string; note?: string }
+
+function PriceList({ items }: { items: readonly PriceItem[] }) {
   return (
     <dl className="services-page__price-list">
       {items.map((item) => (
         <div key={item.name}>
-          <dt>{item.name}</dt>
+          <dt>
+            {item.name}
+            {item.note && <small>{item.note}</small>}
+          </dt>
           <span aria-hidden="true" />
           <dd>{item.price}</dd>
         </div>
@@ -187,9 +194,7 @@ export default function ServicesPage() {
 
               <article className="services-page__card services-page__card--addons">
                 <h2>Add-ons</h2>
-                <span className="services-page__price-pill services-page__price-pill--note">
-                  Add to any groom
-                </span>
+                <p className="services-page__addons-note">Add to any groom</p>
                 <PriceList items={addOnServices} />
               </article>
             </div>
@@ -218,19 +223,13 @@ export default function ServicesPage() {
                   <Accent className="services-page__accent services-page__accent--color-shampoo" size={18} pos={{ top: "15%", right: "10%" }} tilt={18}>
                     <GroomingIllustration type="shampoo" size={96} decorative />
                   </Accent>
-                  <Accent className="services-page__accent services-page__accent--color-rays" size={8} pos={{ top: "2%", right: "32%" }} color="var(--r3)" tilt={55}>
-                    <BurstDoodle />
-                  </Accent>
                   <Accent className="services-page__accent services-page__accent--color-squiggle" size={10} pos={{ top: "22%", right: "6%" }} color="var(--aqua)" tilt={64}>
                     <SquiggleDoodle />
-                  </Accent>
-                  <Accent className="services-page__accent services-page__accent--color-bone" size={16} pos={{ top: "84%", right: "22%" }} color="var(--deep)" tilt={18}>
-                    <BoneDoodle />
                   </Accent>
                   <Accent className="services-page__accent services-page__accent--color-paw" size={7} pos={{ top: "65%", left: "-4%" }} color="var(--aqua)" opacity={0.8} tilt={15}>
                     <PawPrint />
                   </Accent>
-                  <Accent className="services-page__accent services-page__accent--sparkle-cluster" size={11} pos={{ top: "48%", right: "45%" }} color="var(--r3)" tilt={-5}>
+                  <Accent className="services-page__accent services-page__accent--sparkle-cluster" size={11} pos={{ top: "4%", left: "-8%" }} color="var(--r3)" tilt={-5}>
                     <SparkleCluster />
                   </Accent>
                 </PhotoCollage>
@@ -251,14 +250,6 @@ export default function ServicesPage() {
               </div>
             </section>
 
-            <div className="services-page__actions">
-              <Link className="home-hero-button home-hero-button-primary" href={primaryActions.booking.href}>
-                {primaryActions.booking.label}
-              </Link>
-              <a className="home-hero-button home-hero-button-secondary" href={businessInfo.phone.href}>
-                Call {businessInfo.phone.display}
-              </a>
-            </div>
           </div>
       </section>
 
