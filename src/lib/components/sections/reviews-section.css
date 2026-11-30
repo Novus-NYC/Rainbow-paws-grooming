@@ -19,48 +19,186 @@
 .home-reviews__heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
-  margin-bottom: 40px;
+  gap: 24px 32px;
+  margin-bottom: 36px;
 }
 
-.home-reviews__heading h2 {
-  max-width: 12em;
-}
-
-.home-reviews__google-summary {
+.home-reviews__title {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
+  gap: 18px;
 }
 
-.home-reviews__google-mark {
-  display: grid;
+.home-reviews__mascot {
   flex: none;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff;
-  color: #4285f4;
-  font-size: 17px;
-  font-weight: 700;
+  width: 76px;
+  height: auto;
+}
+
+/* A torn-tag banner in the softened rainbow used for Sundae on About. */
+.home-reviews__banner {
+  display: grid;
+  justify-items: start;
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
   line-height: 1;
+  text-transform: uppercase;
+}
+
+/* The heading scribbled over with a soft rainbow highlighter: three
+   overlapping marker strokes with chisel ends, darker where they overlap. */
+.home-reviews__brush {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: start;
+  padding: 26px 46px 20px 36px;
+}
+
+/* the paint is its own layer, so the brush shape never clips the letters */
+.home-reviews__brush::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(100deg,
+    color-mix(in srgb, var(--r1) 62%, #fff),
+    color-mix(in srgb, var(--r2) 66%, #fff),
+    color-mix(in srgb, var(--r3) 72%, #fff),
+    color-mix(in srgb, var(--r4) 62%, #fff),
+    color-mix(in srgb, var(--r5) 60%, #fff),
+    color-mix(in srgb, var(--r6) 52%, #fff),
+    color-mix(in srgb, var(--r7) 66%, #fff));
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cg fill='%23000' fill-opacity='.7'%3E%3Cpath d='M2 12c60-3 140-4 220-6 20-1 40-3 58-2l14 3-12 12c-4 6-8 10-16 12-70 1-150 2-252 3l-6-10z'/%3E%3Cpath d='M8 36c70-4 160-1 278-5l10 4-4 14 6 10-10 6c-100 3-190 0-278 4l-8-12 5-10z'/%3E%3Cpath d='M24 64c80-3 170 1 246-3l12 9-8 10 6 8-14 6c-80 2-160-2-236 2l-10-10 6-12z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.45' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 6l120-2M170 5l70-1M40 97l110 1M180 96l60-1M2 48l10 1'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask: var(--brush) center / 100% 100% no-repeat;
+  mask: var(--brush) center / 100% 100% no-repeat;
+  content: "";
+  rotate: -1.5deg;
+}
+
+.home-reviews__banner-label {
+  margin-bottom: 2px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.home-reviews__grade {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+
+/* The grade, circled by hand in red pen. */
+.home-reviews__overall {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 40px 12px 30px;
+  color: color-mix(in srgb, var(--r1) 72%, var(--ink));
+  font: 600 2.375rem/1 var(--font-handwritten);
+  rotate: -3deg;
+}
+
+/* drawn in one line with the same pen as the grade */
+.home-reviews__pen-star {
+  width: 42px;
+  height: 36px;
+  margin: 2px 0 0 2px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  rotate: -6deg;
+}
+
+.home-reviews__pen-oval {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--r1);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+/* vector-effect is not inherited, so it goes on the paths: lines keep their pen width at any size */
+.home-reviews__pen-star path,
+.home-reviews__pen-oval path {
+  vector-effect: non-scaling-stroke;
+}
+
+.home-reviews__google-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.home-reviews__google-link:hover {
+  color: var(--ink);
+}
+
+.home-reviews__stars {
+  color: #b26f00;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* Rainbow collar with white stitching, full width. */
+.home-reviews__collar {
+  position: relative;
+  height: 40px;
+  background: repeating-linear-gradient(90deg,
+    var(--r1) 0 34px, var(--r2) 0 68px, var(--r3) 0 102px, var(--r4) 0 136px,
+    var(--r5) 0 170px, var(--r6) 0 204px, var(--r7) 0 238px);
+}
+
+.home-reviews__collar::before,
+.home-reviews__collar::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 2px dashed rgb(255 255 255 / 85%);
+  content: "";
+}
+
+.home-reviews__collar::before {
+  top: 6px;
+}
+
+.home-reviews__collar::after {
+  bottom: 6px;
+}
+
+/* the tags hang over the collar's lower half */
+.home-reviews__carousel {
+  margin-top: -24px;
 }
 
 .home-reviews__track {
-  --review-gap: 24px;
+  --review-gap: 26px;
 
   display: flex;
+  align-items: stretch;
   gap: var(--review-gap);
   margin: 0;
-  padding: 0 0 8px;
+  padding: 14px 6px 18px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  scroll-padding-inline: 6px;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   list-style: none;
@@ -76,30 +214,49 @@
 }
 
 .home-reviews__card {
+  position: relative;
   display: flex;
   flex: 0 0 calc((100% - 2 * var(--review-gap)) / 3);
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   min-width: 0;
-  padding: 28px 28px 26px;
-  border-top: 6px solid var(--card-accent);
-  border-radius: 20px;
+  padding: 34px 28px 26px;
+  border-radius: 22px;
   background: var(--surface);
+  box-shadow: 0 12px 22px -16px rgb(15 76 79 / 45%);
   scroll-snap-align: start;
+  rotate: -1deg;
 }
 
-.home-reviews__stars {
-  color: #d98a00;
-  font-size: 17px;
-  letter-spacing: 2px;
+.home-reviews__card:nth-child(3n + 2) {
+  rotate: 0.8deg;
+}
+
+.home-reviews__card:nth-child(3n) {
+  rotate: 1deg;
+}
+
+/* the tag's eyelet */
+.home-reviews__card::before {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 0 1px rgb(15 76 79 / 18%);
+  content: "";
+  translate: -50% 0;
 }
 
 .home-reviews__card blockquote {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 1.125rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .home-reviews__byline {
@@ -108,6 +265,7 @@
   justify-content: space-between;
   gap: 12px;
   margin-top: auto;
+  padding-top: 4px;
 }
 
 .home-reviews__reviewer {
@@ -115,12 +273,24 @@
   font-weight: 700;
 }
 
+/* arrows stay centered; the Google link sits at the right */
 .home-reviews__controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.home-reviews__paging {
   display: flex;
-  justify-content: center;
+  grid-column: 2;
   align-items: center;
   gap: 14px;
-  margin-top: 26px;
+}
+
+.home-reviews__google-link {
+  justify-self: end;
 }
 
 .home-reviews__arrow {
@@ -152,14 +322,9 @@
   stroke-width: 2;
 }
 
-.home-reviews__booking {
-  display: flex;
-  justify-content: center;
-  margin: 32px 0 0;
-}
-
 .home-reviews__button {
   display: inline-flex;
+  margin-top: 4px;
   min-height: 50px;
   align-items: center;
   justify-content: center;
@@ -180,20 +345,58 @@
   .home-reviews__card {
     flex-basis: calc((100% - var(--review-gap)) / 2);
   }
+
+  .home-reviews__card:nth-child(odd) {
+    rotate: -1deg;
+  }
+
+  .home-reviews__card:nth-child(even) {
+    rotate: 1deg;
+  }
+
+  .home-reviews__grade {
+    justify-items: start;
+  }
 }
 
 @media (max-width: 600px) {
+  .home-reviews__controls {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .home-reviews__paging {
+    grid-column: 1;
+  }
+
+  .home-reviews__google-link {
+    justify-self: center;
+  }
+
   .home-reviews__track {
     --review-gap: 16px;
   }
 
   .home-reviews__card {
-    flex-basis: 100%;
-    padding: 24px 22px 22px;
+    flex-basis: 88%;
+    padding: 32px 22px 22px;
   }
 
-  .home-reviews__card blockquote {
-    font-size: 19px;
+  .home-reviews__title {
+    gap: 10px;
+  }
+
+  .home-reviews__mascot {
+    width: 58px;
+  }
+
+  .home-reviews__brush {
+    padding: 20px 32px 16px 26px;
+  }
+
+  .home-reviews__banner-label {
+    font-size: 0.8125rem;
   }
 
   .home-reviews__arrow {

@@ -1,16 +1,16 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { primaryActions } from "@/lib/data/business"
 import { reviewSummary, reviews } from "@/lib/data/reviews"
 
-const cardAccents = ["var(--r1)", "var(--r3)", "var(--r5)", "var(--r7)", "var(--r2)", "var(--r4)"] as const
-
 /**
- * Three straight review cards per page on desktop (one on phones), paged with
- * arrows the same way as the homepage gallery. Nine reviews page cleanly as
- * 1 to 3, 4 to 6, 7 to 9.
+ * A "pet parent report card": Sundae signs off on a rainbow banner, and the
+ * review cards hang like tags from a rainbow collar. Three cards per page on
+ * desktop (one on phones), swipeable and paged with arrows like the homepage
+ * gallery. Nine reviews page cleanly as 1 to 3, 4 to 6, 7 to 9.
  */
 export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }) {
   const trackRef = useRef<HTMLUListElement>(null)
@@ -77,18 +77,48 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
     >
       <div className="home-reviews__inner">
         <header className="home-reviews__heading">
-          <div>
-            <p className="section-note">Kind words</p>
-            <h2 id="home-reviews-title">What pet parents say</h2>
+          <div className="home-reviews__title">
+            {/* The Rainbow Paws logo is Sundae. */}
+            <Image
+              className="home-reviews__mascot"
+              src="/logo/rainbow-paws-dog-mark.png"
+              alt=""
+              width={76}
+              height={98}
+            />
+            <h2 className="home-reviews__banner" id="home-reviews-title">
+              <span className="home-reviews__brush">
+                <span className="home-reviews__banner-label">Pet parent</span>
+                Report card
+              </span>
+            </h2>
           </div>
-          <p className="home-reviews__google-summary">
-            <span className="home-reviews__google-mark" aria-hidden="true">G</span>
-            <span>
-              {reviewSummary.rating} on {reviewSummary.platform} from {reviewSummary.count} reviews
-            </span>
-          </p>
-        </header>
 
+          <div className="home-reviews__grade">
+            <p className="home-reviews__overall">
+              Overall: {reviewSummary.rating}
+              <span className="sr-only"> out of 5 stars on {reviewSummary.platform}</span>
+              {/* a star drawn in the same red pen */}
+              <svg className="home-reviews__pen-star" viewBox="0 0 460 390" aria-hidden="true">
+                <path d="M106 350 229 33l141 292L48 158l357-63-301 263" />
+              </svg>
+              <svg className="home-reviews__pen-oval" viewBox="0 0 220 76" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M118 6C62 3 9 15 6 38c-3 22 48 33 108 32 58-1 102-12 101-34C214 15 170 4 104 8" />
+              </svg>
+            </p>
+            {showBooking && (
+              <Link className="home-reviews__button" href={primaryActions.booking.href}>
+                {primaryActions.booking.label}
+              </Link>
+            )}
+          </div>
+        </header>
+      </div>
+
+      {/* The collar the review tags hang from, edge to edge. */}
+      <div className="home-reviews__collar" aria-hidden="true" />
+
+      <div className="home-reviews__inner">
         <div
           className="home-reviews__carousel"
           role="region"
@@ -106,7 +136,6 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
               <li
                 className="home-reviews__card"
                 key={review.author}
-                style={{ "--card-accent": cardAccents[index % cardAccents.length] } as React.CSSProperties}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${reviews.length}: review by ${review.author}`}
@@ -114,49 +143,47 @@ export function ReviewsSection({ showBooking = true }: { showBooking?: boolean }
                 <blockquote>{review.quote}</blockquote>
                 <footer className="home-reviews__byline">
                   <p className="home-reviews__reviewer">{review.author}</p>
-                  <span className="home-reviews__stars" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span className="home-reviews__stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
                 </footer>
               </li>
             ))}
           </ul>
 
           <div className="home-reviews__controls">
-            <button
-              className="home-reviews__arrow"
-              type="button"
-              aria-label="Previous reviews"
-              onClick={() => goTo(page - 1)}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15 5 8 12l7 7" />
-              </svg>
-            </button>
+            <div className="home-reviews__paging">
+              <button
+                className="home-reviews__arrow"
+                type="button"
+                aria-label="Previous reviews"
+                onClick={() => goTo(page - 1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 5 8 12l7 7" />
+                </svg>
+              </button>
 
-            <span className="carousel-counter" role="status">
-              <span className="sr-only">Reviews page </span>
-              {page + 1} / {pageCount}
-            </span>
+              <span className="carousel-counter" role="status">
+                <span className="sr-only">Reviews page </span>
+                {page + 1} / {pageCount}
+              </span>
 
-            <button
-              className="home-reviews__arrow"
-              type="button"
-              aria-label="Next reviews"
-              onClick={() => goTo(page + 1)}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 5 7 7-7 7" />
-              </svg>
-            </button>
+              <button
+                className="home-reviews__arrow"
+                type="button"
+                aria-label="Next reviews"
+                onClick={() => goTo(page + 1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <a className="home-reviews__google-link" href={reviewSummary.href} target="_blank" rel="noreferrer">
+              Read all {reviewSummary.count} {reviewSummary.platform} reviews
+            </a>
           </div>
         </div>
-
-        {showBooking && (
-          <p className="home-reviews__booking">
-            <Link className="home-reviews__button" href={primaryActions.booking.href}>
-              {primaryActions.booking.label}
-            </Link>
-          </p>
-        )}
       </div>
     </section>
   )
