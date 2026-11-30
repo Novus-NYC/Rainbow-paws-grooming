@@ -2,7 +2,7 @@ import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
 import { OrganicShape } from "@/lib/components/visuals/photo-accents"
 
-export type PhotoShape = "scallop" | "blob" | "cloud" | "flower"
+export type PhotoShape = "scallop" | "blob" | "cloud" | "flower" | "wave"
 
 /* Outlines are generated once, in 0..1 box units, so they stretch to any
    frame size. */
@@ -16,10 +16,26 @@ function outline(points: number, radius: (t: number) => number) {
   return `${d}Z`
 }
 
+/* Rectangle whose four edges ripple. Sine is zero at each corner, so edges join cleanly. */
+function waveRect(across: number, down: number, amp = 0.014, inset = 0.03) {
+  const steps = 48
+  const span = 1 - inset * 2
+  const ripple = (t: number, waves: number) => amp * Math.sin(t * waves * Math.PI * 2)
+  const points: string[] = []
+  const add = (x: number, y: number) =>
+    points.push(`${points.length ? "L" : "M"}${x.toFixed(3)} ${y.toFixed(3)}`)
+  for (let i = 0; i < steps; i++) { const t = i / steps; add(inset + t * span, inset + ripple(t, across)) }
+  for (let i = 0; i < steps; i++) { const t = i / steps; add(1 - inset + ripple(t, down), inset + t * span) }
+  for (let i = 0; i < steps; i++) { const t = i / steps; add(1 - inset - t * span, 1 - inset + ripple(t, across)) }
+  for (let i = 0; i < steps; i++) { const t = i / steps; add(inset + ripple(t, down), 1 - inset - t * span) }
+  return `${points.join("")}Z`
+}
+
 const SHAPES = {
   scallop: outline(180, (t) => 0.425 + 0.075 * Math.abs(Math.sin(4.5 * t))), // 9 lobes
   cloud: outline(180, (t) => 0.42 + 0.08 * Math.abs(Math.sin(3 * t))), // 6 soft lobes
   flower: outline(240, (t) => 0.34 + 0.16 * Math.abs(Math.cos(2.5 * t))), // 5 petals
+  wave: waveRect(4, 5),
   blob: "M.52.03C.72 0 .93.12.97.34 1 .52.9.62.93.78.96.93.78 1 .58.97.4.94.3.99.16.9 0 .8.05.6.03.45 0 .25.1.08.52.03Z",
 } as const
 

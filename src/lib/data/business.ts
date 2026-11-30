@@ -26,6 +26,8 @@ export type BusinessInfo = {
   phone: {
     display: string
     href: string
+    /** The flyer says "Call or text", so texting is a supported contact path. */
+    smsHref: string
   }
   address: {
     street: string
@@ -55,6 +57,7 @@ export const businessInfo = {
   phone: {
     display: "(646) 963-1094",
     href: "tel:+16469631094",
+    smsHref: "sms:+16469631094",
   },
   address: {
     street: "660 Hegeman Ave",
@@ -131,6 +134,32 @@ export const groomingPhoto = {
   src: "/wynter/wynter-2.webp",
   alt: "Wynter grooming a white dog",
 } as const
+
+/** Sundae, Wynter's rainbow dog and the inspiration for the brand. */
+export const sundaePhoto = {
+  src: "/wynter/sundae-park-selfie.webp",
+  alt: "Wynter smiling in a park, holding Sundae, a small black-and-tan dog with rainbow-dyed fur and a name tag that reads Sundae",
+} as const satisfies SitePhoto
+
+export const apronPhoto = {
+  src: "/wynter/wynter-apron-white-dog.webp",
+  alt: "Wynter in a dog-print apron, holding a small white dog wearing a plaid bandana",
+} as const satisfies SitePhoto
+
+export const sundaeEventPhoto = {
+  src: "/wynter/sundae-rainbow-event.webp",
+  alt: "Sundae at an outdoor event, rainbow-dyed from nose to paws, with a pink flower clipped to one ear",
+} as const satisfies SitePhoto
+
+export const houseCallPhoto = {
+  src: "/wynter/wynter-house-call.webp",
+  alt: "Wynter trimming a fluffy apricot doodle on a kitchen counter",
+} as const satisfies SitePhoto
+
+export const prideFlagPhoto = {
+  src: "/wynter/wynter-pride-flag.webp",
+  alt: "Wynter in a dog-print apron, smiling and holding a brown-and-white shih tzu in front of a rainbow Pride flag",
+} as const satisfies SitePhoto
 
 export const faqPhoto = {
   src: "/wynter/wynter-white-dog-portrait.webp",

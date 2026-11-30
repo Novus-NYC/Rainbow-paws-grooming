@@ -7,6 +7,8 @@ export type GroomingService = {
   name: string
   prices: PriceOption[]
   summary: string
+  /** One-line version for the homepage preview, trimmed from the summary. */
+  teaser: string
   description: string
   includes: string[]
   /** Appointment length range, from the public Square booking menu. */
@@ -16,25 +18,31 @@ export type GroomingService = {
 export const groomingSteps = [
   {
     title: "Arrive at the studio",
+    /** Label for the compact homepage list. */
+    shortTitle: "Arrive",
     description:
       "Come in through the home to a quiet grooming room. No waiting room, no kennels.",
   },
   {
     title: "Settle in",
+    shortTitle: "Settle in",
     description: "Your dog gets time to acclimate and relax before anything starts.",
   },
   {
     title: "One-on-one grooming",
+    shortTitle: "The groom",
     description: "One dog at a time, at the pace your dog can handle.",
   },
   {
     title: "A halfway break",
+    shortTitle: "Halfway break",
     description: "A rest, a water break, and treats if allowed.",
   },
   {
     title: "Finish and pickup",
+    shortTitle: "Pickup",
     description:
-      "Home fresh, and over time more comfortable with grooming.",
+      "Home fresh, with a report card on coat, skin, ears, nails, teeth, and behavior.",
   },
 ] as const
 
@@ -49,6 +57,7 @@ export const groomingServices = [
     name: "Puppy’s First Groom",
     duration: "2 hr to 2 hr 30 min",
     prices: [{ amount: "$95+" }],
+    teaser: "A gentle first groom, with plenty of patience, breaks, and treats if allowed.",
     summary:
       "A gentle first groom: bath, blow dry, nail trim, ear cleaning, and a tidy face, feet, and sanitary area, with plenty of patience, breaks, and treats if allowed.",
     description:
@@ -63,9 +72,10 @@ export const groomingServices = [
     name: "Comfort Bath & Brush",
     duration: "1 hr to 2 hr 30 min (short hair 1 to 2 hr)",
     prices: [
-      { amount: "$55+", appliesTo: "Shorthair breeds" },
-      { amount: "$65+", appliesTo: "Longhair breeds" },
+      { amount: "$55+", appliesTo: "Short hair" },
+      { amount: "$65+", appliesTo: "Long hair" },
     ],
+    teaser: "A spa day for dogs who don’t need a haircut.",
     summary:
       "A spa day for dogs who don’t need a haircut: bath, blow dry, brush out, nail trim, and ear cleaning.",
     description:
@@ -80,6 +90,7 @@ export const groomingServices = [
     name: "Refresh Groom",
     duration: "1 hr 30 min to 2 hr 30 min",
     prices: [{ amount: "$80+" }],
+    teaser: "Keeps your dog neat between full grooms.",
     summary:
       "Keeps your dog neat between full grooms: a light trim of the face, feet, and sanitary area, plus bath, nail trim, and ear cleaning.",
     description:
@@ -94,6 +105,7 @@ export const groomingServices = [
     name: "The Rainbow Paws Signature",
     duration: "2 hr to 3 hr 30 min",
     prices: [{ amount: "$110+" }],
+    teaser: "A full groom designed around your dog’s coat, lifestyle, and comfort.",
     summary:
       "A full groom designed around your dog’s coat, lifestyle, and comfort, with bath, blow dry, haircut, ear cleaning, nail trim, and finishing touches.",
     description:
@@ -108,6 +120,7 @@ export const groomingServices = [
     name: "Miracle Makeover",
     duration: "2 hr 30 min to 3 hr 30 min",
     prices: [{ amount: "$145+" }],
+    teaser: "Compassionate grooming for severely matted or neglected coats.",
     summary:
       "Compassionate grooming for severely matted or neglected coats, with a plan to prevent future matting.",
     description:

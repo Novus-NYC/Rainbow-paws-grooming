@@ -15,6 +15,7 @@
 .photo-frame--flower { aspect-ratio: 1; }
 .photo-frame--blob   { aspect-ratio: 1.06; }
 .photo-frame--cloud  { aspect-ratio: 1.2; }
+.photo-frame--wave   { aspect-ratio: 4 / 5; }
 
 /* drop shadow follows the clipped outline, doodles are not inside it */
 .photo-frame__shape {
@@ -51,6 +52,7 @@
 .photo-frame--blob    { --clip: url(#photo-shape-blob); }
 .photo-frame--cloud   { --clip: url(#photo-shape-cloud); }
 .photo-frame--flower  { --clip: url(#photo-shape-flower); }
+.photo-frame--wave    { --clip: url(#photo-shape-wave); }
 
 .photo-frame__backdrop {
   position: absolute;
@@ -78,6 +80,11 @@
   color: var(--aqua);
   rotate: var(--t, 0deg);
   pointer-events: none;
+}
+
+/* Mirror a doodle so it faces the other way (e.g. a tool pointing toward the photo). */
+.accent.accent--flip > svg {
+  transform: scaleX(-1);
 }
 
 .accent > svg,
