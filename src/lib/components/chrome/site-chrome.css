@@ -310,24 +310,6 @@
   font-size: 1.25rem;
 }
 
-.footer-brand {
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.footer-brand img {
-  width: 4.1rem;
-  height: 5.3rem;
-  object-fit: contain;
-}
-
-.footer-brand h3 {
-  margin: 0;
-  font-size: 1.9rem;
-}
-
 .footer-columns .footer-tagline {
   max-width: 30ch;
   margin: 0.75rem 0 0;
@@ -380,6 +362,30 @@
 .footer-social-link svg {
   width: 1.5rem;
   height: 1.5rem;
+}
+
+/* thick enough to read at phone widths */
+.footer-rainbow {
+  height: 12px;
+  background: linear-gradient(90deg, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r6), var(--r7));
+}
+
+.footer-brand {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.footer-brand img {
+  width: 4.1rem;
+  height: 5.3rem;
+  object-fit: contain;
+}
+
+.footer-brand h3 {
+  margin: 0;
+  font-size: 1.9rem;
 }
 
 .footer-bottom {
