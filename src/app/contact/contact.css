@@ -7,8 +7,8 @@
 .contact-page__hero {
   position: relative;
   overflow-x: clip;
-  padding: 3.5rem 0 calc(4.5rem + 2.5rem);
-  background: var(--mist);
+  padding: 3.5rem 0 4.5rem;
+  background: var(--hero-fade);
 }
 
 .contact-page__hero-inner,
@@ -18,6 +18,10 @@
   min-width: 0;
   margin-inline: auto;
   padding-inline: var(--page-gutter);
+}
+
+.contact-page__hero .contact-page__hero-inner {
+  width: min(100%, var(--hero-width));
 }
 
 .contact-page__hero-inner {
@@ -33,14 +37,36 @@
   gap: 1.125rem;
 }
 
-.contact-page__hero-photo {
+/* The full logo as a small tilted badge with a stitched teal edge, like the
+   stitching on the reviews collar. */
+.contact-page__logo {
+  position: relative;
+  display: grid;
   width: 100%;
-  max-width: 400px;
+  max-width: 300px;
+  aspect-ratio: 1;
+  place-items: center;
   justify-self: center;
+  border-radius: 50%;
+  border: 2px solid var(--aqua);
+  background: var(--mist);
+  box-shadow: 0 18px 34px -14px rgb(15 76 79 / 40%);
+  rotate: 5deg;
 }
 
-.contact-page__hero-photo img {
-  object-position: 40% 45%;
+.contact-page__logo::after {
+  position: absolute;
+  inset: 11px;
+  border: 3px dashed var(--aqua);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.contact-page__logo img {
+  display: block;
+  width: 64%;
+  height: auto;
 }
 
 .contact-page__hero-inner h1 {
@@ -69,8 +95,7 @@
 }
 
 .contact-page__button-icon svg,
-.contact-page__info-icon svg,
-.contact-page__social-icon svg {
+.contact-page__info-icon svg {
   display: block;
   width: 100%;
   height: auto;
@@ -81,38 +106,38 @@
   height: 1.125rem;
 }
 
-/* The booking and visit area uses the mockup's rounded white section and two-column grid. */
+/* Booking and visit. */
 .contact-page__booking {
   position: relative;
   scroll-margin-top: 2rem;
   z-index: 1;
-  margin-top: -4.5rem;
-  padding: calc(4.5rem + 2.5rem) 0 calc(var(--section-space) + 4.5rem);
+  padding: 3.5rem 0 calc(var(--section-space) + 4.5rem);
   background: #fff;
+  --section-edge: #fff;
 }
 
 .contact-page__booking-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
-  gap: 3rem;
+  gap: 1.5rem 3rem;
 }
 
 /* Booking is the main task on this page, so Square gets the full row. */
-.contact-page__square-panel {
+.contact-page__booking-copy,
+.contact-page__square-panel,
+.contact-page__booking-fallback {
   grid-column: 1 / -1;
 }
 
+/* Only Square lives in the box: a thin soft border, nothing competing with it. */
 .contact-page__square-panel {
-  position: relative;
-  isolation: isolate;
   width: 100%;
   min-width: 0;
-  max-width: 100%;
-  padding: 2.125rem;
-  border-radius: 1.75rem;
-  background: var(--deep);
-  color: var(--ink);
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: #fff;
 }
 
 /* Heading and intro sit side by side so the copy spans the wide panel
@@ -122,12 +147,6 @@
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
   align-items: start;
   gap: 0.75rem 2.5rem;
-  margin-bottom: 1.75rem;
-}
-
-.contact-page__booking-copy .contact-page__handwritten {
-  margin-bottom: 0.5rem;
-  color: var(--deep);
 }
 
 .contact-page__booking-copy h2 {
@@ -147,12 +166,8 @@
   display: flex;
   align-items: flex-start;
   gap: 0.625rem;
-  margin: 1rem 0 0;
-  padding: 0.75rem 0.875rem;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: var(--mist);
-  font-size: 0.875rem;
+  margin: -0.5rem 0 0;
+  font-size: 1rem;
   line-height: 1.45;
 }
 
@@ -168,22 +183,24 @@
   margin: 0;
 }
 
+.contact-page__booking-fallback a[href^="tel:"] {
+  white-space: nowrap;
+}
+
 .contact-page__booking-fallback a {
   font-weight: 700;
   text-underline-offset: 0.15em;
 }
 
+/* Square fills the white card. Square's own frame can't report its height
+   across origins, so it gets a tall fixed height on desktop (most steps fit
+   without inner scrolling) and a viewport-based one on phones. */
 .contact-page__square-surface {
-  display: grid;
-  place-items: center;
   position: relative;
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  min-height: clamp(36rem, 85svh, 52rem);
-  border: 3px dashed var(--deep);
   border-radius: 0.75rem;
-  padding: 0.625rem;
   background: #fff;
   overflow: hidden;
 }
@@ -199,12 +216,81 @@
   background: #fff;
 }
 
+@media (min-width: 981px) {
+  .contact-page__square-frame {
+    height: 44rem;
+  }
+}
+
+/* Gray blocks shaped roughly like Square's service list while it loads. */
+.square-skeleton {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 3rem;
+  padding: 2.5rem;
+  background: #fff;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.square-skeleton.is-ready {
+  opacity: 0;
+}
+
+.square-skeleton__list,
+.square-skeleton__side,
+.square-skeleton__row {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.square-skeleton__list {
+  gap: 2rem;
+}
+
+.square-skeleton span {
+  height: 0.9rem;
+  border-radius: 6px;
+  background: #e6ecea;
+  animation: square-skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.square-skeleton.is-ready span {
+  animation: none;
+}
+
+.square-skeleton__row span:nth-child(1) { width: 45%; height: 1.1rem; }
+.square-skeleton__row span:nth-child(3) { width: 25%; }
+.square-skeleton__side span:nth-child(1) { width: 60%; height: 1.1rem; }
+.square-skeleton__side span:nth-child(2) { height: 3.5rem; }
+.square-skeleton__side span:nth-child(3) { height: 2.75rem; }
+
+@keyframes square-skeleton-pulse {
+  to { opacity: 0.5; }
+}
+
+@media (max-width: 700px) {
+  .square-skeleton {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem;
+  }
+
+  .square-skeleton__side {
+    display: none;
+  }
+}
+
+/* Visit the studio: open layout (no card). Details on the left, map on the right. */
 .contact-page__studio {
-  align-self: start;
-  padding: 2.125rem 1.875rem;
-  border: 3px dashed var(--deep);
-  border-radius: 1.5rem;
-  background: var(--mist);
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 3.5rem;
+  margin-top: 3rem;
 }
 
 .contact-page__studio h2,
@@ -246,19 +332,15 @@
 
 .contact-page__info-icon {
   display: grid;
-  width: 2.375rem;
-  height: 2.375rem;
-  flex: 0 0 2.375rem;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--deep);
-  color: #fff;
-  margin-top: 0.2rem;
+  width: 1.5rem;
+  flex: 0 0 1.5rem;
+  margin-top: 0.15rem;
+  color: var(--deep);
 }
 
 .contact-page__info-icon svg {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .contact-page__studio-actions {
@@ -280,178 +362,56 @@
 .contact-page__map {
   display: block;
   width: 100%;
-  height: 11rem;
-  margin-top: 1.5rem;
-  border: 2px solid var(--deep);
-  border-radius: 0.875rem;
-  background: var(--mist);
-}
-
-.contact-page__social {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: 1.5rem;
-  padding: 2.125rem 2.375rem 2.625rem;
+  height: 23rem;
+  border: 0;
   border-radius: 2rem;
-  background:
-    linear-gradient(
-      90deg,
-      var(--r1),
-      var(--r2),
-      var(--r3),
-      var(--r4),
-      var(--r5),
-      var(--r6),
-      var(--r7)
-    ) bottom / 100% 0.5rem no-repeat,
-    var(--aqua);
+  background: var(--mist);
+  box-shadow: 12px 12px 0 var(--aqua);
 }
 
 
-.contact-page__handwritten {
-  margin: 0 0 0.25rem;
-  color: var(--deep);
-  font: 600 1.625rem/1 var(--font-handwritten);
-}
 
-.contact-page__social h2 {
-  max-width: 14em;
-  font-size: clamp(1.75rem, 3.4vw, 2.625rem);
-}
 
-.contact-page__social p:not(.contact-page__handwritten) {
-  margin: 0.35rem 0 0;
-}
 
-.contact-page__social-links {
-  display: flex;
-  justify-self: start;
-  flex-wrap: wrap;
-  gap: 0.875rem;
-}
 
-.contact-page__social-links a {
-  display: flex;
-  min-height: 3.75rem;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 1.5rem 0.5rem 0.5rem;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 250ms ease;
-}
 
-.contact-page__social-links a:hover {
-  transform: translateY(-3px);
-}
 
-.contact-page__social-icon {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  flex: 0 0 2.75rem;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--deep);
-  color: #fff;
-}
 
-.contact-page__social-icon svg {
-  width: 1.375rem;
-  height: 1.375rem;
-}
-
-.contact-page__social-links strong,
-.contact-page__social-links small {
-  display: block;
-  line-height: 1.3;
-}
-
-.contact-page__social-links small {
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-/* Why and FAQs repeat the mockup's dark-card / light-panel pairing. */
+/* FAQ on a plain tint, below the booking and visit area. */
 .contact-page__answers {
+  --section-edge: var(--tint);
   position: relative;
+  z-index: 2; /* above the booking section so its top rainbow shows */
   margin-top: -4.5rem;
-  padding: calc(var(--section-space) + 1.5rem) 0 calc(var(--section-space) + 4.5rem);
+  padding: calc(var(--section-space) + 1.5rem) 0 calc(var(--section-space) + 1.5rem);
   background: var(--tint);
 }
 
-.contact-page__answers-inner {
+/* Title and the open visit question share the top row; the rest of the
+   questions run full width underneath in two columns. */
+.contact-page__faq {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: start;
-  gap: 3.5rem;
+  gap: 2.5rem 4rem;
 }
 
-.contact-page__why {
-  padding: 2.5rem 2.125rem;
-  border-radius: 1.75rem;
-  background: var(--deep);
-  color: #fff;
+.contact-page__faq-featured .appointment-steps {
+  padding-bottom: 1.5rem;
 }
 
-.contact-page__why h2 {
-  color: #fff;
-  font-size: clamp(2rem, 3.4vw, 2.625rem);
-}
-
-.contact-page__why-intro {
-  margin: 0.875rem 0 1.5rem;
-  color: var(--on-dark-muted);
-}
-
-.contact-page__highlights {
+.contact-page__faq-columns {
   display: grid;
-  gap: 0.5rem;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0 4rem;
 }
 
-.contact-page__highlights li {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  color: #fff;
-  font-weight: 700;
+.contact-page__faq-list details > p {
+  max-width: 62ch;
 }
 
-.contact-page__highlights li span {
-  display: grid;
-  width: 1.25rem;
-  height: 1.25rem;
-  flex: 0 0 1.25rem;
-  place-items: center;
-  color: var(--aqua);
-}
-
-.contact-page__highlight-paw {
-  width: 1.25rem;
-  height: 1.25rem;
-  flex: 0 0 1.25rem;
-  color: var(--aqua);
-}
-
-.contact-page__why > .home-hero-button {
-  margin-top: 1.25rem;
-}
-
-.contact-page__story {
-  margin: 1rem 0 0;
-  border-top: 1px solid rgb(255 255 255 / 38%);
-  border-bottom: 1px solid rgb(255 255 255 / 38%);
-}
-
-.contact-page__story summary,
 .contact-page__faq-list summary {
   display: flex;
   min-height: 2.75rem;
@@ -463,12 +423,10 @@
   list-style: none;
 }
 
-.contact-page__story summary::-webkit-details-marker,
 .contact-page__faq-list summary::-webkit-details-marker {
   display: none;
 }
 
-.contact-page__story summary::after,
 .contact-page__faq-list summary::after {
   display: grid;
   width: 2.125rem;
@@ -483,27 +441,8 @@
   transition: transform 250ms ease;
 }
 
-.contact-page__story summary::after {
-  width: 1.75rem;
-  height: 1.75rem;
-  flex-basis: 1.75rem;
-  font-size: 1.125rem;
-}
-
-.contact-page__story[open] summary::after,
 .contact-page__faq-list details[open] summary::after {
   transform: rotate(45deg);
-}
-
-.contact-page__story > div {
-  padding: 0.25rem 0 0.5rem;
-  color: var(--on-dark-muted);
-}
-
-.contact-page__story p {
-  margin: 0 0 0.65rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
 }
 
 .contact-page__faq h2 {
@@ -511,9 +450,7 @@
 }
 
 .contact-page__faq {
-  padding: 2rem;
-  border-radius: 1.5rem;
-  background: #fff;
+  padding-top: 0.5rem;
 }
 
 .contact-page__faq-help {
@@ -555,8 +492,8 @@
     gap: 2rem;
   }
 
-  .contact-page__hero-photo {
-    max-width: 340px;
+  .contact-page__logo {
+    max-width: 240px;
     margin-bottom: 2rem;
   }
 
@@ -564,18 +501,27 @@
     gap: 2.5rem;
   }
 
-  .contact-page__social {
-    grid-column: auto;
+  .contact-page__studio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .contact-page__map {
+    height: 18rem;
+  }
+
+  .contact-page__faq,
+  .contact-page__faq-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .contact-page__social-links {
-    justify-self: start;
+  .contact-page__faq {
+    gap: 1.5rem;
   }
 
-  .contact-page__answers-inner {
-    max-width: 48rem;
-    gap: 2.5rem;
+  /* stacked columns read as one list: no doubled rule where they meet */
+  .contact-page__faq-columns .contact-page__faq-list:first-child details:last-child {
+    border-bottom: 0;
   }
 }
 
@@ -587,13 +533,6 @@
   .contact-page__booking-copy > p:last-child {
     padding-top: 0;
   }
-}
-
-@media (max-width: 700px) {
-  .contact-page__square-panel {
-    padding: 1.75rem 0rem 0.5rem 1.25rem;
-  }
-
 }
 
 @media (max-width: 560px) {
@@ -611,25 +550,23 @@
     font-size: clamp(2.5rem, 11vw, 3.25rem);
   }
 
-  .contact-page__booking,
   .contact-page__answers {
     margin-top: -2.75rem;
+  }
+
+  .contact-page__booking {
+    padding-top: 2.5rem;
+  }
+
+  .contact-page__answers {
     padding-top: calc(var(--section-space) + 1rem);
+  }
+
+  .contact-page__booking,
+  .contact-page__answers {
     padding-bottom: calc(var(--section-space) + 2rem);
   }
 
-  .contact-page__square-panel {
-    padding: 1.75rem 0rem 0.5rem 1.25rem;
-    border-radius: 1.25rem;
-  }
-
-  .contact-page__studio {
-    padding: 1.5rem 1.25rem;
-  }
-
-  .contact-page__faq {
-    padding: 1.5rem 1.25rem;
-  }
 
   .contact-page__studio h2,
   .contact-page__faq h2 {
@@ -641,34 +578,10 @@
     align-items: stretch;
   }
 
-  .contact-page__social {
-    padding: 1.5rem 1.25rem 2rem;
-    border-radius: 1.5rem;
-  }
 
-  .contact-page__social-links {
-    width: 100%;
-    flex-direction: column;
-  }
-
-  .contact-page__social-links a {
-    width: 100%;
-  }
-
-  .contact-page__why {
-    padding: 1.75rem 1.375rem;
-  }
 
   .contact-page__faq-list details > p {
     padding-right: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contact-page__social-links a,
-  .contact-page__story summary::after,
-  .contact-page__faq-list summary::after {
-    transition: none;
   }
 }
 
@@ -693,141 +606,27 @@
   position: relative;
 }
 
-/* Offset shape behind each card. Solid colour, no outline. */
-.contact-page__square-panel,
-.contact-page__studio,
-.contact-page__social,
-.contact-page__why {
-  position: relative;
-  isolation: isolate;
-  --ox: 12px;
-  --oy: 12px;
-}
 
-.contact-page__square-panel::before,
-.contact-page__studio::before,
-.contact-page__social::before,
-.contact-page__why::before {
-  content: none;
-}
-
-.contact-page__studio { --offset: var(--r3); }
-.contact-page__why { --offset: var(--aqua); --ox: -12px; }
-
-/* A solid shadow makes the offset visible behind each card's own background. */
-.contact-page__studio,
-.contact-page__why {
-  box-shadow: var(--ox) var(--oy) 0 var(--offset);
-}
-
-/* Outline around the booking embed: white gap, then a deep outline. */
-.contact-page__square-surface {
-  box-shadow: 0 0 0 4px #fff;
-}
-
-.contact-page__square-panel::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: 2px solid var(--deep);
-  border-radius: inherit;
-  background: #fff;
-  content: "";
-  transform: translate(12px, 12px);
-}
-
-/* Doodle layer inside a card. It is a size container, so <Accent> sizes and
-   positions (cqw) scale with the card. Nothing here is clipped. */
-.contact-page__deco {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  container-type: inline-size;
-  pointer-events: none;
-}
-
-/* the wide social card would make doodles tiny on phones */
-.contact-page__deco--wide .accent {
-  width: max(var(--s), 2.25rem);
-  height: max(var(--s), 2.25rem);
-}
-
-/* Soft backdrop blobs, same idea as the photo collages. */
-.contact-page__blob {
-  position: absolute;
-  z-index: -1;
-  background: var(--blob, var(--aqua));
-  opacity: var(--blob-o, 0.2);
-  border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
-  pointer-events: none;
-}
-
-.contact-page__blob--booking-a {
-  --blob-o: 0.16;
-  top: 3rem;
-  left: -6rem;
-  width: min(34rem, 70vw);
-  aspect-ratio: 1.1;
-}
-
-.contact-page__blob--booking-b {
-  --blob: var(--r3);
-  --blob-o: 0.28;
-  top: 12rem;
-  right: -5rem;
-  width: min(24rem, 60vw);
-  aspect-ratio: 1;
-  border-radius: 42% 58% 39% 61% / 55% 40% 60% 45%;
-}
-
-.contact-page__blob--answers-a {
-  --blob: var(--r3);
-  --blob-o: 0.35;
-  top: 4rem;
-  left: -5rem;
-  width: min(30rem, 70vw);
-  aspect-ratio: 1.1;
-}
-
-.contact-page__blob--answers-b {
-  --blob-o: 0.3;
-  right: -6rem;
-  bottom: 6rem;
-  width: min(30rem, 70vw);
-  aspect-ratio: 1.05;
-  border-radius: 40% 60% 55% 45% / 58% 44% 56% 42%;
-}
-
-/* "Good to know" label, in the same handwriting as "follow along" */
-.contact-page__eyebrow {
-  margin: 0 0 0.25rem;
-  color: var(--deep);
-  font: 600 1.625rem/1 var(--font-handwritten);
-}
 
 @media (max-width: 560px) {
   /* On phones the photo would push booking down; the widget matters more. */
-  .contact-page__hero-photo {
+  .contact-page__logo {
     display: none;
   }
 
-  .contact-page__social {
-    grid-template-columns: minmax(0, 1fr);
+  .contact-page__map {
+    box-shadow: 8px 8px 0 var(--aqua);
   }
 
-  .contact-page__social-links {
-    justify-self: stretch;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square-skeleton span {
+    animation: none;
   }
 
-  .contact-page__square-panel,
-  .contact-page__studio,
-  .contact-page__social {
-    --ox: 8px;
-    --oy: 8px;
-  }
-
-  .contact-page__why {
-    --ox: -8px;
-    --oy: 8px;
+  .contact-page__faq-list summary::after {
+    transition: none;
   }
 }
