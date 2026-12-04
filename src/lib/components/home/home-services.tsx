@@ -3,15 +3,6 @@ import { PawPrint } from "@/lib/components/visuals/photo-accents"
 import { primaryActions } from "@/lib/data/business"
 import { groomingServices, pricingNote } from "@/lib/data/services"
 
-const rainbowAccents = [
-  "var(--r1)",
-  "var(--r2)",
-  "var(--r3)",
-  "var(--r4)",
-  "var(--r5)",
-  "var(--r6)",
-  "var(--r7)",
-] as const
 
 export function HomeServices() {
   return (
@@ -34,7 +25,7 @@ export function HomeServices() {
         </div>
 
         <ul className="home-services__list">
-          {groomingServices.map((service, index) => {
+          {groomingServices.map((service) => {
             const price = service.prices[0]
             const audience = price && "appliesTo" in price ? price.appliesTo : undefined
 
@@ -42,7 +33,7 @@ export function HomeServices() {
               <li className="home-services__row" key={service.name}>
                 <span
                   className="home-services__paw"
-                  style={{ color: rainbowAccents[(index * 2) % rainbowAccents.length] }}
+                  style={{ color: "var(--deep)" }}
                 >
                   <PawPrint />
                 </span>

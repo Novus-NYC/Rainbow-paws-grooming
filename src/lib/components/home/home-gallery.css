@@ -9,8 +9,7 @@
   color: var(--ink);
 }
 
-/* thin rule separating the gallery from the About section above;
-   the small rainbow arch (section-rainbow) sits on it, centered */
+/* thin rule separating the gallery from the About section above */
 .home-gallery::after {
   position: absolute;
   top: 0;

@@ -2,7 +2,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { businessInfo, primaryActions } from "@/lib/data/business"
 import { reviewSummary } from "@/lib/data/reviews"
-import { OrganicShape } from "@/lib/components/visuals/photo-accents"
 
 export function HomeHero() {
   return (
@@ -37,7 +36,6 @@ export function HomeHero() {
         </div>
 
         <div className="home-hero-visual">
-          <OrganicShape className="home-hero-organic" />
           <div className="home-hero-image-wrap">
             <div className="home-hero-rainbow home-hero-red">
               <div className="home-hero-rainbow home-hero-orange">
@@ -63,6 +61,9 @@ export function HomeHero() {
                 </div>
               </div>
             </div>
+
+            {/* A name tag so first-time visitors know who's in the photo. */}
+            <p className="home-hero-hello">Hi, I’m Wynter!</p>
           </div>
         </div>
       </div>

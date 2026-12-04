@@ -13,9 +13,8 @@ const line = {
 } as const
 
 /** One icon per fact, so each reads as its own point. */
-const trustIcons: Record<TrustSignal, { color: string; icon: ReactNode }> = {
+const trustIcons: Record<TrustSignal, { icon: ReactNode }> = {
   "16+ years grooming": {
-    color: "var(--r2)",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" {...line}>
         <circle cx="12" cy="12" r="9" />
@@ -24,7 +23,6 @@ const trustIcons: Record<TrustSignal, { color: string; icon: ReactNode }> = {
     ),
   },
   "Former vet tech": {
-    color: "var(--r1)",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" {...line}>
         <path d="M6 4v5a4 4 0 0 0 8 0V4" />
@@ -34,11 +32,9 @@ const trustIcons: Record<TrustSignal, { color: string; icon: ReactNode }> = {
     ),
   },
   "One dog at a time": {
-    color: "var(--r5)",
     icon: <PawPrint />,
   },
   "Private studio": {
-    color: "var(--r6)",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" {...line}>
         <path d="M3 11 12 4l9 7" />
@@ -55,7 +51,7 @@ export function TrustBanner() {
       <ul className="home-trust-list">
         {trustSignals.map((fact) => (
           <li key={fact}>
-            <span className="home-trust-icon" style={{ color: trustIcons[fact].color }}>
+            <span className="home-trust-icon">
               {trustIcons[fact].icon}
             </span>
             {fact}

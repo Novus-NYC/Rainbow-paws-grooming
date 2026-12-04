@@ -78,7 +78,7 @@ export function HomeGallery() {
 
   return (
     <section
-      className="home-gallery section-rainbow"
+      className="home-gallery"
       id="gallery"
       aria-labelledby="home-gallery-title"
     >
