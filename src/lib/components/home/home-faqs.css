@@ -119,53 +119,6 @@
   padding-bottom: 28px;
 }
 
-/* Visit steps inside the first answer: a dotted line linking colored dots. */
-.home-faqs__steps {
-  display: grid;
-  gap: 16px;
-  margin: 4px 0 0;
-  padding: 0 50px 0 0;
-  list-style: none;
-}
-
-.home-faqs__steps li {
-  display: block;
-  position: relative;
-  padding-left: 40px;
-  line-height: 1.55;
-}
-
-.home-faqs__steps li::before {
-  position: absolute;
-  top: 0.2em;
-  left: 0;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--step-color);
-  content: "";
-}
-
-/* the dotted connector runs from each dot down to the next one;
-   the last dot trails off in a short tail */
-.home-faqs__steps li::after {
-  position: absolute;
-  top: calc(0.2em + 22px);
-  bottom: -14px;
-  left: 8px;
-  border-left: 2px dotted #7fa8a3;
-  content: "";
-}
-
-.home-faqs__steps li:last-child::after {
-  bottom: auto;
-  height: 14px;
-}
-
-.home-faqs__steps strong {
-  font-weight: 700;
-}
-
 .home-faqs__all-link {
   display: inline-block;
   margin-top: 22px;
@@ -200,8 +153,7 @@
     font-size: 19px;
   }
 
-  .good-to-know__list details > p,
-  .home-faqs__steps {
+  .good-to-know__list details > p {
     padding-right: 0;
   }
 }

@@ -1,11 +1,9 @@
 import Link from "next/link"
-import type { CSSProperties } from "react"
 import { businessInfo, openingDaysLabel } from "@/lib/data/business"
-import { groomingSteps } from "@/lib/data/services"
+import { AppointmentSteps, appointmentQuestion } from "@/lib/components/sections/appointment-steps"
 import { faqs } from "@/lib/data/support"
 
 const homepageFaqs = faqs.filter((item) => item.placement.home === "list")
-const stepColors = ["var(--r2)", "var(--r3)", "var(--r4)", "var(--r5)", "var(--r6)"] as const
 
 /** "Good to know": the visit steps live inside the first question, so the
  *  section reads as one list of answers instead of two competing blocks. */
@@ -36,17 +34,8 @@ export function HomeFaqs() {
         <div className="home-faqs__content">
           <div className="good-to-know__list">
             <details name="homepage-faq" open>
-              <summary>What happens at my appointment?</summary>
-              <ol className="home-faqs__steps">
-                {groomingSteps.map((step, index) => (
-                  <li
-                    key={step.title}
-                    style={{ "--step-color": stepColors[index % stepColors.length] } as CSSProperties}
-                  >
-                    <span><strong>{step.shortTitle}.</strong> {step.description}</span>
-                  </li>
-                ))}
-              </ol>
+              <summary>{appointmentQuestion}</summary>
+              <AppointmentSteps />
             </details>
 
             {homepageFaqs.map((item) => (
