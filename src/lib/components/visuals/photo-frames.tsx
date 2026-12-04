@@ -2,7 +2,7 @@ import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
 import { OrganicShape } from "@/lib/components/visuals/photo-accents"
 
-export type PhotoShape = "scallop" | "blob" | "cloud" | "flower" | "wave"
+export type PhotoShape = "scallop" | "blob" | "cloud" | "flower" | "wave" | "ripple" | "cutout" | "ring"
 
 /* Outlines are generated once, in 0..1 box units, so they stretch to any
    frame size. */
@@ -31,7 +31,39 @@ function waveRect(across: number, down: number, amp = 0.014, inset = 0.03) {
   return `${points.join("")}Z`
 }
 
+/* Rounded square whose edge rolls in eight slow, shallow waves. */
+function rippleSquare(points = 200, power = 0.6) {
+  const at = (v: number, r: number) => (0.5 + Math.sign(v) * r * Math.abs(v) ** power).toFixed(3)
+  let d = ""
+  for (let i = 0; i < points; i++) {
+    const t = (i / points) * Math.PI * 2
+    const r = 0.465 + 0.016 * Math.cos(8 * t)
+    d += `${i ? "L" : "M"}${at(Math.cos(t), r)} ${at(Math.sin(t), r)}`
+  }
+  return `${d}Z`
+}
+
+/* Squarish oval cut out by hand: short straight snips of uneven depth. The
+   nudges are fixed so the shape is the same on every render. */
+function cutOval() {
+  const nudge = [
+    0, 9, 2, -8, -3, 6, 11, 1, -9, -5, 4, 10, 3, -6, -11, -2, 7, 8, -1, -9, -4, 5,
+    12, 4, -5, -10, -3, 6, 9, 0, -8, -6, 3, 10, 5, -4, -10, -2, 7, 9, 1, -7,
+  ]
+  return `M${nudge
+    .map((n, i) => {
+      const t = (i / nudge.length) * Math.PI * 2
+      const r = 0.468 + n / 1000
+      const at = (v: number) => (0.5 + Math.sign(v) * r * Math.abs(v) ** 0.6).toFixed(3)
+      return `${at(Math.cos(t))} ${at(Math.sin(t))}`
+    })
+    .join("L")}Z`
+}
+
 const SHAPES = {
+  ripple: rippleSquare(),
+  cutout: cutOval(),
+  ring: outline(240, (t) => 0.47 + 0.013 * Math.sin(16 * t)), // circle with the same ripple as "wave"
   scallop: outline(180, (t) => 0.425 + 0.075 * Math.abs(Math.sin(4.5 * t))), // 9 lobes
   cloud: outline(180, (t) => 0.42 + 0.08 * Math.abs(Math.sin(3 * t))), // 6 soft lobes
   flower: outline(240, (t) => 0.34 + 0.16 * Math.abs(Math.cos(2.5 * t))), // 5 petals

@@ -1,7 +1,7 @@
 .about-page__hero {
   overflow-x: clip;
-  padding-top: 64px;
-  background: var(--mist);
+  padding-block: 64px 72px;
+  background: var(--hero-fade);
 }
 
 .about-page__hero-inner,
@@ -17,6 +17,10 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: stretch;
   gap: 48px;
+}
+
+.about-page__hero .about-page__hero-inner {
+  width: min(100%, var(--hero-width));
 }
 
 .about-page__hero-copy {
@@ -36,23 +40,20 @@
   font-size: 1.1875rem;
 }
 
-.about-page__portrait-wrap {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  align-items: flex-end;
-  justify-content: center;
-  width: min(100%, 520px);
-  margin-inline: auto;
+.about-page__hero-photo {
+  width: 100%;
+  max-width: 420px;
+  align-self: center;
+  justify-self: center;
+  aspect-ratio: 0.9;
 }
 
-.about-page__portrait-stack.home-hero-image-wrap {
-  width: min(100%, 440px);
-  max-width: 440px;
-  margin-inline: auto;
+.about-page__hero-photo img {
+  object-position: 50% 30%;
 }
 
 .about-page__story {
+  --section-edge: #fff;
   margin-top: 0;
   padding-block: var(--section-space);
   overflow-x: clip;
@@ -88,6 +89,7 @@
 }
 
 .about-page__areas {
+  --section-edge: var(--mist);
   padding-block: calc(var(--section-space) + 24px);
   background: var(--mist);
 }
@@ -104,31 +106,27 @@
   top: calc(var(--nav-height) + 40px);
 }
 
+
+
+
+/* Neighborhoods: understated tags. No border, hover, or pill shape, so they
+   don't read as buttons. */
 .about-page__area-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin: 24px 0 0;
+  gap: 8px;
+  margin: 22px 0 36px;
   padding: 0;
   list-style: none;
 }
 
 .about-page__area-list li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  font-size: 0.9375rem;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--tint);
+  font-size: 1rem;
   font-weight: 500;
-}
-
-.about-page__area-list li::before {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--aqua);
-  content: "";
+  line-height: 1.4;
 }
 
 .about-page__beliefs {
@@ -175,12 +173,8 @@
     padding-block: 16px 0;
   }
 
-  .about-page__portrait-wrap {
-    width: min(100%, 500px);
-  }
-
-  .about-page__portrait-stack.home-hero-image-wrap {
-    width: min(100%, 440px);
+  .about-page__hero-photo {
+    max-width: 380px;
   }
 
   .about-page__story-row {
@@ -226,12 +220,12 @@
     max-width: 12ch;
   }
 
-  .about-page__portrait-wrap {
-    width: min(100%, 420px);
+  .about-page__hero {
+    padding-bottom: 56px;
   }
 
-  .about-page__portrait-stack.home-hero-image-wrap {
-    width: 84%;
+  .about-page__hero-photo {
+    width: 86%;
   }
 
   .about-page__story-row {
@@ -255,28 +249,10 @@
     padding-block: calc(var(--section-space) + 12px);
   }
 
-  .about-page__area-list {
-    gap: 8px 18px;
-  }
 
   .about-page__beliefs {
     gap: 26px;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-page__portrait-wrap .home-hero-photo-frame {
-    animation: none;
-  }
-}
-
-.about-page__portrait-wrap {
-  padding-top: clamp(18px, 4vw, 30px);
-}
-
-.about-page__portrait-stack.home-hero-image-wrap {
-  position: relative;
-  container-type: inline-size;
 }
 
 .about-page__photo {
@@ -317,11 +293,6 @@
   background: var(--tint);
 }
 
-.about-page__portrait-stack .home-hero-photo {
-  object-position: 50% 100%;
-  transform: scale(1.16);
-  transform-origin: 50% 100%;
-}
 
 .about-page__sundae-inner,
 .about-page__social-inner {
@@ -414,15 +385,6 @@
   font: 600 clamp(1.5rem, 2.3vw, 1.75rem)/1.2 var(--font-handwritten);
 }
 
-.about-page__sundae-heart {
-  display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  margin-left: 0.25em;
-  color: var(--r1);
-  vertical-align: -0.1em;
-  rotate: 12deg;
-}
 
 .about-page__photo--community {
   max-width: 340px;

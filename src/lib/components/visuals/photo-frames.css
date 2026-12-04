@@ -16,6 +16,9 @@
 .photo-frame--blob   { aspect-ratio: 1.06; }
 .photo-frame--cloud  { aspect-ratio: 1.2; }
 .photo-frame--wave   { aspect-ratio: 4 / 5; }
+.photo-frame--ripple { aspect-ratio: 0.95; }
+.photo-frame--cutout { aspect-ratio: 0.9; }
+.photo-frame--ring   { aspect-ratio: 1; }
 
 /* drop shadow follows the clipped outline, doodles are not inside it */
 .photo-frame__shape {
@@ -53,6 +56,9 @@
 .photo-frame--cloud   { --clip: url(#photo-shape-cloud); }
 .photo-frame--flower  { --clip: url(#photo-shape-flower); }
 .photo-frame--wave    { --clip: url(#photo-shape-wave); }
+.photo-frame--ripple  { --clip: url(#photo-shape-ripple); }
+.photo-frame--cutout  { --clip: url(#photo-shape-cutout); }
+.photo-frame--ring    { --clip: url(#photo-shape-ring); }
 
 .photo-frame__backdrop {
   position: absolute;

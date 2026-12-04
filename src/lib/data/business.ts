@@ -161,10 +161,11 @@ export const prideFlagPhoto = {
   alt: "Wynter in a dog-print apron, smiling and holding a brown-and-white shih tzu in front of a rainbow Pride flag",
 } as const satisfies SitePhoto
 
-export const faqPhoto = {
+/** Wynter in her grooming studio (not currently placed). */
+export const studioPortraitPhoto = {
   src: "/wynter/wynter-white-dog-portrait.webp",
-  alt: "Wynter smiling beside a white dog wearing a patterned bandana",
-} as const
+  alt: "Wynter smiling in her grooming studio, holding a fluffy white dog in a patterned bandana",
+} as const satisfies SitePhoto
 
 /** Short label for the regular schedule, e.g. "Every day". */
 export const openingDaysLabel =
