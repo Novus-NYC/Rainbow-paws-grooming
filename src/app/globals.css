@@ -34,6 +34,11 @@
   --text-h3: clamp(1.5625rem, 2.8vw, 2.125rem);
 
   --content-width: 70rem;
+  /* nav and heroes run wider than the sections below */
+  --hero-width: 77.5rem;
+  /* heroes fade from this down to the mist canvas */
+  --hero-sky: #d4f2f0;
+  --hero-fade: linear-gradient(180deg, var(--hero-sky), var(--mist));
   --page-gutter: 1.375rem;
   --section-space: 6.5rem;
   --nav-height: 4.875rem;
@@ -55,7 +60,8 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--mist);
+  /* the strip behind the nav, matching the top of each hero */
+  background: linear-gradient(180deg, var(--hero-sky) 16rem, transparent 0) no-repeat var(--mist);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-body);

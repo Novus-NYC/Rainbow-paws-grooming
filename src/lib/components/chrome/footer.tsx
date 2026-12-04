@@ -7,7 +7,7 @@ export default function Footer() {
   const address = businessInfo.address
 
   return (
-    <footer className="site-footer section-rainbow">
+    <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-lead">
           <h2>Give your dog a <em>calmer groom.</em></h2>

@@ -1,6 +1,7 @@
 import "./globals.css"
 import "@/lib/components/chrome/site-chrome.css"
 import Navbar from "@/lib/components/chrome/navbar"
+import { SectionReveal } from "@/lib/components/chrome/section-reveal"
 import Footer from "@/lib/components/chrome/footer"
 import { businessInfo, siteUrl } from "@/lib/data/business"
 import { sharedOpenGraph } from "@/lib/data/page-metadata"
@@ -60,6 +61,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // lets Next jump straight to the top when changing pages
+      data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${figtree.variable} ${caveat.variable}`}
     >
       <body className="min-h-screen flex flex-col font-sans">
@@ -75,6 +78,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <SectionReveal />
       </body>
     </html>
   )
