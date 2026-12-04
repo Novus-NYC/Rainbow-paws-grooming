@@ -5,7 +5,7 @@
 
 .gallery-page__hero {
   padding: 2.5rem 0 5.5rem;
-  background: var(--mist);
+  background: var(--hero-fade);
 }
 
 .gallery-page__hero-inner,
@@ -20,6 +20,10 @@
   grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
+}
+
+.gallery-page__hero .gallery-page__hero-inner {
+  width: min(100%, var(--hero-width));
 }
 
 .gallery-page__hero-copy h1 {
@@ -38,17 +42,15 @@
   line-height: 1.6;
 }
 
-.gallery-page__hero-photo {
-  width: min(100%, 31rem);
+.gallery-page__hero .gallery-page__hero-photo {
+  width: min(100%, 25rem);
   margin-inline: auto;
-  animation: gallery-hero-rise 1s 100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .gallery-page__content {
+  --section-edge: #fff;
   z-index: 1;
-  margin-top: -2rem;
-  /* extra bottom room: the reviews section overlaps upward by 72px plus its wave */
-  padding: 5.5rem 0 calc(4.5rem + 72px + 2rem);
+  padding: 5.5rem 0 4.5rem;
   background: #fff;
 }
 
@@ -115,9 +117,7 @@
 
 .gallery-category__copy > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 0.75rem 3rem;
+  gap: 0.75rem;
 }
 
 .gallery-category__copy h2 {
@@ -135,7 +135,7 @@
   height: 0.375rem;
   margin-top: 0.6rem;
   border-radius: 999px;
-  background: var(--category-accent);
+  background: var(--deep);
   content: "";
 }
 
@@ -248,7 +248,7 @@
   bottom: 0;
   left: 0;
   height: 5px;
-  background: var(--category-accent, var(--aqua));
+  background: var(--deep);
   content: "";
 }
 
@@ -359,54 +359,6 @@
   transform: translateX(-50%) rotate(-3deg);
 }
 
-.gallery-category__doodle {
-  position: absolute;
-  z-index: 3;
-  width: 1.25rem;
-  height: 1.25rem;
-  pointer-events: none;
-  animation: gallery-doodle-float 4.5s ease-in-out infinite alternate;
-}
-
-.gallery-category__doodle--heart {
-  top: 40%;
-  left: -1.35rem;
-  color: var(--category-accent);
-}
-
-.gallery-category__doodle--sparkle {
-  top: -0.8rem;
-  right: -0.8rem;
-  color: var(--category-accent);
-  animation-delay: -1.5s;
-}
-
-.gallery-page__booking {
-  display: flex;
-  justify-content: flex-start;
-  padding-top: 2.5rem;
-}
-
-.gallery-page__doodle {
-  animation: gallery-doodle-float 4.5s ease-in-out infinite alternate;
-}
-
-.gallery-page__doodle--comb {
-  animation-delay: -0.9s;
-}
-
-.gallery-page__doodle--sparkle-one {
-  animation-delay: -1.8s;
-}
-
-.gallery-page__doodle--sparkle-two {
-  animation-delay: -2.7s;
-}
-
-.gallery-page__doodle--paw {
-  animation-delay: -3.6s;
-}
-
 .gallery-page--reveal-ready [data-gallery-reveal] {
   opacity: 0;
   transform: translateY(14px);
@@ -417,19 +369,6 @@
 .gallery-page--reveal-ready [data-gallery-reveal].is-visible {
   opacity: 1;
   transform: none;
-}
-
-@keyframes gallery-hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-}
-
-@keyframes gallery-doodle-float {
-  to {
-    translate: 0 -6px;
-  }
 }
 
 .gallery-page__back-to-top {
@@ -486,12 +425,11 @@
     max-width: 13ch;
   }
 
-  .gallery-page__hero-photo {
-    width: min(82%, 28rem);
+  .gallery-page__hero .gallery-page__hero-photo {
+    width: min(82%, 22rem);
   }
 
   .gallery-page__content {
-    margin-top: -1.5rem;
     padding-top: 4.5rem;
   }
 
@@ -535,8 +473,8 @@
     font-size: clamp(2.65rem, 12vw, 3.5rem);
   }
 
-  .gallery-page__hero-photo {
-    width: calc(100% - 1rem);
+  .gallery-page__hero .gallery-page__hero-photo {
+    width: 84%;
   }
 
   .gallery-page__content {
@@ -586,14 +524,6 @@
     font-size: 1.25rem;
   }
 
-  .gallery-category__doodle--heart {
-    left: -0.9rem;
-  }
-
-  .gallery-category__doodle--sparkle {
-    right: -0.55rem;
-  }
-
   .gallery-page__back-to-top {
     right: max(0.75rem, env(safe-area-inset-right));
     bottom: max(0.75rem, env(safe-area-inset-bottom));
@@ -614,9 +544,7 @@
 
   .gallery-polaroid,
   .gallery-polaroid:hover,
-  .gallery-page__hero-photo,
-  .gallery-page__doodle,
-  .gallery-category__doodle {
+  .gallery-page__hero .gallery-page__hero-photo {
     animation: none;
     transition: none;
     transform: none;
