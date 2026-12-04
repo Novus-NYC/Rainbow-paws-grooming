@@ -6,7 +6,9 @@
 
 .about-page__hero-inner,
 .about-page__story-inner,
-.about-page__areas-inner {
+.about-page__sundae-inner,
+.about-page__areas-inner,
+.about-page__social-inner {
   width: min(100%, var(--content-width));
   margin-inline: auto;
   padding-inline: var(--page-gutter);
@@ -54,7 +56,6 @@
 
 .about-page__story {
   --section-edge: #fff;
-  margin-top: 0;
   padding-block: var(--section-space);
   overflow-x: clip;
   background: #fff;
@@ -106,9 +107,6 @@
   top: calc(var(--nav-height) + 40px);
 }
 
-
-
-
 /* Neighborhoods: understated tags. No border, hover, or pill shape, so they
    don't read as buttons. */
 .about-page__area-list {
@@ -148,6 +146,9 @@
 }
 
 .about-page__belief h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 10px;
   color: var(--ink);
   font-size: clamp(1.2rem, 2.2vw, 1.5rem);
@@ -162,99 +163,6 @@
   line-height: 1.65;
 }
 
-@media (max-width: 980px) {
-  .about-page__hero-inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-
-  .about-page__hero-copy {
-    max-width: 720px;
-    padding-block: 16px 0;
-  }
-
-  .about-page__hero-photo {
-    max-width: 380px;
-  }
-
-  .about-page__story-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-  }
-
-  .about-page__story-copy {
-    max-width: 720px;
-  }
-
-  .about-page__areas-inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-  }
-
-  .about-page__areas {
-    padding-block: calc(var(--section-space) + 20px);
-  }
-
-  .about-page__areas-copy {
-    position: static;
-    max-width: 720px;
-  }
-}
-
-@media (max-width: 560px) {
-  .about-page__hero {
-    padding-top: 40px;
-  }
-
-  .about-page__hero-inner,
-  .about-page__story-inner,
-  .about-page__areas-inner {
-    padding-inline: 18px;
-  }
-
-  .about-page__hero-inner {
-    gap: 32px;
-  }
-
-  .about-page__hero-copy h1 {
-    max-width: 12ch;
-  }
-
-  .about-page__hero {
-    padding-bottom: 56px;
-  }
-
-  .about-page__hero-photo {
-    width: 86%;
-  }
-
-  .about-page__story-row {
-    gap: 30px;
-  }
-
-  .about-page__actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .about-page__actions .home-hero-button {
-    width: 100%;
-  }
-
-  .about-page__areas-inner {
-    gap: 30px;
-  }
-
-  .about-page__areas {
-    padding-block: calc(var(--section-space) + 12px);
-  }
-
-
-  .about-page__beliefs {
-    gap: 26px;
-  }
-}
-
 .about-page__photo {
   max-width: 380px;
   margin: 14px;
@@ -264,46 +172,14 @@
   opacity: 1;
 }
 
-.about-page .photo-frame__backdrop {
-  opacity: 0.2;
-}
-
 .about-page__photo--second img {
   object-position: 48% 50%;
-}
-
-@media (max-width: 980px) {
-  .about-page__photo {
-    max-width: 365px;
-    margin-inline: auto;
-  }
-}
-
-@media (max-width: 560px) {
-  .about-page__photo {
-    width: 80%;
-    max-width: 340px;
-  }
-}
-
-.about-page__sundae {
-  --section-edge: var(--tint);
-  overflow-x: clip;
-  padding-block: var(--section-space);
-  background: var(--tint);
-}
-
-
-.about-page__sundae-inner,
-.about-page__social-inner {
-  width: min(100%, var(--content-width));
-  margin-inline: auto;
-  padding-inline: var(--page-gutter);
 }
 
 /* Sundae is the rainbow dog: his photo offsets are the site rainbow,
    softened toward white so it reads gentle rather than loud. */
 .about-page__sundae {
+  --section-edge: var(--tint);
   --sundae-rainbow: linear-gradient(to bottom left,
     color-mix(in srgb, var(--r1) 55%, #fff),
     color-mix(in srgb, var(--r2) 55%, #fff),
@@ -312,6 +188,9 @@
     color-mix(in srgb, var(--r5) 55%, #fff),
     color-mix(in srgb, var(--r6) 55%, #fff),
     color-mix(in srgb, var(--r7) 55%, #fff));
+  overflow-x: clip;
+  padding-block: var(--section-space);
+  background: var(--tint);
 }
 
 .about-page__sundae-inner {
@@ -385,7 +264,6 @@
   font: 600 clamp(1.5rem, 2.3vw, 1.75rem)/1.2 var(--font-handwritten);
 }
 
-
 .about-page__photo--community {
   max-width: 340px;
   margin: 40px 0 0 14px;
@@ -395,12 +273,6 @@
   object-position: 70% 35%;
 }
 
-.about-page__belief h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .about-page__belief-paw {
   flex: none;
   width: 22px;
@@ -408,10 +280,8 @@
   color: var(--belief-accent, var(--aqua));
 }
 
-.about-page__note {
-  margin: 0 0 4px;
-  color: var(--deep);
-  font: 600 1.625rem/1 var(--font-handwritten);
+.about-page__sundae-copy .section-note {
+  margin-bottom: 4px;
 }
 
 .about-page__sundae-copy h2 {
@@ -419,7 +289,6 @@
   font-size: var(--text-h2);
 }
 
-/* Sundae as the logo mascot, sitting beside his name */
 .about-page__sundae-heading {
   display: flex;
   align-items: flex-end;
@@ -433,7 +302,7 @@
   height: clamp(3.75rem, 6vw, 4.75rem);
 }
 
-.about-page__sundae-copy > p:not(.about-page__note) {
+.about-page__sundae-copy > p:not(.section-note) {
   max-width: 46ch;
   margin: 0 0 14px;
   font-size: 1.125rem;
@@ -458,9 +327,8 @@
 
 .about-page__social {
   padding-block: var(--section-space) calc(var(--section-space) + 24px);
-  background: #fff;
   --section-edge: #fff;
-  color: var(--ink);
+  background: #fff;
 }
 
 .about-page__social-inner {
@@ -576,6 +444,52 @@
 }
 
 @media (max-width: 980px) {
+  .about-page__hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .about-page__hero-copy {
+    max-width: 720px;
+    padding-block: 16px 0;
+  }
+
+  .about-page__hero-photo {
+    max-width: 380px;
+  }
+
+  .about-page__story-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .about-page__story-copy {
+    max-width: 720px;
+  }
+
+  .about-page__areas-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .about-page__areas {
+    padding-block: calc(var(--section-space) + 20px);
+  }
+
+  .about-page__areas-copy {
+    position: static;
+    max-width: 720px;
+  }
+
+  .about-page__photo--second,
+  .about-page__photo--sundae {
+    max-width: 365px;
+  }
+
+  .about-page__photo--second {
+    margin-inline: auto;
+  }
+
   .about-page__sundae-photos {
     width: min(100%, 440px);
     margin-inline: auto;
@@ -590,10 +504,65 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
-
 }
 
 @media (max-width: 560px) {
+  .about-page__hero {
+    padding-block: 40px 56px;
+  }
+
+  .about-page__hero-inner,
+  .about-page__story-inner,
+  .about-page__areas-inner {
+    padding-inline: 18px;
+  }
+
+  .about-page__hero-inner {
+    gap: 32px;
+  }
+
+  .about-page__hero-copy h1 {
+    max-width: 12ch;
+  }
+
+  .about-page__hero-photo {
+    width: 86%;
+  }
+
+  .about-page__story-row {
+    gap: 30px;
+  }
+
+  .about-page__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-page__actions .site-button {
+    width: 100%;
+  }
+
+  .about-page__areas-inner {
+    gap: 30px;
+  }
+
+  .about-page__areas {
+    padding-block: calc(var(--section-space) + 12px);
+  }
+
+  .about-page__beliefs {
+    gap: 26px;
+  }
+
+  .about-page__photo {
+    max-width: 340px;
+  }
+
+  /* leaves room for the offset shape, which scales past the photo */
+  .about-page__photo--community {
+    max-width: min(340px, 100% - 8px);
+  }
+
   .about-page__sundae-inner,
   .about-page__social-inner {
     padding-inline: 18px;

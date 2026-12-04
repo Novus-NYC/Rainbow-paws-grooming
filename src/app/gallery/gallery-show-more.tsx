@@ -3,7 +3,6 @@
 import { useRef, useState } from "react"
 
 type GalleryShowMoreProps = {
-  /** id of the photo grid this button expands */
   controls: string
   hiddenCount: number
   label: string

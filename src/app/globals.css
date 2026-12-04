@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -10,7 +10,6 @@
   --action-hover: var(--r5);
   --tint: #d9f4f3;
   --mist: #f2f8f6;
-  --peach: #f5c3ab;
   --r1: #e8594f;
   --r2: #f59a3d;
   --r3: #f7c948;
@@ -20,7 +19,6 @@
   --r7: #8b6bd9;
   --surface: #ffffff;
   --border: #cfe0db;
-  --on-dark-muted: #d3e6e1;
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-figtree), system-ui, sans-serif;
@@ -34,16 +32,13 @@
   --text-h3: clamp(1.5625rem, 2.8vw, 2.125rem);
 
   --content-width: 70rem;
-  /* nav and heroes run wider than the sections below */
   --hero-width: 77.5rem;
-  /* heroes fade from this down to the mist canvas */
   --hero-sky: #d4f2f0;
   --hero-fade: linear-gradient(180deg, var(--hero-sky), var(--mist));
   --page-gutter: 1.375rem;
   --section-space: 6.5rem;
   --nav-height: 4.875rem;
   --radius-control: 0.5rem;
-  --photo-accent-soft: var(--tint);
 }
 
 *,
@@ -126,7 +121,6 @@ h3 {
   }
 }
 
-/* Small handwritten label above a section heading (matches the About page notes). */
 .section-note {
   margin: 0 0 6px;
   color: var(--deep);

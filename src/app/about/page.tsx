@@ -1,6 +1,4 @@
 import "./about.css"
-import "@/lib/components/home/home-sections.css"
-import "@/lib/components/visuals/photo-frames.css"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/data/page-metadata"
@@ -13,10 +11,10 @@ import {
   sundaeEventPhoto,
   sundaePhoto,
 } from "@/lib/data/business"
+import { beliefs, reels, serviceAreas } from "@/lib/data/about"
 import { BrushSwash } from "@/lib/components/visuals/brush-swash"
-import { SocialIcon } from "@/lib/components/visuals/social-icons"
 import { SundaeTag } from "@/lib/components/visuals/sundae-tag"
-import { PawPrint } from "@/lib/components/visuals/photo-accents"
+import { PawPrint, SocialIcon } from "@/lib/components/visuals/icons"
 import { PhotoFrame, PhotoShapeDefs } from "@/lib/components/visuals/photo-frames"
 
 export const metadata: Metadata = pageMetadata({
@@ -27,66 +25,6 @@ export const metadata: Metadata = pageMetadata({
 
 const instagram = businessInfo.socialLinks.find((link) => link.label === "Instagram")
 const tiktok = businessInfo.socialLinks.find((link) => link.label === "TikTok")
-
-const serviceAreas = [
-  "East New York",
-  "Brownsville",
-  "Canarsie",
-  "Bedford-Stuyvesant",
-  "Park Slope",
-  "Crown Heights",
-  "Howard Beach",
-  "Flatbush",
-] as const
-
-const reels = [
-  {
-    src: "/social/reel-groom-differently-tall.webp",
-    width: 513,
-    height: 866,
-    title: "This is why I groom differently",
-    href: "https://www.instagram.com/reel/DeH3sd-JLWW/",
-  },
-  {
-    src: "/social/reel-puppy-first-groom-tall.webp",
-    width: 506,
-    height: 851,
-    title: "Let’s do a puppy’s first groom",
-    href: "https://www.instagram.com/reel/DfazeshOHxN/",
-  },
-  {
-    src: "/social/reel-difficult-puppy-tall.webp",
-    width: 495,
-    height: 834,
-    title: "Meet a puppy who is “difficult for grooming”",
-    href: "https://www.instagram.com/reel/DeK6gAwOpkJ/",
-  },
-  {
-    src: "/social/reel-falls-asleep-tall.webp",
-    width: 515,
-    height: 859,
-    title: "When a puppy is so trusting he falls asleep",
-    href: "https://www.instagram.com/reel/De23XO_u30O/",
-  },
-] as const
-
-const beliefs = [
-  {
-    id: "about-vision",
-    title: "My Vision",
-    body: "My vision is to create a welcoming space for dogs who have been overlooked, turned away, or misunderstood, where they can finally feel safe. At Rainbow Paws Grooming, I aim to be the first choice for pet parents of anxious dogs, offering compassionate, specialized grooming. I strive to provide an experience built on trust, and I cater to the needs of younger pups too, ensuring that every dog feels comfortable and cared for.",
-  },
-  {
-    id: "about-specialty",
-    title: "Specialty Grooming Tailored to Your Dog",
-    body: "Every dog is unique, which is why my grooming is designed to cater to your dog’s specific needs. As an experienced groomer, I provide personalized one-on-one grooming that addresses everything from routine maintenance to specialized care for senior, medically compromised, fearful, and first-time puppies.",
-  },
-  {
-    id: "about-philosophy",
-    title: "My Philosophy",
-    body: "My job isn’t to force your dog through the grooming process; it’s to adjust the experience to fit your dog’s needs. Some dogs require more than just a haircut; they need a groomer who has the patience and experience to handle their unique challenges. That’s exactly why Rainbow Paws Grooming was established in Brooklyn. Every appointment is focused on building trust and reducing stress so your dog feels more comfortable with grooming over time.",
-  },
-] as const
 
 export default function AboutPage() {
   return (
@@ -102,7 +40,7 @@ export default function AboutPage() {
             </p>
             <div className="about-page__actions">
               <Link
-                className="home-hero-button home-hero-button-primary"
+                className="site-button site-button-primary"
                 href={primaryActions.booking.href}
               >
                 {primaryActions.booking.label}
@@ -110,7 +48,6 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* A softly rippled square; the rainbow arch frame is Home's alone. */}
           <PhotoFrame
             className="about-page__hero-photo"
             shape="ripple"
@@ -140,7 +77,6 @@ export default function AboutPage() {
 
             <div className="about-page__story-copy">
               <h2>Why I started Rainbow Paws</h2>
-              {/* Wynter's own sentences from the two former story sections, trimmed. */}
               <p>
                 I created Rainbow Paws Grooming to offer something different from
                 the fast-paced salon experience. At Rainbow Paws, grooming is never
@@ -168,8 +104,7 @@ export default function AboutPage() {
               src={sundaePhoto.src}
               alt={sundaePhoto.alt}
               sizes="(max-width: 980px) min(78vw, 400px), 400px"
-            >
-            </PhotoFrame>
+            />
 
             <PhotoFrame
               className="about-page__sundae-snapshot"
@@ -185,7 +120,7 @@ export default function AboutPage() {
           </div>
 
           <div className="about-page__sundae-copy">
-            <p className="about-page__note">The Rainbow Dog</p>
+            <p className="section-note">The Rainbow Dog</p>
             <div className="about-page__sundae-heading">
               <h2 id="about-sundae-title">
                 Meet{" "}
@@ -194,7 +129,6 @@ export default function AboutPage() {
                   <BrushSwash className="about-page__brush" gradientId="about-sundae-brush" />
                 </span>
               </h2>
-              {/* The Rainbow Paws logo is Sundae. */}
               <Image
                 className="about-page__sundae-mascot"
                 src="/logo/rainbow-paws-dog-mark.png"
@@ -203,7 +137,6 @@ export default function AboutPage() {
                 height={98}
               />
             </div>
-            {/* Wynter's own words, from her Instagram post about Sundae. */}
             <p>
               The name Rainbow Paws Grooming didn’t just come from Pride. It came from Sundae. From
               the way his colorful spirit brought joy, laughter, and comfort to everyone who met

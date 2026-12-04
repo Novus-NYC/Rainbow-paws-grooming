@@ -3,8 +3,9 @@ import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/data/page-metadata"
-import { businessInfo, openingDaysLabel } from "@/lib/data/business"
+import { businessInfo, openingDaysLabel, squareBookingUrl } from "@/lib/data/business"
 import { AppointmentSteps, appointmentQuestion } from "@/lib/components/sections/appointment-steps"
+import { ClockIcon, InfoIcon, MessageIcon, PhoneIcon, PinIcon } from "@/lib/components/visuals/icons"
 import { faqs } from "@/lib/data/support"
 import { SquareBooking } from "./square-booking"
 
@@ -14,62 +15,20 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 })
 
-const squareBookingUrl =
-  "https://app.squareup.com/appointments/buyer/widget/1j3hd8tkzpanlz/LSPXZKYHM07FM"
+const half = Math.ceil(faqs.length / 2)
+const faqColumns = [faqs.slice(0, half), faqs.slice(half)]
 
-const contactFaqs = faqs.filter((item) => item.placement.contact === "list")
-/** Two independent columns, so opening a question only moves its own column. */
-const faqColumns = [
-  contactFaqs.slice(0, Math.ceil(contactFaqs.length / 2)),
-  contactFaqs.slice(Math.ceil(contactFaqs.length / 2)),
-]
+function FaqAnswer({ answer, link }: { answer: string; link?: { text: string; href: string } }) {
+  if (!link) return answer
 
-function ContactIcon({ kind }: { kind: "pin" | "clock" | "phone" | "message" }) {
-  if (kind === "message") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
-        <path d="M8 10h8M8 13h5" />
-      </svg>
-    )
-  }
-
-  if (kind === "pin") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-        <path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </svg>
-    )
-  }
-
-  if (kind === "clock") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </svg>
-    )
-  }
-
+  const [before, after] = answer.split(link.text)
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6.6 3.8 9.2 7a2 2 0 0 1-.2 2.7l-1.2 1.2a15 15 0 0 0 5.3 5.3l1.2-1.2a2 2 0 0 1 2.7-.2l3.2 2.6a2 2 0 0 1 .4 2.7l-.8 1.1a3 3 0 0 1-3.1 1.2C9.8 20.8 3.2 14.2 1.6 7.3a3 3 0 0 1 1.2-3.1l1.1-.8a2 2 0 0 1 2.7.4Z" transform="translate(1 -1) scale(.92)" />
-    </svg>
+    <>
+      {before}
+      <Link href={link.href}>{link.text}</Link>
+      {after}
+    </>
   )
-}
-
-function ContactFaqAnswer({ question, answer }: { question: string; answer: string }) {
-  if (question === "How much does it cost?") {
-    return (
-      <>
-        Prices depend on breed, size, and coat condition. See{" "}
-        <Link href="/services">Services &amp; Pricing</Link> for current rates.
-      </>
-    )
-  }
-
-  return answer
 }
 
 export default function ContactPage() {
@@ -85,8 +44,8 @@ export default function ContactPage() {
               Same day appointments may be available. Request a time below, or call or text to
               check availability.
             </p>
-            <a className="home-hero-button home-hero-button-primary" href={phone.href}>
-              <span className="contact-page__button-icon"><ContactIcon kind="phone" /></span>
+            <a className="site-button site-button-primary" href={phone.href}>
+              <span className="contact-page__button-icon"><PhoneIcon /></span>
               Call {phone.display}
             </a>
           </div>
@@ -117,10 +76,7 @@ export default function ContactPage() {
             <SquareBooking src={squareBookingUrl} />
           </div>
           <div className="contact-page__booking-fallback">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
-              <path d="M12 11v5m0-8h.01" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-            </svg>
+            <InfoIcon strokeWidth="1.7" />
             <p>
               Form not loading, or want to ask something first? Call or text{" "}
               <a href={phone.href}>{phone.display}</a>, or{" "}
@@ -133,29 +89,29 @@ export default function ContactPage() {
               <h2 id="studio-title">Visit the studio</h2>
               <ul className="contact-page__studio-details">
                 <li>
-                  <span className="contact-page__info-icon"><ContactIcon kind="pin" /></span>
+                  <span className="contact-page__info-icon"><PinIcon /></span>
                   <span><strong>Studio</strong>{address.street}, {address.city}, {address.region} {address.postalCode}</span>
                 </li>
                 <li>
-                  <span className="contact-page__info-icon"><ContactIcon kind="clock" /></span>
+                  <span className="contact-page__info-icon"><ClockIcon /></span>
                   <span><strong>Hours</strong>{openingDaysLabel}, {hours}</span>
                 </li>
                 <li>
-                  <span className="contact-page__info-icon"><ContactIcon kind="phone" /></span>
+                  <span className="contact-page__info-icon"><PhoneIcon /></span>
                   <span><strong>Phone</strong><a href={phone.href}>{phone.display}</a></span>
                 </li>
               </ul>
               <div className="contact-page__studio-actions">
-                <a className="home-hero-button home-hero-button-primary" href={phone.href}>
-                  <span className="contact-page__button-icon"><ContactIcon kind="phone" /></span>
+                <a className="site-button site-button-primary" href={phone.href}>
+                  <span className="contact-page__button-icon"><PhoneIcon /></span>
                   Call Now
                 </a>
-                <a className="home-hero-button home-hero-button-secondary" href={phone.smsHref}>
-                  <span className="contact-page__button-icon"><ContactIcon kind="message" /></span>
+                <a className="site-button site-button-secondary" href={phone.smsHref}>
+                  <span className="contact-page__button-icon"><MessageIcon /></span>
                   Text
                 </a>
-                <a className="home-hero-button home-hero-button-secondary" href={address.mapsUrl} target="_blank" rel="noreferrer">
-                  <span className="contact-page__button-icon"><ContactIcon kind="pin" /></span>
+                <a className="site-button site-button-secondary" href={address.mapsUrl} target="_blank" rel="noreferrer">
+                  <span className="contact-page__button-icon"><PinIcon /></span>
                   Get Directions
                 </a>
               </div>
@@ -184,7 +140,6 @@ export default function ContactPage() {
                 to your question.
               </p>
             </div>
-            {/* the visit question sits beside the title, open, like Home's "Good to know" */}
             <div className="contact-page__faq-list contact-page__faq-featured">
               <details open>
                 <summary>{appointmentQuestion}</summary>
@@ -198,7 +153,7 @@ export default function ContactPage() {
                   {column.map((item) => (
                     <details name="contact-faq" key={item.question}>
                       <summary>{item.question}</summary>
-                      <p><ContactFaqAnswer question={item.question} answer={item.answer} /></p>
+                      <p><FaqAnswer answer={item.answer} link={item.link} /></p>
                     </details>
                   ))}
                 </div>
@@ -207,7 +162,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
     </div>
   )
 }

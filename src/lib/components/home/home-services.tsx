@@ -1,8 +1,8 @@
+import "./home-services.css"
 import Link from "next/link"
-import { PawPrint } from "@/lib/components/visuals/photo-accents"
+import { PawPrint } from "@/lib/components/visuals/icons"
 import { primaryActions } from "@/lib/data/business"
 import { groomingServices, pricingNote } from "@/lib/data/services"
-
 
 export function HomeServices() {
   return (
@@ -31,10 +31,7 @@ export function HomeServices() {
 
             return (
               <li className="home-services__row" key={service.name}>
-                <span
-                  className="home-services__paw"
-                  style={{ color: "var(--deep)" }}
-                >
+                <span className="home-services__paw">
                   <PawPrint />
                 </span>
                 <h3>{service.name}</h3>

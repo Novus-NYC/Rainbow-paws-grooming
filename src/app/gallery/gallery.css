@@ -105,7 +105,6 @@
   scroll-margin-top: calc(var(--nav-height) + 5.5rem);
 }
 
-/* Heading sits above the photos so the grid can use the full width. */
 .gallery-category {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -284,9 +283,6 @@
 .gallery-polaroid__image--left {
   width: var(--crop-left-width, 200%) !important;
   max-width: none;
-}
-
-.gallery-polaroid__image--left {
   right: auto !important;
   left: 0 !important;
 }

@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { businessInfo, navigation, openingDaysLabel, primaryActions } from "@/lib/data/business"
-import { SocialIcon } from "@/lib/components/visuals/social-icons"
+import { SocialIcon } from "@/lib/components/visuals/icons"
 
 export default function Footer() {
   const address = businessInfo.address
@@ -76,7 +76,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>{String.fromCharCode(169)} {new Date().getFullYear()} {businessInfo.name}</span>
+          <span>© {new Date().getFullYear()} {businessInfo.name}</span>
           <a href="https://novusnyc.org" target="_blank" rel="noreferrer">
             Made by Novus
           </a>
@@ -86,4 +86,3 @@ export default function Footer() {
     </footer>
   )
 }
-

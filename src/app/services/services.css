@@ -72,11 +72,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   align-items: stretch;
-  margin-top: 0;
   gap: 24px;
 }
 
 .services-page__card {
+  --card-accent: var(--r5);
   display: flex;
   align-self: stretch;
   min-width: 0;
@@ -101,20 +101,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 8px;
+  gap: 8px 22px;
 }
 
-/* Each card gets its own color, used on its price stroke and list paws. */
-.services-page__card { --card-accent: var(--r5); }
 .services-page__card:nth-child(1) { --card-accent: var(--r1); }
-.services-page__card:nth-child(2) { --card-accent: var(--r5); }
 .services-page__card:nth-child(3) { --card-accent: var(--r3); }
 .services-page__card:nth-child(4) { --card-accent: var(--r7); }
 .services-page__card:nth-child(5) { --card-accent: var(--r4); }
-
-.services-page__prices {
-  column-gap: 22px;
-}
 
 /* Label sits above the amount (like the flyer) so two prices fit side by side. */
 .services-page__price {
@@ -122,10 +115,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-}
-
-.services-page__price small {
-  order: -1;
 }
 
 .services-page__price-amount {
@@ -140,7 +129,6 @@
   line-height: 1.2;
 }
 
-/* the stroke covers the whole price, like a highlighter, not just its lower half */
 .services-page__price-brush {
   position: absolute;
   z-index: -1;
@@ -151,6 +139,7 @@
 }
 
 .services-page__price small {
+  order: -1;
   padding-left: 10px;
   color: var(--deep);
   font-size: 0.875rem;
@@ -178,10 +167,6 @@
   flex: none;
   width: 18px;
   height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
   stroke-width: 2;
 }
 
@@ -361,19 +346,12 @@
   color: var(--r7);
 }
 
-/* ---------- photo collages ---------- */
-.services-page__collage {
-  --max: 500px;
-}
-
 .services-page__color-photo {
   width: 100%;
   max-width: 460px;
   margin-inline: auto;
 }
 
-/* Service collage illustrations sit around the photos as one composed scene. */
-/* ---------- package cards: same height open or closed ---------- */
 /* Cards stretch to match their row. The description opens over the card
    instead of pushing it taller, so nothing grows and no neighbour moves.
    Phones stack the cards, so they keep the inline expand. */
@@ -415,12 +393,6 @@
 @keyframes services-description-in {
   from {
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .services-page__description[open] > p {
-    animation: none;
   }
 }
 
@@ -488,13 +460,13 @@
     margin-top: 40px;
     padding: 24px;
   }
-
-}
-
-@media (max-width: 560px) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .services-page__description[open] > p {
+    animation: none;
+  }
+
   .services-page__card,
   .services-page__description summary::after {
     transition: none;

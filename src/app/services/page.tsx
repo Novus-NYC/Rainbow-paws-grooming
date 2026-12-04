@@ -1,11 +1,8 @@
 import "./services.css"
-import "@/lib/components/sections/reviews-section.css"
-import "@/lib/components/visuals/photo-frames.css"
-import "@/lib/components/visuals/photo-collage.css"
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/data/page-metadata"
 import { BrushSwash } from "@/lib/components/visuals/brush-swash"
-import { PawPrint } from "@/lib/components/visuals/photo-accents"
+import { ClockIcon, PawPrint } from "@/lib/components/visuals/icons"
 import { CollageDefs, PhotoCollage } from "@/lib/components/visuals/photo-collage"
 import type { CollageBackdrop, CollageItem } from "@/lib/components/visuals/photo-collage"
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
@@ -73,8 +70,6 @@ const colorBackdrops: CollageBackdrop[] = [
   { shape: "w3", color: "var(--r7)", x: -1, y: 2, w: 102, h: 104, opacity: 0.3, rotate: 10 },
 ]
 
-
-/** Price on a painted brush stroke, like Wynter's flyer, tinted by the card's accent color. */
 function ServicePrice({ amount, appliesTo }: { amount: string; appliesTo?: string }) {
   return (
     <span className="services-page__price">
@@ -132,92 +127,88 @@ export default function ServicesPage() {
       </header>
 
       <section className="services-page__packages section-wave" aria-label="Grooming services and add-ons">
-          <div className="services-page__inner">
-            <div className="services-page__cards">
-              {groomingServices.map((service) => (
-                <article className="services-page__card" key={service.name}>
-                  <h2>{service.name}</h2>
-                  <div className="services-page__prices" aria-label="Starting prices">
-                    {service.prices.map((price) => (
-                      <ServicePrice
-                        key={`${price.amount}-${"appliesTo" in price ? price.appliesTo : "standard"}`}
-                        amount={price.amount}
-                        appliesTo={"appliesTo" in price ? price.appliesTo : undefined}
-                      />
-                    ))}
-                  </div>
-                  <p className="services-page__duration">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M12 7v5l3 2" />
-                    </svg>
-                    <span className="sr-only">Appointment length: </span>
-                    {service.duration}
-                  </p>
-                  <ul className="services-page__features">
-                    {service.includes.map((feature) => (
-                      <li key={feature}>
-                        <PawPrint />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <details className="services-page__description">
-                    <summary>Read the full description</summary>
-                    <p>{service.description}</p>
-                  </details>
-                </article>
-              ))}
-
-              <article className="services-page__card services-page__card--addons">
-                <h2>Add-ons</h2>
-                <p className="services-page__addons-note">Add to any groom</p>
-                <PriceList items={addOnServices} />
-              </article>
-            </div>
-
-            <section className="services-page__a-la-carte" aria-labelledby="a-la-carte-title">
-              <div>
-                <h2 id="a-la-carte-title">À la carte services</h2>
-                <p>{aLaCarteServices.description}</p>
-                <p className="services-page__consultation-note">
-                  {aLaCarteServices.consultationNote}
+        <div className="services-page__inner">
+          <div className="services-page__cards">
+            {groomingServices.map((service) => (
+              <article className="services-page__card" key={service.name}>
+                <h2>{service.name}</h2>
+                <div className="services-page__prices" aria-label="Starting prices">
+                  {service.prices.map((price) => (
+                    <ServicePrice
+                      key={`${price.amount}-${"appliesTo" in price ? price.appliesTo : "standard"}`}
+                      amount={price.amount}
+                      appliesTo={"appliesTo" in price ? price.appliesTo : undefined}
+                    />
+                  ))}
+                </div>
+                <p className="services-page__duration">
+                  <ClockIcon />
+                  <span className="sr-only">Appointment length: </span>
+                  {service.duration}
                 </p>
-              </div>
-              <PriceList items={aLaCarteServices.items} />
-            </section>
-
-            <section className="services-page__color" aria-labelledby="color-studio-title">
-              <div className="services-page__color-photo">
-                <PhotoCollage
-                  items={colorPhotos}
-                  backdrops={colorBackdrops}
-                  height={1.1}
-                  maxWidth={440}
-                  sizes="(max-width: 700px) 50vw, 240px"
-                  label="Pet-safe color and creative grooming examples"
-                />
-              </div>
-              <div className="services-page__color-copy">
-                <h2 id="color-studio-title">{colorStudio.name}</h2>
-                <p className="services-page__starting-price">Starts at {colorStudio.startingPrice}</p>
-                <p>{colorStudio.description}</p>
-                <p className="services-page__lightener-note">{colorStudio.lightenerNote}</p>
-                <ul className="services-page__color-rules" aria-label="Before booking color">
-                  {colorStudio.bookingRules.map((rule) => (
-                    <li key={rule}>
+                <ul className="services-page__features">
+                  {service.includes.map((feature) => (
+                    <li key={feature}>
                       <PawPrint />
-                      <span>{rule}</span>
+                      <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-            </section>
+                <details className="services-page__description">
+                  <summary>Read the full description</summary>
+                  <p>{service.description}</p>
+                </details>
+              </article>
+            ))}
 
+            <article className="services-page__card services-page__card--addons">
+              <h2>Add-ons</h2>
+              <p className="services-page__addons-note">Add to any groom</p>
+              <PriceList items={addOnServices} />
+            </article>
           </div>
+
+          <section className="services-page__a-la-carte" aria-labelledby="a-la-carte-title">
+            <div>
+              <h2 id="a-la-carte-title">À la carte services</h2>
+              <p>{aLaCarteServices.description}</p>
+              <p className="services-page__consultation-note">
+                {aLaCarteServices.consultationNote}
+              </p>
+            </div>
+            <PriceList items={aLaCarteServices.items} />
+          </section>
+
+          <section className="services-page__color" aria-labelledby="color-studio-title">
+            <div className="services-page__color-photo">
+              <PhotoCollage
+                items={colorPhotos}
+                backdrops={colorBackdrops}
+                height={1.1}
+                maxWidth={440}
+                sizes="(max-width: 700px) 50vw, 240px"
+                label="Pet-safe color and creative grooming examples"
+              />
+            </div>
+            <div className="services-page__color-copy">
+              <h2 id="color-studio-title">{colorStudio.name}</h2>
+              <p className="services-page__starting-price">Starts at {colorStudio.startingPrice}</p>
+              <p>{colorStudio.description}</p>
+              <p className="services-page__lightener-note">{colorStudio.lightenerNote}</p>
+              <ul className="services-page__color-rules" aria-label="Before booking color">
+                {colorStudio.bookingRules.map((rule) => (
+                  <li key={rule}>
+                    <PawPrint />
+                    <span>{rule}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </div>
       </section>
 
-      <ReviewsSection showBooking={false} />
+      <ReviewsSection />
     </div>
   )
 }

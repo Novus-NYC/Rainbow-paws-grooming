@@ -1,11 +1,10 @@
+import "./photo-frames.css"
 import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
-import { OrganicShape } from "@/lib/components/visuals/photo-accents"
 
-export type PhotoShape = "scallop" | "blob" | "cloud" | "flower" | "wave" | "ripple" | "cutout" | "ring"
+type PhotoShape = keyof typeof SHAPES
 
-/* Outlines are generated once, in 0..1 box units, so they stretch to any
-   frame size. */
+/** Outlines use 0..1 box units, so they stretch to any frame size. */
 function outline(points: number, radius: (t: number) => number) {
   let d = ""
   for (let i = 0; i < points; i++) {
@@ -31,7 +30,6 @@ function waveRect(across: number, down: number, amp = 0.014, inset = 0.03) {
   return `${points.join("")}Z`
 }
 
-/* Rounded square whose edge rolls in eight slow, shallow waves. */
 function rippleSquare(points = 200, power = 0.6) {
   const at = (v: number, r: number) => (0.5 + Math.sign(v) * r * Math.abs(v) ** power).toFixed(3)
   let d = ""
@@ -43,8 +41,7 @@ function rippleSquare(points = 200, power = 0.6) {
   return `${d}Z`
 }
 
-/* Squarish oval cut out by hand: short straight snips of uneven depth. The
-   nudges are fixed so the shape is the same on every render. */
+/** The nudges are fixed, not random, so server and browser draw the same shape. */
 function cutOval() {
   const nudge = [
     0, 9, 2, -8, -3, 6, 11, 1, -9, -5, 4, 10, 3, -6, -11, -2, 7, 8, -1, -9, -4, 5,
@@ -63,10 +60,7 @@ function cutOval() {
 const SHAPES = {
   ripple: rippleSquare(),
   cutout: cutOval(),
-  ring: outline(240, (t) => 0.47 + 0.013 * Math.sin(16 * t)), // circle with the same ripple as "wave"
-  scallop: outline(180, (t) => 0.425 + 0.075 * Math.abs(Math.sin(4.5 * t))), // 9 lobes
-  cloud: outline(180, (t) => 0.42 + 0.08 * Math.abs(Math.sin(3 * t))), // 6 soft lobes
-  flower: outline(240, (t) => 0.34 + 0.16 * Math.abs(Math.cos(2.5 * t))), // 5 petals
+  ring: outline(240, (t) => 0.47 + 0.013 * Math.sin(16 * t)),
   wave: waveRect(4, 5),
   blob: "M.52.03C.72 0 .93.12.97.34 1 .52.9.62.93.78.96.93.78 1 .58.97.4.94.3.99.16.9 0 .8.05.6.03.45 0 .25.1.08.52.03Z",
 } as const
@@ -97,15 +91,12 @@ type PhotoFrameProps = {
   alt: string
   sizes: string
   shape: PhotoShape
-  /** colour of the offset shape behind the white border */
+  /** Background of the offset shape behind the white border; any CSS background works. */
   accent?: string
-  /** soft organic blob tucked behind the frame */
-  backdrop?: string
-  /** offset of the accent shape in px: [x, y] */
+  /** How far the accent shape sits from the photo, in px: [x, y]. */
   offset?: [number, number]
   priority?: boolean
   className?: string
-  /** <Accent> doodles; positioned relative to the frame */
   children?: ReactNode
 }
 
@@ -115,7 +106,6 @@ export function PhotoFrame({
   sizes,
   shape,
   accent = "var(--aqua)",
-  backdrop,
   offset = [12, 12],
   priority,
   className,
@@ -129,11 +119,6 @@ export function PhotoFrame({
 
   return (
     <div className={`photo-frame photo-frame--${shape} ${className ?? ""}`} style={style}>
-      {backdrop ? (
-        <span className="photo-frame__backdrop" style={{ color: backdrop }} aria-hidden="true">
-          <OrganicShape />
-        </span>
-      ) : null}
       <div className="photo-frame__shape">
         <span className="photo-frame__layer photo-frame__offset" aria-hidden="true" />
         <span className="photo-frame__layer photo-frame__edge" aria-hidden="true" />

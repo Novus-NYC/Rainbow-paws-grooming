@@ -1,12 +1,10 @@
 .contact-page {
+  overflow-x: clip;
   background: #fff;
   color: var(--ink);
 }
 
-/* Contact intro follows the pale split hero used by the inner-page mockup. */
 .contact-page__hero {
-  position: relative;
-  overflow-x: clip;
   padding: 3.5rem 0 4.5rem;
   background: var(--hero-fade);
 }
@@ -37,8 +35,6 @@
   gap: 1.125rem;
 }
 
-/* The full logo as a small tilted badge with a stitched teal edge, like the
-   stitching on the reviews collar. */
 .contact-page__logo {
   position: relative;
   display: grid;
@@ -82,7 +78,7 @@
   font-size: 1.1875rem;
 }
 
-.contact-page__hero-copy .home-hero-button {
+.contact-page__hero-copy .site-button {
   max-width: 100%;
   white-space: normal;
 }
@@ -106,14 +102,13 @@
   height: 1.125rem;
 }
 
-/* Booking and visit. */
 .contact-page__booking {
   position: relative;
   scroll-margin-top: 2rem;
   z-index: 1;
   padding: 3.5rem 0 calc(var(--section-space) + 4.5rem);
-  background: #fff;
   --section-edge: #fff;
+  background: #fff;
 }
 
 .contact-page__booking-inner {
@@ -123,14 +118,12 @@
   gap: 1.5rem 3rem;
 }
 
-/* Booking is the main task on this page, so Square gets the full row. */
 .contact-page__booking-copy,
 .contact-page__square-panel,
 .contact-page__booking-fallback {
   grid-column: 1 / -1;
 }
 
-/* Only Square lives in the box: a thin soft border, nothing competing with it. */
 .contact-page__square-panel {
   width: 100%;
   min-width: 0;
@@ -140,8 +133,6 @@
   background: #fff;
 }
 
-/* Heading and intro sit side by side so the copy spans the wide panel
-   without stretching lines past a readable length. */
 .contact-page__booking-copy {
   display: grid;
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
@@ -222,7 +213,6 @@
   }
 }
 
-/* Gray blocks shaped roughly like Square's service list while it loads. */
 .square-skeleton {
   position: absolute;
   inset: 0;
@@ -272,18 +262,6 @@
   to { opacity: 0.5; }
 }
 
-@media (max-width: 700px) {
-  .square-skeleton {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 1.5rem;
-  }
-
-  .square-skeleton__side {
-    display: none;
-  }
-}
-
-/* Visit the studio: open layout (no card). Details on the left, map on the right. */
 .contact-page__studio {
   grid-column: 1 / -1;
   display: grid;
@@ -349,12 +327,12 @@
   gap: 0.875rem;
 }
 
-.contact-page__studio-actions .home-hero-button {
+.contact-page__studio-actions .site-button {
   min-height: 3.125rem;
   padding-inline: 1.25rem;
 }
 
-.contact-page__studio-actions .home-hero-button-secondary {
+.contact-page__studio-actions .site-button-secondary {
   border-color: currentColor;
   color: var(--ink);
 }
@@ -369,31 +347,21 @@
   box-shadow: 12px 12px 0 var(--aqua);
 }
 
-
-
-
-
-
-
-
-
-/* FAQ on a plain tint, below the booking and visit area. */
 .contact-page__answers {
   --section-edge: var(--tint);
   position: relative;
-  z-index: 2; /* above the booking section so its top rainbow shows */
+  z-index: 2;
   margin-top: -4.5rem;
   padding: calc(var(--section-space) + 1.5rem) 0 calc(var(--section-space) + 1.5rem);
   background: var(--tint);
 }
 
-/* Title and the open visit question share the top row; the rest of the
-   questions run full width underneath in two columns. */
 .contact-page__faq {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: start;
   gap: 2.5rem 4rem;
+  padding-top: 0.5rem;
 }
 
 .contact-page__faq-featured .appointment-steps {
@@ -408,16 +376,13 @@
   gap: 0 4rem;
 }
 
-.contact-page__faq-list details > p {
-  max-width: 62ch;
-}
-
 .contact-page__faq-list summary {
   display: flex;
   min-height: 2.75rem;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding-block: 1.25rem;
   cursor: pointer;
   font: 600 1.125rem/1.2 var(--font-display);
   list-style: none;
@@ -449,10 +414,6 @@
   margin-bottom: 0.875rem;
 }
 
-.contact-page__faq {
-  padding-top: 0.5rem;
-}
-
 .contact-page__faq-help {
   margin: 0 0 1.125rem;
 }
@@ -469,10 +430,6 @@
 
 .contact-page__faq-list details:last-child {
   border-bottom: 2px solid var(--border);
-}
-
-.contact-page__faq-list summary {
-  padding-block: 1.25rem;
 }
 
 .contact-page__faq-list details > p {
@@ -535,6 +492,17 @@
   }
 }
 
+@media (max-width: 700px) {
+  .square-skeleton {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem;
+  }
+
+  .square-skeleton__side {
+    display: none;
+  }
+}
+
 @media (max-width: 560px) {
   .contact-page__hero {
     padding-top: 2.5rem;
@@ -552,21 +520,17 @@
 
   .contact-page__answers {
     margin-top: -2.75rem;
+    padding-top: calc(var(--section-space) + 1rem);
   }
 
   .contact-page__booking {
     padding-top: 2.5rem;
   }
 
-  .contact-page__answers {
-    padding-top: calc(var(--section-space) + 1rem);
-  }
-
   .contact-page__booking,
   .contact-page__answers {
     padding-bottom: calc(var(--section-space) + 2rem);
   }
-
 
   .contact-page__studio h2,
   .contact-page__faq h2 {
@@ -578,38 +542,11 @@
     align-items: stretch;
   }
 
-
-
   .contact-page__faq-list details > p {
     padding-right: 0;
   }
-}
 
-/* ---------------------------------------------------------------------- */
-/* Warm card system: offset shapes, soft backdrops, doodles                 */
-/* Same recipe as the services and about pages.                             */
-/* ---------------------------------------------------------------------- */
-.contact-page {
-  overflow-x: clip;
-}
-
-/* Hero keeps its pale background. These just make the offsets/blobs stack
-   correctly (negative z-index stays inside the section). */
-.contact-page__hero,
-.contact-page__answers {
-  isolation: isolate;
-}
-
-.contact-page__hero-inner,
-.contact-page__hero-copy,
-.contact-page__faq {
-  position: relative;
-}
-
-
-
-@media (max-width: 560px) {
-  /* On phones the photo would push booking down; the widget matters more. */
+  /* On phones the logo would push booking down. */
   .contact-page__logo {
     display: none;
   }
@@ -617,8 +554,6 @@
   .contact-page__map {
     box-shadow: 8px 8px 0 var(--aqua);
   }
-
-
 }
 
 @media (prefers-reduced-motion: reduce) {

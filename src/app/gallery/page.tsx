@@ -1,5 +1,4 @@
 import "./gallery.css"
-import "@/lib/components/visuals/photo-frames.css"
 import Image from "next/image"
 import type { CSSProperties } from "react"
 import type { Metadata } from "next"
@@ -136,22 +135,14 @@ function GalleryCategorySection({ category }: { category: GalleryCategory }) {
             data-gallery-reveal
             style={{ "--reveal-delay": `${(entryIndex % 2) * 0.08}s` } as CSSProperties}
             role="group"
-            aria-label={
-              individualPhotos
-                ? `${category.label} photo ${entryIndex + 1}`
-                : `${category.label} grooming photos ${entryIndex + 1}`
-            }
+            aria-label={`${category.label} grooming photos ${entryIndex + 1}`}
           >
             {entry.photos.map((photo, photoIndex) => (
               <GalleryPolaroid
                 key={`${entry.id}-${photo.crop ?? "full"}`}
                 photo={photo}
-                sizes={
-                  individualPhotos
-                    ? "(max-width: 560px) 42vw, (max-width: 980px) 20vw, 15vw"
-                    : "(max-width: 560px) 82vw, (max-width: 980px) 42vw, 24vw"
-                }
-                rotation={individualPhotos ? (photoIndex % 2 === 0 ? -2 : 1.5) : photoIndex === 0 ? -4 : 3}
+                sizes="(max-width: 560px) 82vw, (max-width: 980px) 42vw, 24vw"
+                rotation={photoIndex === 0 ? -4 : 3}
               />
             ))}
           </div>

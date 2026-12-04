@@ -75,11 +75,6 @@
   background: var(--ink);
 }
 
-.home-services__button--outline {
-  background: transparent;
-  color: var(--ink);
-}
-
 .home-services__list {
   min-width: 0;
   margin: 0;
@@ -101,6 +96,7 @@
 }
 
 .home-services__paw {
+  color: var(--deep);
   grid-row: span 2;
   width: 36px;
   height: 36px;

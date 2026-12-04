@@ -1,13 +1,7 @@
 import "@/lib/components/home/home-sections.css"
-import "@/lib/components/home/homepage-about.css"
-import "@/lib/components/home/home-services.css"
-import "@/lib/components/home/home-gallery.css"
-import "@/lib/components/sections/reviews-section.css"
-import "@/lib/components/home/home-faqs.css"
-import "@/lib/components/visuals/photo-frames.css"
 import { HomeHero } from "@/lib/components/home/home-hero"
 import { TrustBanner } from "@/lib/components/home/trust-banner"
-import HomepageAbout from "@/lib/components/home/homepage-about"
+import { HomeAbout } from "@/lib/components/home/home-about"
 import { HomeServices } from "@/lib/components/home/home-services"
 import { HomeGallery } from "@/lib/components/home/home-gallery"
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
@@ -18,14 +12,9 @@ export default function HomePage() {
     <>
       <HomeHero />
       <TrustBanner />
-      <HomepageAbout
-        imageSrc="/wynter/wynter-3.webp"
-        imageAlt="Wynter gently offering a treat to a tan dog in a pink harness."
-        imagePosition="50% 50%"
-        meetHref="/about"
-      />
+      <HomeAbout />
       <HomeGallery />
-      <ReviewsSection showBooking={false} />
+      <ReviewsSection />
       <HomeServices />
       <HomeFaqs />
     </>

@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { businessInfo, primaryActions } from "@/lib/data/business"
+import { businessInfo, heroPortrait, primaryActions } from "@/lib/data/business"
 import { reviewSummary } from "@/lib/data/reviews"
 
 export function HomeHero() {
@@ -14,13 +14,13 @@ export function HomeHero() {
           <p className="home-hero-description">{businessInfo.description}</p>
           <div className="home-hero-actions">
             <Link
-              className="home-hero-button home-hero-button-primary"
+              className="site-button site-button-primary"
               href={primaryActions.booking.href}
             >
               {primaryActions.booking.label}
             </Link>
             <Link
-              className="home-hero-button home-hero-button-secondary"
+              className="site-button site-button-secondary"
               href={primaryActions.services.href}
             >
               {primaryActions.services.label}
@@ -47,8 +47,8 @@ export function HomeHero() {
                           <div className="home-hero-photo-frame">
                             <Image
                               className="home-hero-photo"
-                              src="/wynter/wynter-4.webp"
-                              alt="Wynter seated with a small dog on her lap"
+                              src={heroPortrait.src}
+                              alt={heroPortrait.alt}
                               fill
                               priority
                               sizes="(max-width: 760px) 88vw, (max-width: 980px) 44vw, 40vw"
@@ -62,7 +62,6 @@ export function HomeHero() {
               </div>
             </div>
 
-            {/* A name tag so first-time visitors know who's in the photo. */}
             <p className="home-hero-hello">Hi, I’m Wynter!</p>
           </div>
         </div>

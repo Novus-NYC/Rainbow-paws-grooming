@@ -61,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      // lets Next jump straight to the top when changing pages
+      // Without this, Next smooth-scrolls between pages instead of jumping to the top.
       data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${figtree.variable} ${caveat.variable}`}
     >

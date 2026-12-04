@@ -37,7 +37,6 @@
   height: auto;
 }
 
-/* A torn-tag banner in the softened rainbow used for Sundae on About. */
 .home-reviews__banner {
   display: grid;
   justify-items: start;
@@ -47,8 +46,6 @@
   text-transform: uppercase;
 }
 
-/* The heading scribbled over with a soft rainbow highlighter: three
-   overlapping marker strokes with chisel ends, darker where they overlap. */
 .home-reviews__brush {
   position: relative;
   isolation: isolate;
@@ -91,7 +88,6 @@
   gap: 10px;
 }
 
-/* The grade, circled by hand in red pen. */
 .home-reviews__overall {
   position: relative;
   display: flex;
@@ -104,7 +100,6 @@
   rotate: -3deg;
 }
 
-/* drawn in one line with the same pen as the grade */
 .home-reviews__pen-star {
   width: 42px;
   height: 36px;
@@ -138,6 +133,7 @@
 
 .home-reviews__google-link {
   display: inline-flex;
+  justify-self: end;
   min-height: 44px;
   align-items: center;
   color: var(--deep);
@@ -157,7 +153,6 @@
   letter-spacing: 1px;
 }
 
-/* Rainbow collar with white stitching, full width. */
 .home-reviews__collar {
   position: relative;
   height: 40px;
@@ -183,7 +178,6 @@
   bottom: 6px;
 }
 
-/* the tags hang over the collar's lower half */
 .home-reviews__carousel {
   margin-top: -24px;
 }
@@ -236,7 +230,6 @@
   rotate: 1deg;
 }
 
-/* the tag's eyelet */
 .home-reviews__card::before {
   position: absolute;
   top: -10px;
@@ -273,7 +266,6 @@
   font-weight: 700;
 }
 
-/* arrows stay centered; the Google link sits at the right */
 .home-reviews__controls {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -287,58 +279,6 @@
   grid-column: 2;
   align-items: center;
   gap: 14px;
-}
-
-.home-reviews__google-link {
-  justify-self: end;
-}
-
-.home-reviews__arrow {
-  display: grid;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border: 2px solid var(--deep);
-  border-radius: 50%;
-  background: var(--deep);
-  color: #fff;
-  cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-.home-reviews__arrow:hover {
-  background: transparent;
-  color: var(--deep);
-}
-
-.home-reviews__arrow svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
-}
-
-.home-reviews__button {
-  display: inline-flex;
-  margin-top: 4px;
-  min-height: 50px;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 26px;
-  border-radius: var(--radius-control);
-  background: var(--aqua);
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 250ms ease;
-}
-
-.home-reviews__button:hover {
-  background: var(--action-hover);
 }
 
 @media (max-width: 860px) {
@@ -397,17 +337,5 @@
 
   .home-reviews__banner-label {
     font-size: 0.8125rem;
-  }
-
-  .home-reviews__arrow {
-    width: 44px;
-    height: 44px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-reviews__arrow,
-  .home-reviews__button {
-    transition: none;
   }
 }

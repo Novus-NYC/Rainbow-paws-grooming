@@ -1,11 +1,6 @@
 const rainbow = ["var(--r1)", "var(--r2)", "var(--r3)", "var(--r4)", "var(--r5)", "var(--r6)", "var(--r7)"]
 
-/**
- * Painted rainbow stroke, borrowed from Wynter's flyer and report card.
- * Sits behind a word; use sparingly as a signature accent.
- * Rainbow by default; pass `color` for a single-color stroke.
- * `gradientId` must be unique on the page when using the rainbow.
- */
+/** Rainbow by default, when `gradientId` must be unique on the page. Pass `color` for a single-color stroke. */
 export function BrushSwash({
   className,
   color,

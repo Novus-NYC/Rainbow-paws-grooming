@@ -1,48 +1,12 @@
 import type { ReactNode } from "react"
-import { PawPrint } from "@/lib/components/visuals/photo-accents"
+import { ClockIcon, HouseIcon, PawPrint, StethoscopeIcon } from "@/lib/components/visuals/icons"
 import { trustSignals } from "@/lib/data/business"
 
-type TrustSignal = (typeof trustSignals)[number]
-
-const line = {
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 2,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-} as const
-
-/** One icon per fact, so each reads as its own point. */
-const trustIcons: Record<TrustSignal, { icon: ReactNode }> = {
-  "16+ years grooming": {
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" {...line}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </svg>
-    ),
-  },
-  "Former vet tech": {
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" {...line}>
-        <path d="M6 4v5a4 4 0 0 0 8 0V4" />
-        <path d="M10 13v2a5 5 0 0 0 10 0v-2" />
-        <circle cx="20" cy="11" r="2" />
-      </svg>
-    ),
-  },
-  "One dog at a time": {
-    icon: <PawPrint />,
-  },
-  "Private studio": {
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" {...line}>
-        <path d="M3 11 12 4l9 7" />
-        <path d="M5 10v10h14V10" />
-        <path d="M10 20v-5h4v5" />
-      </svg>
-    ),
-  },
+const trustIcons: Record<(typeof trustSignals)[number], ReactNode> = {
+  "16+ years grooming": <ClockIcon strokeWidth="2" />,
+  "Former vet tech": <StethoscopeIcon strokeWidth="2" />,
+  "One dog at a time": <PawPrint />,
+  "Private studio": <HouseIcon strokeWidth="2" />,
 }
 
 export function TrustBanner() {
@@ -51,9 +15,7 @@ export function TrustBanner() {
       <ul className="home-trust-list">
         {trustSignals.map((fact) => (
           <li key={fact}>
-            <span className="home-trust-icon">
-              {trustIcons[fact].icon}
-            </span>
+            <span className="home-trust-icon">{trustIcons[fact]}</span>
             {fact}
           </li>
         ))}

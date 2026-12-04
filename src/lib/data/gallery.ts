@@ -7,7 +7,6 @@ type GalleryStripPanel = {
   crop: GalleryStripCrop
   alt: string
   position?: string
-  stretchX?: number
 }
 
 export type GalleryPhoto = {
@@ -57,7 +56,7 @@ function beforeAfterPhotoStrip(
   beforeAlt: string,
   afterTopAlt: string,
   afterBottomAlt: string,
-  positions: { before?: string; afterTop?: string; afterBottom?: string; afterTopSrc?: string; afterBottomStretchX?: number } = {},
+  positions: { before?: string; afterTop?: string; afterBottom?: string; afterTopSrc?: string } = {},
 ): GalleryEntry {
   return {
     id,
@@ -68,7 +67,7 @@ function beforeAfterPhotoStrip(
         alt: `${afterTopAlt} ${afterBottomAlt}`,
         stripPanels: [
           { src: positions.afterTopSrc, crop: "right-top", alt: afterTopAlt, position: positions.afterTop },
-          { crop: "right-bottom", alt: afterBottomAlt, position: positions.afterBottom, stretchX: positions.afterBottomStretchX },
+          { crop: "right-bottom", alt: afterBottomAlt, position: positions.afterBottom },
         ],
         caption: "after",
       },
@@ -104,7 +103,7 @@ export const galleryCategories: GalleryCategory[] = [
     entries: [
       beforeAfter("senior-1", "/gallery/senior-dog-1.webp", "A white curly-coated dog with a long coat and red grooming harness.", "A neatly groomed white dog wearing a dark floral bandana.", { before: "50% 9%", after: "50% 18%" }),
       beforeAfter("senior-4", "/gallery/senior-dog-4.webp", "A shaggy gray-and-white dog sitting on a grooming table.", "A neatly trimmed gray-and-white dog with red bows, resting on a blanket.", { before: "50% 18%" }),
-      beforeAfterPhotoStrip("senior-2", "/gallery/senior-dog-2.webp", "A shaggy white curly-coated dog standing on a blue grooming table.", "Wynter grooming a white dog during an appointment.", "A white dog resting on the floor at home.", { afterTop: "50% 100%", afterTopSrc: "/wynter/wynter-2.webp", afterBottom: "50% 68%", afterBottomStretchX: 1.1 }),
+      beforeAfterPhotoStrip("senior-2", "/gallery/senior-dog-2.webp", "A shaggy white curly-coated dog standing on a blue grooming table.", "Wynter grooming a white dog during an appointment.", "A white dog resting on the floor at home.", { afterTop: "50% 100%", afterTopSrc: "/wynter/wynter-2.webp", afterBottom: "50% 68%" }),
       beforeAfter("senior-3", "/gallery/senior-dog-3.webp", "A wet cream-colored dog during a bath.", "A neatly groomed white dog wearing a blue bow."),
       beforeAfter("senior-5", "/gallery/senior-dog-5.webp", "A fluffy white dog with a long coat on a grooming table.", "A neatly trimmed white dog wearing a pink scarf.", { after: "50% 28%" }),
     ],

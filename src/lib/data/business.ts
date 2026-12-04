@@ -1,9 +1,9 @@
-﻿export type NavigationItem = {
+type NavigationItem = {
   label: string
   href: string
 }
 
-export type SocialLink = {
+type SocialLink = {
   label: string
   href: string
   handle: string
@@ -17,10 +17,9 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://rainbow-paws-grooming.vercel.app"
 ).replace(/\/$/, "")
 
-export type BusinessInfo = {
+type BusinessInfo = {
   name: string
   shortName: string
-  website: string
   tagline: { opening: string; emphasis: string }
   description: string
   phone: {
@@ -47,7 +46,6 @@ export type BusinessInfo = {
 export const businessInfo = {
   name: "Rainbow Paws Grooming",
   shortName: "Rainbow Paws",
-  website: "https://rainbowpawsgrooming.com/",
   tagline: {
     opening: "A quieter way to groom a",
     emphasis: "nervous dog.",
@@ -85,13 +83,8 @@ export const businessInfo = {
   ],
 } satisfies BusinessInfo
 
-export const aboutContent = {
-  headline: "We adjust the groom to your dog, not the other way around.",
-  paragraphs: [
-    "Not every dog thrives in a busy salon, and not every groomer has the patience for a dog who needs more. Rainbow Paws is a private studio inside a Brooklyn home, built for dogs who have been overlooked, turned away, or misunderstood.",
-    "With 16+ years of grooming and a veterinary technician background, the focus is on senior, medically compromised, fearful, and first-time dogs.",
-  ],
-} as const
+export const squareBookingUrl =
+  "https://app.squareup.com/appointments/buyer/widget/1j3hd8tkzpanlz/LSPXZKYHM07FM"
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -123,19 +116,13 @@ export const trustSignals = [
   "Private studio",
 ] as const
 
-export type SitePhoto = { src: string; alt: string }
+type SitePhoto = { src: string; alt: string }
 
 export const heroPortrait = {
   src: "/wynter/wynter-4.webp",
   alt: "Wynter seated with a small black-and-tan dog on her lap",
 } as const satisfies SitePhoto
 
-export const groomingPhoto = {
-  src: "/wynter/wynter-2.webp",
-  alt: "Wynter grooming a white dog",
-} as const
-
-/** Sundae, Wynter's rainbow dog and the inspiration for the brand. */
 export const sundaePhoto = {
   src: "/wynter/sundae-park-selfie.webp",
   alt: "Wynter smiling in a park, holding Sundae, a small black-and-tan dog with rainbow-dyed fur and a name tag that reads Sundae",
@@ -156,17 +143,5 @@ export const houseCallPhoto = {
   alt: "Wynter trimming a fluffy apricot doodle on a kitchen counter",
 } as const satisfies SitePhoto
 
-export const prideFlagPhoto = {
-  src: "/wynter/wynter-pride-flag.webp",
-  alt: "Wynter in a dog-print apron, smiling and holding a brown-and-white shih tzu in front of a rainbow Pride flag",
-} as const satisfies SitePhoto
-
-/** Wynter in her grooming studio (not currently placed). */
-export const studioPortraitPhoto = {
-  src: "/wynter/wynter-white-dog-portrait.webp",
-  alt: "Wynter smiling in her grooming studio, holding a fluffy white dog in a patterned bandana",
-} as const satisfies SitePhoto
-
-/** Short label for the regular schedule, e.g. "Every day". */
 export const openingDaysLabel =
   businessInfo.openingDays.length === 7 ? "Every day" : businessInfo.openingDays.join(", ")

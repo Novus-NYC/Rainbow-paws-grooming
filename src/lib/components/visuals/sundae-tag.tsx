@@ -1,11 +1,7 @@
-/**
- * Sundae's blue bone-shaped name tag, drawn from the real tag in Wynter's photos.
- * Decorative: the surrounding heading already names him.
- */
+/** Drawn from Sundae's real tag. Decorative: the heading beside it already names him. */
 export function SundaeTag({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 132 84" aria-hidden="true" focusable="false">
-      {/* split ring the tag hangs from */}
       <circle cx="66" cy="20" r="9" fill="none" stroke="#b9c3cc" strokeWidth="3.5" />
       <g transform="translate(0 20)">
         <g fill="#2d6cb5" stroke="#1f4f88" strokeWidth="2">

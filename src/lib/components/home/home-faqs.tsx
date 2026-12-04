@@ -1,12 +1,11 @@
+import "./home-faqs.css"
 import Link from "next/link"
 import { businessInfo, openingDaysLabel } from "@/lib/data/business"
 import { AppointmentSteps, appointmentQuestion } from "@/lib/components/sections/appointment-steps"
 import { faqs } from "@/lib/data/support"
 
-const homepageFaqs = faqs.filter((item) => item.placement.home === "list")
+const homepageFaqs = faqs.filter((item) => item.showOnHome)
 
-/** "Good to know": the visit steps live inside the first question, so the
- *  section reads as one list of answers instead of two competing blocks. */
 export function HomeFaqs() {
   return (
     <section
