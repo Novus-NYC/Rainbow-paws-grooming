@@ -17,7 +17,7 @@ export const reviews = [
     author: "Lynnette F.",
   },
   {
-    quote: "Shaky was severely matted, and her nails were extremely long… from the moment the groomer began interacting with her, I could see Shaky slowly becoming more comfortable and relaxed.",
+    quote: "Shaky was severely matted, and her nails were extremely long… But from the moment the groomer began interacting with her, I could see Shaky slowly becoming more comfortable and relaxed.",
     author: "K. A.",
   },
   {
@@ -29,7 +29,7 @@ export const reviews = [
     author: "Dyce C.",
   },
   {
-    quote: "She was incredibly informative, explaining what she was doing, why it was necessary, and how I can properly maintain his coat at home between appointments.",
+    quote: "She was also incredibly informative, explaining what she was doing, why it was necessary, and how I can properly maintain his coat at home between appointments.",
     author: "Kevina B.",
   },
   {
