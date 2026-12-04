@@ -1,53 +1,69 @@
 # Rainbow Paws Grooming
 
-The Rainbow Paws website introduces the private, one-on-one dog grooming studio in Brooklyn, NY. It includes information about the business, grooming services, photos of past grooms, and contact and appointment details.
+The website for Rainbow Paws Grooming, a private, one-on-one dog grooming studio in Brooklyn, NY. Visitors can meet the groomer, compare services and prices, see past grooms, read reviews, and request an appointment.
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local site at `http://localhost:3000` |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Check the code with ESLint |
+| `npm run typecheck` | Check types |
+| `npm run images` | Rebuild the homepage gallery composites |
+
+Stop the dev server before running a build. They share the `.next` folder.
+
+Set `NEXT_PUBLIC_SITE_URL` to the permanent domain (the studio owns `rainbowpawsgrooming.com`) when the site moves. Share previews and structured data use it.
 
 ## Tech stack
 
 - Next.js 16 with the App Router
 - React 19 and TypeScript
-- Tailwind CSS, with page-specific stylesheets for the site's art direction
-- Sharp for preparing selected gallery photos
+- CSS files per route and component, with design tokens in `globals.css`
+- Tailwind CSS, limited to the base reset and layout utilities in the root layout
+- Sharp, for homepage gallery composites and the share image
 
 ## Routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Homepage and section previews |
-| `/about` | About Rainbow Paws and its grooming approach |
-| `/services` | Grooming services and pricing |
-| `/gallery` | Grooming photo gallery |
-| `/contact` | Contact details and appointment request embed |
+| `/` | Introduction and previews of the other pages |
+| `/about` | Wynter, Sundae, service areas, and videos |
+| `/services` | Services, prices, add-ons, and Color Studio |
+| `/gallery` | Grooms by category |
+| `/contact` | Square booking, studio details, and FAQs |
 
 ## Project structure
 
 ```text
 src/
-  app/                         App Router routes, root layout, and global styles
-    about/                     About page and its stylesheet
-    contact/                   Contact page and its stylesheet
-    gallery/                   Gallery page, stylesheet, and gallery-only helpers
-    services/                  Services page and its stylesheet
-    page.tsx                   Homepage composition
-    layout.tsx                 Shared root layout, fonts, metadata, and site chrome
-    globals.css                Global styles and design tokens
+  app/                  Routes, root layout, global styles, and share images
   lib/
     components/
-      chrome/                  Navbar, footer, and other site-wide frame components
-      home/                    Homepage-only sections
-      sections/                Sections reused across routes
-      visuals/                 Shared photo frames, collages, accents, and illustrations
-    data/                      Business details and reusable page content
+      carousel/         Controls shared by the review and gallery carousels
+      chrome/           Navbar, footer, and scroll reveal
+      home/             Homepage-only sections
+      sections/         Sections used on more than one page
+      visuals/          Icons, photo frames, collages, and brand details
+    data/               Business details and page content
+    hooks/              Shared React hooks
 public/
-  gallery/                     Gallery photos and generated homepage composites
-  logo/                        Rainbow Paws logo assets
-  others/                      Additional dog photography
-  wynter/                      Groomer photography
-scripts/
-  process-gallery-images.mjs   Creates selected composite photos for the homepage
+  gallery/              Grooming photos (processed/ holds the composites)
+  logo/                 Logo files
+  others/               Additional dog photos
+  patterns/             Section wave
+  social/               Video stills
+  wynter/               Photos of Wynter and Sundae
+scripts/                Image preparation
 ```
-
-## Business information
+## Business Information
 
 | Detail | Information |
 | --- | --- |
