@@ -21,7 +21,7 @@
   position: relative;
   overflow: clip;
   padding-block: 64px 56px;
-  background: var(--mist);
+  background: var(--hero-fade);
 }
 
 .services-page__hero-inner,
@@ -37,6 +37,10 @@
   min-width: 0;
   align-items: center;
   gap: clamp(36px, 6vw, 78px);
+}
+
+.services-page__hero .services-page__hero-inner {
+  width: min(100%, var(--hero-width));
 }
 
 .services-page__hero-copy,
@@ -57,6 +61,7 @@
 }
 
 .services-page__packages {
+  --section-edge: #fff;
   /* extra bottom room: the reviews section overlaps upward by 72px plus its wave */
   padding-block: 64px calc(var(--section-space) + 72px);
   background: var(--surface);
@@ -99,7 +104,7 @@
   gap: 8px;
 }
 
-/* Prices sit on a painted stroke, echoing the flyer; each card gets its own color. */
+/* Each card gets its own color, used on its price stroke and list paws. */
 .services-page__card { --card-accent: var(--r5); }
 .services-page__card:nth-child(1) { --card-accent: var(--r1); }
 .services-page__card:nth-child(2) { --card-accent: var(--r5); }
@@ -126,7 +131,7 @@
 .services-page__price-amount {
   position: relative;
   z-index: 0;
-  padding: 0 4px;
+  padding: 2px 10px;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.6rem;
@@ -135,18 +140,18 @@
   line-height: 1.2;
 }
 
+/* the stroke covers the whole price, like a highlighter, not just its lower half */
 .services-page__price-brush {
   position: absolute;
   z-index: -1;
-  left: -6px;
-  bottom: 0.05em;
+  inset: -3px -6px;
   width: calc(100% + 12px);
-  height: 0.62em;
-  opacity: 0.55;
+  height: calc(100% + 6px);
+  opacity: 0.45;
 }
 
 .services-page__price small {
-  padding-left: 4px;
+  padding-left: 10px;
   color: var(--deep);
   font-size: 0.875rem;
   font-weight: 600;
@@ -293,8 +298,8 @@
   gap: 40px;
   margin-top: 28px;
   padding: 34px;
-  border: 2px solid var(--ink);
   border-radius: 28px;
+  background: var(--mist);
 }
 
 .services-page__a-la-carte h2 {
@@ -368,66 +373,6 @@
 }
 
 /* Service collage illustrations sit around the photos as one composed scene. */
-.services-page__accent {
-  height: auto;
-}
-
-.services-page__accent--hero-dryer {
-  top: 17cqw;
-  left: -20cqw;
-  width: clamp(64px, 19cqw, 96px);
-}
-
-.services-page__accent--hero-dryer-lines {
-  top: 13cqw;
-  left: -11cqw;
-  width: clamp(28px, 8cqw, 42px);
-}
-
-.services-page__accent--hero-dryer-squiggle {
-  top: 8cqw;
-  left: -12cqw;
-  width: clamp(36px, 10cqw, 52px);
-}
-
-.services-page__accent--hero-comb {
-  top: -8cqw;
-  right: -12cqw;
-  width: clamp(52px, 15cqw, 78px);
-}
-
-.services-page__accent--hero-scissors {
-  top: 79cqw;
-  right: -20cqw;
-  width: clamp(62px, 18cqw, 92px);
-}
-
-.services-page__accent--hero-diamonds {
-  top: 45cqw;
-  left: 45cqw;
-  width: clamp(36px, 11cqw, 56px);
-}
-
-.services-page__accent--color-shampoo {
-  top: -6cqw;
-  right: -7cqw;
-  width: clamp(64px, 18cqw, 86px);
-}
-
-
-.services-page__accent--color-squiggle {
-  top: 28cqw;
-  right: 0;
-  width: clamp(38px, 11cqw, 54px);
-}
-
-
-.services-page__accent--color-paw {
-  top: 97cqw;
-  left: 48cqw;
-  width: clamp(24px, 7cqw, 34px);
-}
-
 /* ---------- package cards: same height open or closed ---------- */
 /* Cards stretch to match their row. The description opens over the card
    instead of pushing it taller, so nothing grows and no neighbour moves.
@@ -547,43 +492,6 @@
 }
 
 @media (max-width: 560px) {
-  .services-page__accent--hero-dryer {
-    display: none;
-  }
-
-  .services-page__accent--hero-dryer-lines,
-  .services-page__accent--hero-dryer-squiggle,
-  .services-page__accent--hero-comb,
-  .services-page__accent--hero-scissors {
-    display: none;
-  }
-
-  .services-page__accent--hero-diamonds {
-    top: 46cqw;
-    left: 46cqw;
-    width: clamp(28px, 8cqw, 36px);
-  }
-
-  .services-page__accent--color-shampoo {
-    top: 0;
-    right: 1cqw;
-    width: clamp(36px, 12cqw, 48px);
-  }
-
-
-  .services-page__accent--color-squiggle {
-    top: 29cqw;
-    right: 1cqw;
-    width: clamp(30px, 8cqw, 38px);
-  }
-
-
-  .services-page__accent--color-paw {
-    top: 97cqw;
-    left: 48cqw;
-    width: clamp(20px, 7cqw, 28px);
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {

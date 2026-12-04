@@ -4,15 +4,8 @@ import "@/lib/components/visuals/photo-frames.css"
 import "@/lib/components/visuals/photo-collage.css"
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/data/page-metadata"
-import {
-  Accent,
-  PawPrint,
-  SparkleCluster,
-  SquiggleDoodle,
-  SwishDoodle,
-} from "@/lib/components/visuals/photo-accents"
-import { GroomingIllustration } from "@/lib/components/visuals/grooming-illustrations"
 import { BrushSwash } from "@/lib/components/visuals/brush-swash"
+import { PawPrint } from "@/lib/components/visuals/photo-accents"
 import { CollageDefs, PhotoCollage } from "@/lib/components/visuals/photo-collage"
 import type { CollageBackdrop, CollageItem } from "@/lib/components/visuals/photo-collage"
 import { ReviewsSection } from "@/lib/components/sections/reviews-section"
@@ -77,7 +70,7 @@ const colorPhotos: CollageItem[] = [
 ]
 
 const colorBackdrops: CollageBackdrop[] = [
-  { shape: "w3", color: "var(--r7)", x: -6, y: -2, w: 110, h: 108, opacity: 0.3, rotate: 10 },
+  { shape: "w3", color: "var(--r7)", x: -1, y: 2, w: 102, h: 104, opacity: 0.3, rotate: 10 },
 ]
 
 
@@ -130,31 +123,15 @@ export default function ServicesPage() {
             items={heroPhotos}
             backdrops={heroBackdrops}
             height={1.1}
-            maxWidth={500}
+            maxWidth={420}
             sizes="(max-width: 700px) 42vw, 240px"
             label="Rainbow Paws grooming photos"
             priority
-          >
-            <Accent className="services-page__accent services-page__accent--hero-dryer" size={20} tilt={-10}>
-              <GroomingIllustration type="dryer" size={96} decorative />
-            </Accent>
-            <Accent className="services-page__accent services-page__accent--hero-dryer-lines" size={8} pos={{ top: "15%", left: "-2%"}} color="var(--aqua)">
-              <SwishDoodle />
-            </Accent>
-            <Accent className="services-page__accent services-page__accent--hero-comb" size={15} pos={{ top: "5%"}} tilt={-135}>
-              <GroomingIllustration type="comb" size={96} decorative />
-            </Accent>
-            <Accent className="services-page__accent services-page__accent--hero-scissors" size={18} pos={{ top: "80%", right: "2%"}} tilt={-18}>
-              <GroomingIllustration type="scissors" size={96} decorative />
-            </Accent>
-            <Accent className="services-page__accent services-page__accent--sparkle-cluster" size={11} pos={{ top: "75%", right: "98%" }} color="var(--r3)" tilt={-5}>
-              <SparkleCluster />
-            </Accent>
-          </PhotoCollage>
+          />
         </div>
       </header>
 
-      <section className="services-page__packages" aria-label="Grooming services and add-ons">
+      <section className="services-page__packages section-wave" aria-label="Grooming services and add-ons">
           <div className="services-page__inner">
             <div className="services-page__cards">
               {groomingServices.map((service) => (
@@ -219,20 +196,7 @@ export default function ServicesPage() {
                   maxWidth={440}
                   sizes="(max-width: 700px) 50vw, 240px"
                   label="Pet-safe color and creative grooming examples"
-                >
-                  <Accent className="services-page__accent services-page__accent--color-shampoo" size={18} pos={{ top: "15%", right: "10%" }} tilt={18}>
-                    <GroomingIllustration type="shampoo" size={96} decorative />
-                  </Accent>
-                  <Accent className="services-page__accent services-page__accent--color-squiggle" size={10} pos={{ top: "22%", right: "6%" }} color="var(--aqua)" tilt={64}>
-                    <SquiggleDoodle />
-                  </Accent>
-                  <Accent className="services-page__accent services-page__accent--color-paw" size={7} pos={{ top: "65%", left: "-4%" }} color="var(--aqua)" opacity={0.8} tilt={15}>
-                    <PawPrint />
-                  </Accent>
-                  <Accent className="services-page__accent services-page__accent--sparkle-cluster" size={11} pos={{ top: "4%", left: "-8%" }} color="var(--r3)" tilt={-5}>
-                    <SparkleCluster />
-                  </Accent>
-                </PhotoCollage>
+                />
               </div>
               <div className="services-page__color-copy">
                 <h2 id="color-studio-title">{colorStudio.name}</h2>
@@ -253,7 +217,7 @@ export default function ServicesPage() {
           </div>
       </section>
 
-      <ReviewsSection />
+      <ReviewsSection showBooking={false} />
     </div>
   )
 }
