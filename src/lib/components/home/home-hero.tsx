@@ -1,33 +1,41 @@
 import Image from "next/image"
 import Link from "next/link"
-import { businessInfo, primaryActions } from "@/lib/data/business"
-import { OrganicShape } from "@/lib/components/visuals/photo-accents"
+import { businessInfo, heroPortrait, primaryActions } from "@/lib/data/business"
+import { reviewSummary } from "@/lib/data/reviews"
 
 export function HomeHero() {
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
       <div className="home-hero-inner">
         <div className="home-hero-copy">
-          <h1 id="home-hero-title">{businessInfo.tagline}</h1>
+          <h1 id="home-hero-title">
+            {businessInfo.tagline.opening} <em>{businessInfo.tagline.emphasis}</em>
+          </h1>
           <p className="home-hero-description">{businessInfo.description}</p>
           <div className="home-hero-actions">
             <Link
-              className="home-hero-button home-hero-button-primary"
+              className="site-button site-button-primary"
               href={primaryActions.booking.href}
             >
               {primaryActions.booking.label}
             </Link>
             <Link
-              className="home-hero-button home-hero-button-secondary"
+              className="site-button site-button-secondary"
               href={primaryActions.services.href}
             >
               {primaryActions.services.label}
             </Link>
           </div>
+          <p className="home-hero-rating">
+            <span className="home-hero-rating-marks" aria-hidden="true">
+              <span className="home-hero-rating-google">G</span>
+              <span className="home-hero-rating-stars">★★★★★</span>
+            </span>
+            <span>{reviewSummary.rating} · {reviewSummary.count} {reviewSummary.platform} reviews</span>
+          </p>
         </div>
 
         <div className="home-hero-visual">
-          <OrganicShape className="home-hero-organic" />
           <div className="home-hero-image-wrap">
             <div className="home-hero-rainbow home-hero-red">
               <div className="home-hero-rainbow home-hero-orange">
@@ -39,8 +47,8 @@ export function HomeHero() {
                           <div className="home-hero-photo-frame">
                             <Image
                               className="home-hero-photo"
-                              src="/wynter/wynter-4.webp"
-                              alt="Wynter seated with a small dog on her lap"
+                              src={heroPortrait.src}
+                              alt={heroPortrait.alt}
                               fill
                               priority
                               sizes="(max-width: 760px) 88vw, (max-width: 980px) 44vw, 40vw"
@@ -53,7 +61,8 @@ export function HomeHero() {
                 </div>
               </div>
             </div>
-            <p className="home-hero-note">no rush, ever</p>
+
+            <p className="home-hero-hello">Hi, I’m Wynter!</p>
           </div>
         </div>
       </div>

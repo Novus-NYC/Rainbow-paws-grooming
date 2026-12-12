@@ -1,19 +1,22 @@
-﻿export type PriceOption = {
+type PriceOption = {
   amount: string
   appliesTo?: string
 }
 
-export type GroomingService = {
+type GroomingService = {
   name: string
   prices: PriceOption[]
-  summary: string
+  /** One line for the homepage preview. */
+  teaser: string
   description: string
   includes: string[]
+  /** Appointment length range, from the public Square booking menu. */
+  duration: string
 }
 
 export const groomingSteps = [
   {
-    title: "Arrive at the studio",
+    title: "Arrive",
     description:
       "Come in through the home to a quiet grooming room. No waiting room, no kennels.",
   },
@@ -22,17 +25,17 @@ export const groomingSteps = [
     description: "Your dog gets time to acclimate and relax before anything starts.",
   },
   {
-    title: "One-on-one grooming",
+    title: "The groom",
     description: "One dog at a time, at the pace your dog can handle.",
   },
   {
-    title: "A halfway break",
+    title: "Halfway break",
     description: "A rest, a water break, and treats if allowed.",
   },
   {
-    title: "Finish and pickup",
+    title: "Pickup",
     description:
-      "Home fresh, and over time more comfortable with grooming.",
+      "Home fresh, with a report card on coat, skin, ears, nails, teeth, and behavior.",
   },
 ] as const
 
@@ -40,14 +43,14 @@ export const pricingNote =
   "Every service is one-on-one. Prices start at the amounts shown and depend on breed, size, and coat condition."
 
 export const servicesPageIntro =
-  "At our Brooklyn dog grooming services, prices increase based on size and coat condition. Every appointment begins with a consultation. Understanding that every dog is unique, my grooming plans are customized based on your dog’s coat condition, health, behavior, and comfort, ensuring the best experience with our Rainbow Signature Grooming."
+  "Every appointment begins with a consultation. Every dog is unique, so my grooming plans are customized based on your dog’s coat condition, health, behavior, and comfort. Prices increase based on size and coat condition."
 
 export const groomingServices = [
   {
     name: "Puppy’s First Groom",
+    duration: "2 hr to 2 hr 30 min",
     prices: [{ amount: "$95+" }],
-    summary:
-      "A gentle first groom: bath, blow dry, nail trim, ear cleaning, and a tidy face, feet, and sanitary area, with plenty of patience, breaks, and treats if allowed.",
+    teaser: "A gentle first groom, with plenty of patience, breaks, and treats if allowed.",
     description:
       "Give your puppy the best start to a lifetime of stress-free grooming with Brooklyn dog grooming that focuses on gentle introductions. This puppy grooming experience includes a bath, blow dry, nail trim, ear cleaning, light trimming (face, feet, sanitary), and plenty of patience, positive reinforcement, and breaks (with treats if allowed) to help build confidence and trust. Experience the Rainbow Paws Signature Grooming method to ensure your furry friend feels comfortable and loved.",
     includes: [
@@ -58,12 +61,12 @@ export const groomingServices = [
   },
   {
     name: "Comfort Bath & Brush",
+    duration: "1 hr to 2 hr 30 min (short hair 1 to 2 hr)",
     prices: [
-      { amount: "$55+", appliesTo: "Shorthair breeds" },
-      { amount: "$65+", appliesTo: "Longhair breeds" },
+      { amount: "$55+", appliesTo: "Short hair" },
+      { amount: "$65+", appliesTo: "Long hair" },
     ],
-    summary:
-      "A spa day for dogs who don’t need a haircut: bath, blow dry, brush out, nail trim, and ear cleaning.",
+    teaser: "A spa day for dogs who don’t need a haircut.",
     description:
       "Perfect for dogs who don’t need a haircut but deserve a relaxing spa day, our Brooklyn dog grooming services include house call dog grooming for your convenience. This package features a bath, blow dry, brush out, nail trim, ear cleaning, and finishing touches, ensuring your pet gets the Paws Signature grooming experience they deserve.",
     includes: [
@@ -74,9 +77,9 @@ export const groomingServices = [
   },
   {
     name: "Refresh Groom",
+    duration: "1 hr 30 min to 2 hr 30 min",
     prices: [{ amount: "$80+" }],
-    summary:
-      "Keeps your dog neat between full grooms: a light trim of the face, feet, and sanitary area, plus bath, nail trim, and ear cleaning.",
+    teaser: "Keeps your dog neat between full grooms.",
     description:
       "My signature dog grooming service in Brooklyn is perfect for keeping your dog neat and comfortable between full grooming appointments. This includes light trimming of the face, feet, sanitary area, and other touch-up areas as needed. A bath, nail trim, and ear cleaning are also included as part of the Refresh Groom.",
     includes: [
@@ -87,9 +90,9 @@ export const groomingServices = [
   },
   {
     name: "The Rainbow Paws Signature",
+    duration: "2 hr to 3 hr 30 min",
     prices: [{ amount: "$110+" }],
-    summary:
-      "A full groom designed around your dog’s coat, lifestyle, and comfort, with bath, blow dry, haircut, ear cleaning, nail trim, and finishing touches.",
+    teaser: "A full groom designed around your dog’s coat, lifestyle, and comfort.",
     description:
       "Experience my signature grooming, specifically designed for your dog’s coat, lifestyle, comfort, and individual needs. This Brooklyn dog grooming service includes a luxurious bath, blow dry, full haircut, nail trim, ear cleaning, and the finishing touches for a polished, happy pup. Enjoy the customized grooming experience with the Rainbow Paws Signature Grooming package.",
     includes: [
@@ -100,9 +103,9 @@ export const groomingServices = [
   },
   {
     name: "Miracle Makeover",
+    duration: "2 hr 30 min to 3 hr 30 min",
     prices: [{ amount: "$145+" }],
-    summary:
-      "Compassionate grooming for severely matted or neglected coats, with a plan to prevent future matting.",
+    teaser: "Compassionate grooming for severely matted or neglected coats.",
     description:
       "Experience compassionate grooming for severely matted or neglected coats with my Brooklyn dog grooming services, prioritizing your dog’s well-being while restoring comfort, health, and confidence. This service includes everything in The Rainbow Paws Signature grooming package, plus a full start-over haircut. We will collaborate on an individualized plan for your dog to prevent future matting, ensuring a positive grooming experience.",
     includes: [
@@ -119,7 +122,8 @@ export const addOnServices = [
   { name: "Dematting", price: "from $20" },
   { name: "Anal gland expression", price: "$20" },
   {
-    name: "Deshedding (short-hair shedding breeds only)",
+    name: "Deshedding",
+    note: "Short-hair shedding breeds only",
     price: "from $25",
   },
 ] as const
@@ -145,6 +149,9 @@ export const colorStudio = {
   description:
     "Express your dog’s unique personality with vibrant, pet-safe color using professional OPAWZ products. Whether you’re seeking a subtle pop of color or a bold creative design, every color application is customized for your dog’s comfort and safety.",
   lightenerNote: "Got a dark-coated dog? We also offer pet-safe lighteners!",
-  bookingNote:
-    "Coloring services must be booked alongside a Comfort Bath, Refresh Groom, or our Paws Signature grooming package. It is not a stand-alone service. Full body transformations require a free consultation in advance and are not suitable for puppies under 9 months, or dogs that are behaviorally challenging or receiving a Miracle Makeover.",
+  bookingRules: [
+    "Must be booked alongside a Comfort Bath, Refresh Groom, or Rainbow Paws Signature package. It is not a stand-alone service.",
+    "Full body transformations require a free consultation in advance.",
+    "Full body transformations are not suitable for puppies under 9 months, or dogs that are behaviorally challenging or receiving a Miracle Makeover.",
+  ],
 } as const

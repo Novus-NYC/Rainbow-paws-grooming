@@ -10,7 +10,6 @@ const config: Config = {
         aqua: "var(--aqua)",
         tint: "var(--tint)",
         mist: "var(--mist)",
-        peach: "var(--peach)",
         border: "var(--border)",
         rainbow: {
           red: "var(--r1)",

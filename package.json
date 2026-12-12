@@ -7,7 +7,8 @@
     "build": "next build",
     "lint": "eslint .",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "images": "node scripts/process-gallery-images.mjs"
   },
   "dependencies": {
     "next": "16.1.6",

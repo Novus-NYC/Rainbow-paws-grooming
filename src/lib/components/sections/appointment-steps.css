@@ -1,0 +1,49 @@
+.appointment-steps {
+  display: grid;
+  gap: 16px;
+  margin: 4px 0 0;
+  padding: 0 50px 0 0;
+  list-style: none;
+}
+
+.appointment-steps li {
+  display: block;
+  position: relative;
+  padding-left: 40px;
+  line-height: 1.55;
+}
+
+.appointment-steps li::before {
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--deep);
+  content: "";
+}
+
+.appointment-steps li::after {
+  position: absolute;
+  top: calc(0.2em + 22px);
+  bottom: -14px;
+  left: 8px;
+  border-left: 2px dotted #7fa8a3;
+  content: "";
+}
+
+.appointment-steps li:last-child::after {
+  bottom: auto;
+  height: 14px;
+}
+
+.appointment-steps strong {
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .appointment-steps {
+    padding-right: 0;
+  }
+}

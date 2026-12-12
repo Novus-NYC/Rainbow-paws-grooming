@@ -3,13 +3,9 @@
   color: var(--ink);
 }
 
-html:has(.gallery-page) {
-  scroll-behavior: smooth;
-}
-
 .gallery-page__hero {
   padding: 2.5rem 0 5.5rem;
-  background: var(--mist);
+  background: var(--hero-fade);
 }
 
 .gallery-page__hero-inner,
@@ -24,6 +20,10 @@ html:has(.gallery-page) {
   grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
+}
+
+.gallery-page__hero .gallery-page__hero-inner {
+  width: min(100%, var(--hero-width));
 }
 
 .gallery-page__hero-copy h1 {
@@ -42,17 +42,15 @@ html:has(.gallery-page) {
   line-height: 1.6;
 }
 
-.gallery-page__hero-photo {
-  width: min(100%, 31rem);
+.gallery-page__hero .gallery-page__hero-photo {
+  width: min(100%, 25rem);
   margin-inline: auto;
-  animation: gallery-hero-rise 1s 100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .gallery-page__content {
+  --section-edge: #fff;
   z-index: 1;
-  margin-top: -2rem;
   padding: 5.5rem 0 4.5rem;
-  border-radius: 4.5rem 4.5rem 0 0;
   background: #fff;
 }
 
@@ -109,22 +107,20 @@ html:has(.gallery-page) {
 
 .gallery-category {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: start;
-  gap: 3.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
   padding: 2.75rem 0 3rem;
   border-bottom: 1px solid var(--border);
   scroll-margin-top: calc(var(--nav-height) + 5.5rem);
 }
 
-.gallery-category__copy {
-  position: sticky;
-  top: calc(var(--nav-height) + 5rem);
-  padding-top: 0.45rem;
+.gallery-category__copy > div {
+  display: grid;
+  gap: 0.75rem;
 }
 
 .gallery-category__copy h2 {
-  max-width: 13ch;
+  max-width: 18ch;
   margin: 0;
   color: var(--ink);
   font-size: clamp(1.75rem, 3vw, 2.375rem);
@@ -138,22 +134,22 @@ html:has(.gallery-page) {
   height: 0.375rem;
   margin-top: 0.6rem;
   border-radius: 999px;
-  background: var(--category-accent);
+  background: var(--deep);
   content: "";
 }
 
 .gallery-category__copy p {
-  max-width: 36ch;
-  margin: 0.75rem 0 0;
+  max-width: 44ch;
+  margin: 0;
   font-size: 1rem;
   line-height: 1.55;
 }
 
 .gallery-category__photos {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 1.75rem;
+  gap: 2rem 2.5rem;
   min-width: 0;
   padding: 0.5rem 0.25rem 0.75rem;
 }
@@ -172,18 +168,48 @@ html:has(.gallery-page) {
 }
 
 .gallery-category--individual .gallery-category__photos {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.gallery-category:not([data-expanded="true"]) .gallery-category__entry--extra {
+  display: none;
+}
+
+.gallery-category__more {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-self: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.15rem;
+  border: 2px solid var(--deep);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--deep);
+  cursor: pointer;
+  font: 700 0.9375rem/1 var(--font-body);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.gallery-category__more:hover,
+.gallery-category__more:focus-visible {
+  background: var(--deep);
+  color: #fff;
+}
+
+.gallery-category__more svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
 }
 
 .gallery-category--individual .gallery-category__entry {
   display: block;
-}
-
-.gallery-category--individual#pet-safe-dye .gallery-category__entry:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  width: calc(33.333% - 0.667rem);
-  justify-self: center;
 }
 
 .gallery-polaroid {
@@ -221,7 +247,7 @@ html:has(.gallery-page) {
   bottom: 0;
   left: 0;
   height: 5px;
-  background: var(--category-accent, var(--aqua));
+  background: var(--deep);
   content: "";
 }
 
@@ -257,9 +283,6 @@ html:has(.gallery-page) {
 .gallery-polaroid__image--left {
   width: var(--crop-left-width, 200%) !important;
   max-width: none;
-}
-
-.gallery-polaroid__image--left {
   right: auto !important;
   left: 0 !important;
 }
@@ -332,54 +355,6 @@ html:has(.gallery-page) {
   transform: translateX(-50%) rotate(-3deg);
 }
 
-.gallery-category__doodle {
-  position: absolute;
-  z-index: 3;
-  width: 1.25rem;
-  height: 1.25rem;
-  pointer-events: none;
-  animation: gallery-doodle-float 4.5s ease-in-out infinite alternate;
-}
-
-.gallery-category__doodle--heart {
-  top: 40%;
-  left: -1.35rem;
-  color: var(--category-accent);
-}
-
-.gallery-category__doodle--sparkle {
-  top: -0.8rem;
-  right: -0.8rem;
-  color: var(--category-accent);
-  animation-delay: -1.5s;
-}
-
-.gallery-page__booking {
-  display: flex;
-  justify-content: flex-start;
-  padding-top: 2.5rem;
-}
-
-.gallery-page__doodle {
-  animation: gallery-doodle-float 4.5s ease-in-out infinite alternate;
-}
-
-.gallery-page__doodle--comb {
-  animation-delay: -0.9s;
-}
-
-.gallery-page__doodle--sparkle-one {
-  animation-delay: -1.8s;
-}
-
-.gallery-page__doodle--sparkle-two {
-  animation-delay: -2.7s;
-}
-
-.gallery-page__doodle--paw {
-  animation-delay: -3.6s;
-}
-
 .gallery-page--reveal-ready [data-gallery-reveal] {
   opacity: 0;
   transform: translateY(14px);
@@ -390,19 +365,6 @@ html:has(.gallery-page) {
 .gallery-page--reveal-ready [data-gallery-reveal].is-visible {
   opacity: 1;
   transform: none;
-}
-
-@keyframes gallery-hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-}
-
-@keyframes gallery-doodle-float {
-  to {
-    translate: 0 -6px;
-  }
 }
 
 .gallery-page__back-to-top {
@@ -440,20 +402,8 @@ html:has(.gallery-page) {
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.9fr);
   }
 
-  .gallery-category {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 1.5rem;
-  }
-
-}
-
-@media (max-width: 1180px) {
   .gallery-category--individual .gallery-category__photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gallery-category--individual#pet-safe-dye .gallery-category__entry:last-child:nth-child(odd) {
-    width: calc(50% - 0.5rem);
   }
 }
 
@@ -471,14 +421,12 @@ html:has(.gallery-page) {
     max-width: 13ch;
   }
 
-  .gallery-page__hero-photo {
-    width: min(82%, 28rem);
+  .gallery-page__hero .gallery-page__hero-photo {
+    width: min(82%, 22rem);
   }
 
   .gallery-page__content {
-    margin-top: -1.5rem;
     padding-top: 4.5rem;
-    border-radius: 3rem 3rem 0 0;
   }
 
   .gallery-page__category-nav {
@@ -494,12 +442,11 @@ html:has(.gallery-page) {
   }
 
   .gallery-category {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
-  .gallery-category__copy {
-    position: static;
+  .gallery-category__copy > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gallery-category__copy h2 {
@@ -507,6 +454,7 @@ html:has(.gallery-page) {
   }
 
   .gallery-category__photos {
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem 1.25rem;
   }
 }
@@ -521,14 +469,13 @@ html:has(.gallery-page) {
     font-size: clamp(2.65rem, 12vw, 3.5rem);
   }
 
-  .gallery-page__hero-photo {
-    width: calc(100% - 1rem);
+  .gallery-page__hero .gallery-page__hero-photo {
+    width: 84%;
   }
 
   .gallery-page__content {
     padding-top: 4rem;
     padding-bottom: 6rem;
-    border-radius: 2.5rem 2.5rem 0 0;
   }
 
   .gallery-page__category-nav {
@@ -573,18 +520,6 @@ html:has(.gallery-page) {
     font-size: 1.25rem;
   }
 
-  .gallery-category--individual#pet-safe-dye .gallery-category__entry:last-child:nth-child(odd) {
-    width: calc(50% - 0.4rem);
-  }
-
-  .gallery-category__doodle--heart {
-    left: -0.9rem;
-  }
-
-  .gallery-category__doodle--sparkle {
-    right: -0.55rem;
-  }
-
   .gallery-page__back-to-top {
     right: max(0.75rem, env(safe-area-inset-right));
     bottom: max(0.75rem, env(safe-area-inset-bottom));
@@ -598,15 +533,14 @@ html:has(.gallery-page) {
     scroll-behavior: auto;
   }
 
-  .gallery-page__category-link {
+  .gallery-page__category-link,
+  .gallery-category__more {
     transition: none;
   }
 
   .gallery-polaroid,
   .gallery-polaroid:hover,
-  .gallery-page__hero-photo,
-  .gallery-page__doodle,
-  .gallery-category__doodle {
+  .gallery-page__hero .gallery-page__hero-photo {
     animation: none;
     transition: none;
     transform: none;
